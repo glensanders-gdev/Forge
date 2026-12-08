@@ -46,6 +46,10 @@ nothing said twice.** From user feedback and a `$critic` pass.
 - **Downstream:** `$write-ac`, `$testplan` and `$write-reqs` read traceability at Appendix A and
   conformance at Appendix D — the same letters as a 2.x ORD — with §11 / §17 for a 3.x ORD, and an
   absent Appendix D as pending. `$review-ord` reads skipped appendices as absences, not defects.
+- **Test-run fixes** (from a full run on a sample transcript): stale F.2/F.3 references in
+  `tables.md` and the skill's failure modes; `reporting.md` now places acceptance criteria in
+  Appendix E; `tables.md` § *Core terms* gains `AC`, and § *ID Namespaces* keeps its `Owns` cells
+  reader-facing because M.3 copies them verbatim; M.3 no longer repeats the `[TBD]` entry from M.1.
 - Frontmatter version corrected to match `manifest.json` (it read 3.0.6 against 3.1.0).
 
 ---

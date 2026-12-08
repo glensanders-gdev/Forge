@@ -135,6 +135,7 @@ carries the same meanings for a model; change both together.
 | ORD | Operational Requirements Document — the business's quantified operational demand on a change. States tolerances, never the technical target that meets them |
 | BRD | Business Requirements Document — the business case and objectives (`BO-N`) this ORD serves |
 | PRD | Product Requirements Document — the functional requirements; carries business rules the ORD cites |
+| AC | Acceptance criterion — a numbered `AC-NNN`, minted by `$write-ac` from the scenarios in Appendix E. The ORD proposes; it never assigns one |
 | SOAP | Solution on a Page — solution architecture's design response to this ORD |
 | KPP | Key Performance Parameter — a requirement whose failure makes the change unfit for purpose. Defined with its values in M.2 |
 | MoSCoW | Must · Should · Could · Won't (this release) — business priority. Values in M.2 |
@@ -247,7 +248,7 @@ were changed against.
 ### Risk and issue
 
 The ORD **stages** risks and issues for the RAID log; it does not keep them. ORD Appendix F.2 and
-A.3. A risk may happen; an issue already has — a blocker, a contested obligation, a source that
+F.3. A risk may happen; an issue already has — a blocker, a contested obligation, a source that
 cannot be obtained.
 
 | ID | Title | Description | Probability | Impact | Affects | Owner | Status |
@@ -479,16 +480,19 @@ Authorised prefixes. See ADR-0001 for the requirement prefixes and their extensi
 | `ORD-NNN` | Operational requirements | `$write-ord` |
 | `AC-NNN` | Acceptance criteria | `$write-ac` |
 | `OBJ-NNN` | Operational objectives — the outcome layer every ORD row traces to | `$write-ord` |
-| `BRL-NNN` | Business rules — every ORD, see § *Business rule* | `$write-ord` |
+| `BRL-NNN` | Business rules | `$write-ord` |
 | `SCN-NNN` | Scenarios — requirement-level and catalogue, one namespace | `$write-ord` |
 | `IMP-NNN` | Impacts — workflows and systems touched, with named owners | `$write-ord` |
 | `REF-NNN` | Referred requirements — raised here, delivered elsewhere | `$write-ord` |
-| `DAT-NNN` | Data elements — conditional, schema in [reporting.md](reporting.md) | `$write-ord` |
+| `DAT-NNN` | Data elements over a reported measure | `$write-ord` |
 | `ASM-NNN` | Assumptions | whichever document records it |
 | `DEP-NNN` | Dependencies | whichever document records it |
 | `EVL-NNN` | Evaluation sets — schema in [ai.md](ai.md) | `$write-ord` (the PRD cites, never mints — see below) |
 | `MDL-NNN` | Model / provider dependencies — schema in [ai.md](ai.md) | `$write-ord` (as above) |
 | `D-NNN` · `R-NNN` · `I-NNN` | Decisions · risks · issues | `$raid` — a document stages them as `[D-TBD-N]` · `[R-TBD-N]` · `[I-TBD-N]` until logged |
+
+The `Owns` column is copied verbatim into ORD Appendix M.3, so it holds reader-facing meanings only.
+`BRL-NNN` schema: § *Business rule*. `DAT-NNN` is conditional, schema in [reporting.md](reporting.md).
 
 `EVL-NNN` and `MDL-NNN` were added by ADR-0003 and apply only where [ai.md](ai.md) is triggered.
 **Both have exactly one assigning skill, like every other prefix here.** `$write-reqs` authors the

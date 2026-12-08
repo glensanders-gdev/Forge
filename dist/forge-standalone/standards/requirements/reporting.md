@@ -138,8 +138,8 @@ rules.
 whose *content* this file governs; they land in the 25010 subsections that already exist. A parallel
 reporting section in the body would restate the register. **Appendix H is not that section** —
 it holds consumers, measure definitions, data elements, and transparency, audit and acceptance
-evidence, and every binding statement in it cites an `ORD#`. Proposed acceptance criteria stay in
-Appendix A.
+evidence, and every binding statement in it cites an `ORD#`. Acceptance criteria live in Appendix E;
+Appendix A's `Proposed AC` cites them.
 
 ## Canonical schema
 

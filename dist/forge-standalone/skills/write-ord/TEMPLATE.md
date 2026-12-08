@@ -514,8 +514,9 @@ from out of scope and descoped.
 | Prefix | Identifies |
 |---|---|
 
-One row per prefix the document uses, and one per placeholder form it uses (`[TBD — …]`,
-`[D-TBD-N]`, `[R-TBD-N]`, `[I-TBD-N]`, `[EVL-TBD — …]`).
+One row per prefix the document uses, including the column headings that name one (`BO`, `BR`,
+`PRD#`). `[TBD — …]` is defined once, in M.1; the staged RAID placeholders are covered by the
+`D-NNN` · `R-NNN` · `I-NNN` row.
 
 ### M.4 Document terms
 

@@ -596,7 +596,7 @@ how the two drift. The rules below are write-ord's own.
 | Invoked by `/write-reqs` with a joint-authoring brief | Treat the brief's ORD-bound half as the extraction scope. Own the NFRs the PRD cites; still never read the PRD. Appendix G is still written: rules the brief places in the PRD are cited by their PRD ID, not restated. Suppress the standalone next-steps block |
 | KPP cannot be identified from source material | Ask at the Phase 1 gate. Do not write "KPPs not yet designated" on your own authority |
 | ORD already exists at the target path | Stop. "An ORD already exists at docs/ord/. Confirm overwrite or provide a new name." |
-| No RAID log exists in the project | Record the matter in full in Appendix F.1 (decisions), A.2 (risks) or A.3 (issues) with a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]` in the ID cell, plus a named owner and a required-by date. A placeholder is not a mint; a dropped row is a lost decision |
+| No RAID log exists in the project | Record the matter in full in Appendix F.1 (decisions), F.2 (risks) or F.3 (issues) with a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]` in the ID cell, plus a named owner and a required-by date. A placeholder is not a mint; a dropped row is a lost decision |
 | An authoring standard cannot be read | Stop and name the file. Do not draft the register, the testable acceptance criteria or any criterion from memory — the output would be indistinguishable from a conformant one |
 | Requirements conflict (e.g. same measure defined two ways) | Preserve both, record each method's decision criteria, raise `/raid add decision`, and identify the affected requirements. Never resolve it without decision authority |
 | No BRD found | Note "No BRD found." Proceed — trace each requirement to its `OBJ-NNN` and to its proximate source (contract, incident record, named stakeholder) instead of a BRD objective |
@@ -1619,8 +1619,9 @@ from out of scope and descoped.
 | Prefix | Identifies |
 |---|---|
 
-One row per prefix the document uses, and one per placeholder form it uses (`[TBD — …]`,
-`[D-TBD-N]`, `[R-TBD-N]`, `[I-TBD-N]`, `[EVL-TBD — …]`).
+One row per prefix the document uses, including the column headings that name one (`BO`, `BR`,
+`PRD#`). `[TBD — …]` is defined once, in M.1; the staged RAID placeholders are covered by the
+`D-NNN` · `R-NNN` · `I-NNN` row.
 
 ### M.4 Document terms
 
@@ -2304,6 +2305,7 @@ carries the same meanings for a model; change both together.
 | ORD | Operational Requirements Document — the business's quantified operational demand on a change. States tolerances, never the technical target that meets them |
 | BRD | Business Requirements Document — the business case and objectives (`BO-N`) this ORD serves |
 | PRD | Product Requirements Document — the functional requirements; carries business rules the ORD cites |
+| AC | Acceptance criterion — a numbered `AC-NNN`, minted by `/write-ac` from the scenarios in Appendix E. The ORD proposes; it never assigns one |
 | SOAP | Solution on a Page — solution architecture's design response to this ORD |
 | KPP | Key Performance Parameter — a requirement whose failure makes the change unfit for purpose. Defined with its values in M.2 |
 | MoSCoW | Must · Should · Could · Won't (this release) — business priority. Values in M.2 |
@@ -2416,7 +2418,7 @@ were changed against.
 #### Risk and issue
 
 The ORD **stages** risks and issues for the RAID log; it does not keep them. ORD Appendix F.2 and
-A.3. A risk may happen; an issue already has — a blocker, a contested obligation, a source that
+F.3. A risk may happen; an issue already has — a blocker, a contested obligation, a source that
 cannot be obtained.
 
 | ID | Title | Description | Probability | Impact | Affects | Owner | Status |
@@ -2648,16 +2650,19 @@ Authorised prefixes. See ADR-0001 for the requirement prefixes and their extensi
 | `ORD-NNN` | Operational requirements | `/write-ord` |
 | `AC-NNN` | Acceptance criteria | `/write-ac` |
 | `OBJ-NNN` | Operational objectives — the outcome layer every ORD row traces to | `/write-ord` |
-| `BRL-NNN` | Business rules — every ORD, see § *Business rule* | `/write-ord` |
+| `BRL-NNN` | Business rules | `/write-ord` |
 | `SCN-NNN` | Scenarios — requirement-level and catalogue, one namespace | `/write-ord` |
 | `IMP-NNN` | Impacts — workflows and systems touched, with named owners | `/write-ord` |
 | `REF-NNN` | Referred requirements — raised here, delivered elsewhere | `/write-ord` |
-| `DAT-NNN` | Data elements — conditional, schema in `reporting.md` | `/write-ord` |
+| `DAT-NNN` | Data elements over a reported measure | `/write-ord` |
 | `ASM-NNN` | Assumptions | whichever document records it |
 | `DEP-NNN` | Dependencies | whichever document records it |
 | `EVL-NNN` | Evaluation sets — schema in `ai.md` | `/write-ord` (the PRD cites, never mints — see below) |
 | `MDL-NNN` | Model / provider dependencies — schema in `ai.md` | `/write-ord` (as above) |
 | `D-NNN` · `R-NNN` · `I-NNN` | Decisions · risks · issues | `/raid` — a document stages them as `[D-TBD-N]` · `[R-TBD-N]` · `[I-TBD-N]` until logged |
+
+The `Owns` column is copied verbatim into ORD Appendix M.3, so it holds reader-facing meanings only.
+`BRL-NNN` schema: § *Business rule*. `DAT-NNN` is conditional, schema in `reporting.md`.
 
 `EVL-NNN` and `MDL-NNN` were added by ADR-0003 and apply only where `ai.md` is triggered.
 **Both have exactly one assigning skill, like every other prefix here.** `/write-reqs` authors the
@@ -3315,8 +3320,8 @@ rules.
 whose *content* this file governs; they land in the 25010 subsections that already exist. A parallel
 reporting section in the body would restate the register. **Appendix H is not that section** —
 it holds consumers, measure definitions, data elements, and transparency, audit and acceptance
-evidence, and every binding statement in it cites an `ORD#`. Proposed acceptance criteria stay in
-Appendix A.
+evidence, and every binding statement in it cites an `ORD#`. Acceptance criteria live in Appendix E;
+Appendix A's `Proposed AC` cites them.
 
 ### Canonical schema
 
