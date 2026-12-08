@@ -84,7 +84,7 @@
     "write-a-skill": {
       "source": "global/.claude/skills/write-a-skill/SKILL.md",
       "codex": "plugins/forge-codex/skills/write-a-skill/SKILL.md",
-      "reviewedSourceSha256": "A67A022A2E7103F69C09687ED350C4065EECF65E61C16E6D5789FEAB50A1D79B"
+      "reviewedSourceSha256": "349D257032C0C5F92C28FB683C2B426A2D6472F9BF5D7532729BD85432C26DA4"
     }
   }
 }

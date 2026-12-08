@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.38.0",
-  "skill_count": 79,
+  "version": "4.39.0",
+  "skill_count": 80,
   "skills": [
     {
       "name": "accessibility",
@@ -407,9 +407,9 @@
     },
     {
       "name": "write-a-skill",
-      "version": "1.8.2",
+      "version": "1.9.0",
       "category": "framework",
-      "description": "Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill."
+      "description": "Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill. For a single paste-ready prompt for Microsoft 365 Copilot Chat, use /write-copilot-prompt."
     },
     {
       "name": "write-ac",
@@ -446,6 +446,12 @@
       "version": "2.0.1",
       "category": "pipeline",
       "description": "Author a concise, outcome-focused Business Requirements Document that secures alignment and funding for a change — why change is required, what success looks like, and the boundaries of the initiative — without describing solution design. The body carries what the approver acts on (summary, objectives and cost of failure, scope, principles and constraints, approving GMs); assumptions, dependencies, business owners and SMEs, the stakeholder-requirements pointer and the identifier legend go to appendices, each skipped when empty. Grills one question at a time where context is thin, writes the BRD to docs/brd/, and points Appendix F at the separate -SR.md file /write-stakeholder writes. Shaped to clear the BH-1 – BH-4 bar, checked by /review-brd-v2. Use when a lean funding-alignment BRD is needed from an idea, brief, transcript or conversation, or when /write-brd-v2 is run."
+    },
+    {
+      "name": "write-copilot-prompt",
+      "version": "1.0.0",
+      "category": "framework",
+      "description": "Adapt a skill into one paste-ready prompt file for Microsoft 365 Copilot Chat, update a prompt after its skill changed, or write a new single-file prompt. Use when user wants a skill to run in Copilot Chat, a skill with a Copilot prompt has changed, or mentions /write-copilot-prompt. For a multi-file skill folder, use /write-a-skill."
     },
     {
       "name": "write-ord",

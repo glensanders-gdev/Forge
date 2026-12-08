@@ -20,7 +20,7 @@ Each stage produces an artifact that feeds the next. The AI agent orients itself
 
 ## What's Included
 
-**121 shared skills** covering the full software delivery lifecycle, adapted for Claude Code and Codex:
+**125 shared skills** covering the full software delivery lifecycle, adapted for Claude Code and Codex:
 
 | Category | Skills |
 |----------|--------|
@@ -34,7 +34,7 @@ Each stage produces an artifact that feeds the next. The AI agent orients itself
 | Sprint Management | `/start-sprint`, `/end-sprint`, `/pir` |
 | Maintenance | `/feature-flag`, `/tech-debt`, `/update-dependencies` |
 | Company Config | `/add-company`, `/company-git`, `/sync-company`, `/update-company`, `/jira`, `/roap`, `/add-tool`, `/check-tools` |
-| Framework | `/write-a-skill`, `/assimilate`, `/learn`, `/evolve`, `/init-forge`, `/install-forge`, `/update-forge`, `/skill-health`, `/intent-layers`, `/link-jira`, `/commands` |
+| Framework | `/write-a-skill`, `/write-copilot-prompt`, `/assimilate`, `/learn`, `/evolve`, `/init-forge`, `/install-forge`, `/update-forge`, `/skill-health`, `/intent-layers`, `/link-jira`, `/commands` |
 
 ---
 

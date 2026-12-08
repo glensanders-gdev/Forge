@@ -1,5 +1,5 @@
 {
-  "forge_version": "4.38.0",
+  "forge_version": "4.39.0",
   "skills": {
     "setup-brain": "3.0.1",
     "scan-first": "1.0.0",
@@ -18,7 +18,8 @@
     "approve": "1.2.1",
     "add-system": "1.0.1",
     "teach": "1.0.0",
-    "write-a-skill": "1.8.2",
+    "write-a-skill": "1.9.0",
+    "write-copilot-prompt": "1.0.0",
     "standup": "1.0.4",
     "debrief": "2.0.1",
     "check-scope": "2.0.0",
@@ -30,7 +31,7 @@
     "summarise-system": "1.0.0",
     "review-diff": "4.1.0",
     "push-standards": "1.1.1",
-    "commands": "1.0.3",
+    "commands": "1.0.4",
     "start-sprint": "2.0.1",
     "end-sprint": "2.0.0",
     "critic": "1.1.0",

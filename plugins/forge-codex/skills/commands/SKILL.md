@@ -177,6 +177,7 @@ Print the following reference exactly:
 | Command | What it does |
 |---------|-------------|
 | `write-a-skill` | Create a new Forge, company, or standalone skill with correct structure and manifest entry |
+| `write-copilot-prompt` | Adapt a skill into one paste-ready Microsoft 365 Copilot Chat prompt, update one after its skill changed, or write a new one |
 | `assimilate` | Adapt an external idea into Forge — evaluates fit, adapts with Forge conventions, credits source |
 | `learn` | Capture a session pattern as a Forge instinct — checks duplicates, increments count, one behaviour question |
 | `evolve` | Review High confidence instincts — PROMOTE to skill, DEFER, or RETIRE. Never auto-promotes. |
