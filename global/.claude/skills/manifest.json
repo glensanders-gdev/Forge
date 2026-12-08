@@ -1,5 +1,5 @@
 {
-  "forge_version": "4.35.1",
+  "forge_version": "4.36.0",
   "skills": {
     "setup-brain": "3.0.1",
     "scan-first": "1.0.0",
@@ -48,7 +48,7 @@
     "replan-pi": "2.0.0",
     "end-pi": "2.0.0",
     "onboard": "1.0.0",
-    "check-pii": "2.1.1",
+    "check-pii": "2.1.2",
     "check-rai": "1.0.0",
     "backlog-list": "1.0.0",
     "backlog-proj": "1.0.0",
