@@ -17,6 +17,7 @@ rules/
 ├── common/                   # Language-agnostic baselines (always apply)
 │   ├── ai-use.md             # What may enter an AI tool, checking AI output, owning the decision
 │   ├── coding-style.md       # KISS/DRY/YAGNI, file limits, naming, error handling
+│   ├── mock-contact-data.md  # ACMA-reserved fictional phone numbers for mock and test data
 │   ├── model-selection.md    # Opus main thread, offload grunt work to cheap subagents
 │   ├── quality-checklist.md  # Pre-ship checklist
 │   ├── research-first.md     # Search-before-writing rule
