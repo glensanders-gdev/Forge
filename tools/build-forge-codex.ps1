@@ -441,10 +441,45 @@ foreach ($file in (Get-ChildItem -LiteralPath $destinationSkills -Recurse -File 
         }
     }
 }
+
+# The packs cite each other too (a rule naming a standard), and the blind rewrite turns
+# `~/.claude/standards/...` into `~/.codex/forge/standards/...`, which nothing creates. In the
+# plugin the packs live at references/coding-guidance/ and references/standards/, so point the
+# citation there and prove it resolves. This runs after bundling: the bundled copies inside
+# skills/ were made from the unmapped text and are repointed by the bundling stage instead.
+$PackReferenceRoots = [ordered]@{
+    'rules'     = 'references/coding-guidance/'
+    'standards' = 'references/standards/'
+}
+$pluginResolved = (Resolve-Path -LiteralPath $PluginRoot).Path
+foreach ($tree in @($codingGuidance, $standardsReference)) {
+    if (-not (Test-Path -LiteralPath $tree)) { continue }
+    foreach ($file in (Get-ChildItem -LiteralPath $tree -Recurse -File -Filter "*.md")) {
+        $text   = [IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8)
+        $before = $text
+        foreach ($root in $PackReferenceRoots.GetEnumerator()) {
+            $text = $text.Replace("~/.codex/forge/$($root.Key)/", $root.Value)
+        }
+        if ($text -ne $before) {
+            [IO.File]::WriteAllText($file.FullName, $text, [Text.UTF8Encoding]::new($false))
+        }
+        $rel = $file.FullName.Substring($pluginResolved.Length).TrimStart("\", "/") -replace "\\", "/"
+        $i = 0
+        foreach ($line in ($text -split "`n")) {
+            $i++
+            foreach ($m in [regex]::Matches($line, '`(references/(?:coding-guidance|standards)/[A-Za-z0-9_./-]+\.md)`')) {
+                if (-not (Test-Path -LiteralPath (Join-Path $PluginRoot $m.Groups[1].Value))) {
+                    $badRefs.Add("  ${rel}:${i}: $($m.Groups[1].Value) does not resolve in the plugin")
+                }
+            }
+        }
+    }
+}
+
 if ($badRefs.Count -gt 0) {
     Write-Host "Unresolvable standards references in the plugin:"
     $badRefs | ForEach-Object { Write-Host $_ }
-    throw "$($badRefs.Count) unresolvable standards reference(s) in plugins/forge-codex/skills."
+    throw "$($badRefs.Count) unresolvable standards reference(s) in plugins/forge-codex/skills or references/."
 }
 
 foreach ($b in $bundled) {

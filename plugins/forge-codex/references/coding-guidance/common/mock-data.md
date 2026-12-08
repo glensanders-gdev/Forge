@@ -9,7 +9,7 @@ use in TV shows, films and creative works* / acma.gov.au/phone-numbers-use-tv-sh
 with RFC 2606 / 5737 / 3849, NANPA and processor test-card conventions.
 
 **Before writing any name, email, phone number, address, identifier (TFN, ABN, ACN, Medicare,
-licence, passport), card or bank number into mock data, read `~/.codex/forge/standards/mock-data/safe-values.md`
+licence, passport), card or bank number into mock data, read `references/standards/mock-data/safe-values.md`
 and take values from it.** It holds the reserved values (ACMA phone numbers, `example.com`,
 documentation IP ranges, test cards) and the synthetic patterns for types with no reservation.
 
