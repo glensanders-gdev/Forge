@@ -37,15 +37,18 @@ Rules).
 Read `docs/brd/[change-name]-BRD.md` in full before anything else. This skill **reads** the sections
 below and never rewrites them:
 
-| BRD section | Used for |
-|---|---|
-| §2.1 Objectives | Every requirement traces to a `BO-N` |
-| §3 Stakeholders | Every requirement names the stakeholder whose need it is |
-| §4 Scope | A requirement outside In Scope is flagged, never written |
-| §5 Design Principles & Constraints | A requirement restating a principle or constraint is removed |
+| BRD section (2.x) | In a 1.x BRD | Used for |
+|---|---|---|
+| §2.1 Objectives | §2.1 | Every requirement traces to a `BO-N` |
+| Appendix E Business Owners & SMEs | §3.2 | Every requirement names the stakeholder whose need it is |
+| §3 Scope | §4 | A requirement outside In Scope is flagged, never written |
+| §4 Design Principles & Constraints | §5 | A requirement restating a principle or constraint is removed |
 
-Where a new fact belongs in one of those sections — a stakeholder missing from §3, a boundary missing
-from §4 — raise it at the confirmation gate for the author to add. Never edit those sections from
+A 2.x BRD carries `## 5 Approving GMs` and an `Appendix F` pointer; a 1.x BRD carries
+`## 3 Stakeholders` and `## 8 Stakeholder Requirements`. Sections below are cited in the 2.x form.
+
+Where a new fact belongs in one of those sections — a stakeholder missing from Appendix E, a boundary
+missing from §3 — raise it at the confirmation gate for the author to add. Never edit those sections from
 here.
 
 ---
@@ -174,8 +177,8 @@ discarded statement.
 
 ## Output format
 
-Written to its own file, `docs/brd/[change-name]-SR.md`, beside the BRD it reads. The BRD's §8 and
-§9 already point here; this skill never edits the BRD.
+Written to its own file, `docs/brd/[change-name]-SR.md`, beside the BRD it reads. The BRD's Appendix F
+(§8 and §9 in a 1.x BRD) already points here; this skill never edits the BRD.
 
 ```markdown
 ---
@@ -210,9 +213,9 @@ Stakeholder requirements and traceability for BRD-YYYY-NNN, `[change-name]-BRD.m
 
 ### 3.1 Stakeholder requirement to objective
 
-| SR | Objective | Stakeholder (BRD §3.2) |
+| SR | Objective | Stakeholder (BRD Appendix E) |
 |---|---|---|
-| SR-[DOM]-[PROC]-001 | BO-N, or **none — unfunded** | [team/function from BRD §3.2] |
+| SR-[DOM]-[PROC]-001 | BO-N, or **none — unfunded** | [team/function from BRD Appendix E] |
 
 ### 3.2 Objective to ORD tolerance
 
@@ -285,7 +288,7 @@ Before presenting the confirmation, check every row and fix what fails.
 | **Anchored** | A reference has no version, or carries a generic label |
 | **Headed** | A row sits outside a capability and process-step heading |
 | **Traced** | A requirement is missing from §3.1, or a BRD `BO-N` is missing from §3.2 |
-| **In scope** | A requirement falls outside BRD §4.1 |
+| **In scope** | A requirement falls outside BRD §3.1 |
 | **Not sprawl** | A requirement restates an objective, scope row, principle or constraint |
 | **Prioritised** | `Priority` is blank |
 | **Nothing dropped** | A declined statement is absent from the routing register |
@@ -303,7 +306,7 @@ Before presenting the confirmation, check every row and fix what fails.
 | The stakeholder uses UI language ("the user clicks submit to save") | Reverse-engineer the business rule into the blueprint and strip the UI mechanics. Record the original in the routing register. Where the rule is not apparent, check with the user |
 | A requirement serves no objective | Keep it in §3.1 as **none — unfunded** and raise it at the gate. Never attach it to the nearest objective |
 | A requirement falls outside scope | Raise it at the gate. Never write it, and never widen scope from here |
-| The stakeholder holding a need is not in BRD §3 | Raise it for the author to add to the BRD. Never edit the BRD from here |
+| The stakeholder holding a need is not in BRD Appendix E | Raise it for the author to add to the BRD. Never edit the BRD from here |
 | A referenced external document has no known version | Anchor it as `[TBD — @owner, date]`. Never assume a version |
 | Two sources state the same rule differently | Surface both. Never choose one |
 | A requirement could be read two ways with different outcomes | Name the decision hidden in it, and who decides it. Never pick a reading |

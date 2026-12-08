@@ -32,7 +32,7 @@ item lives across two files, and **cross-document consistency**. It restates no 
 ## Step 1 — Find the documents and name the stage
 
 Locate the BRD — the path given, else `docs/brd/*-BRD.md`, asking which where there are several.
-Then find its stakeholder file: the path its §8 points to, else a `docs/brd/*-SR.md` whose `brd`
+Then find its stakeholder file: the path its Appendix F points to (§8 in a 1.x BRD), else a `docs/brd/*-SR.md` whose `brd`
 field carries the BRD's `doc_id`.
 
 | Stage | Found | The question this review answers |
@@ -41,7 +41,11 @@ field carries the BRD's `doc_id`.
 | **1** | The BRD, and no SR file | Is the BRD ready for `/write-stakeholder`? |
 | **2** | The BRD and a matching SR file | Are the two consistent, and together ready for ORD development? |
 
-State the stage, both paths and both Doc IDs at the head of the report.
+Name the BRD's layout: **2.x** where it carries `## 5 Approving GMs` and an `Appendix F` pointer, **1.x**
+where it carries `## 3 Stakeholders` and `## 8 Stakeholder Requirements`. Every BRD section cited
+below is given as 2.x · 1.x.
+
+State the stage, the layout, both paths and both Doc IDs at the head of the report.
 
 **Completion:** the stage is named, with the evidence that set it — the files found and the `brd`
 match, or what was looked for and not found.
@@ -75,10 +79,10 @@ verdict carries it.
 | X-2 | **Current BRD** | The SR file's `brd_version` is older than the BRD's `Version` — name both, and list what changed where it can be seen |
 | X-3 | **Objectives exist** | An SR §3.1 row cites a `BO-N` the BRD does not carry |
 | X-4 | **Every objective traced** | A BRD `BO-N` has no SR §3.2 row |
-| X-5 | **Stakeholders exist** | An SR §3.1 stakeholder is not a BRD §3.2 row |
-| X-6 | **Inside scope** | A requirement covers an area in BRD §4.2, or one absent from §4.1 |
+| X-5 | **Stakeholders exist** | An SR §3.1 stakeholder is not a BRD Appendix E · §3.2 row |
+| X-6 | **Inside scope** | A requirement covers an area in BRD §3.2 · §4.2, or one absent from §3.1 · §4.1 |
 | X-7 | **No restatement** | A requirement restates a BRD objective, principle or constraint |
-| X-8 | **Pointers resolve** | BRD §8 or §9 names a file or section that does not exist |
+| X-8 | **Pointers resolve** | BRD Appendix F · §8 or §9 names a file or section that does not exist |
 
 **Completion:** each check carries Pass or Fail with the rows that set it.
 
@@ -90,12 +94,12 @@ checks and scans — reading each item from where v2 holds it:
 | Item | Read from |
 |---|---|
 | BH-1, BH-2 | BRD §2.1 |
-| BH-3 | BRD §5.2 constraints, §7 dependencies, and §6 where an assumption carries operational weight |
+| BH-3 | BRD §4.2 · §5.2 constraints, including the *No constraint found* line; Appendix D · §7 dependencies; and Appendix C · §6 where an assumption carries operational weight |
 | BH-4 | BRD §2.2 |
-| BH-5 | BRD §3.2 |
-| BH-6 | BRD §3.1, counted against the units in §4.1 |
-| BH-7 | BRD §4, and `Phase` in the front matter |
-| BH-8 | BRD §4.1 `Owner` column. v2 carries no `Impact basis` — read every impact as *basis not recorded*, per `/review-brd`'s pre-v1.17 failure mode |
+| BH-5 | BRD Appendix E · §3.2 |
+| BH-6 | BRD §5 · §3.1, counted against the units in §3.1 · §4.1 |
+| BH-7 | BRD §3 · §4, and `Phase` in the front matter |
+| BH-8 | BRD §3.1 · §4.1 `Owner` column. v2 carries no `Impact basis` — read every impact as *basis not recorded*, per `/review-brd`'s pre-v1.17 failure mode |
 | BH-9 | SR §3.1 and §3.2 |
 | BH-10 | SR §1 and §2 |
 
@@ -163,6 +167,10 @@ v2 is lean by design. Report these once, under *What this review does not cover*
 defects:
 
 - No Appendix A or Appendix B, no separate current-vs-future-state section, and no LLM companion.
+- In a 2.x BRD, an appendix C–G that is absent was skipped because it had no content. Read it as
+  an empty register, never as a missing section.
+- In a 1.x BRD, the `write-brd-v2` gate lines *Summary cites*, *Body first*, *No leaked guidance* and
+  *Legend covers* are reported **Not applicable — 1.x layout**, not Fail.
 - Executive summary labels differ from the pack's five.
 - Stakeholder requirements carry `SR-[DOMAIN]-[PROCESS]-NNN` IDs in place of `BR-N`, and the
   stakeholder sits in traceability rather than in the requirement row.
@@ -182,7 +190,7 @@ The layout itself is not the finding.
 | Several BRDs in `docs/brd/` and none named | List them and ask which. Never pick the newest |
 | Several SR files carry the same `brd` | Name them and ask which is current. Never merge them |
 | An SR file exists whose `brd` matches no BRD | Report it as orphaned and review the BRD at Stage 1 |
-| BRD §8 points to a file that does not exist | X-8 fails, the review runs at Stage 1, and the report says the pointer is broken |
+| BRD Appendix F · §8 points to a file that does not exist | X-8 fails, the review runs at Stage 1, and the report says the pointer is broken |
 | The SR file is older than the BRD | X-2 fails. Assess both as they stand, and recommend re-running `/write-stakeholder` before the gate outcome is relied on |
 | The BRD was written by `/write-brd`, not `/write-brd-v2` | Say so and hand over to `/review-brd`. The v2 section map does not fit the pack's anatomy |
 | An ORD, PRD or other document is submitted | Stop and name the mismatch |
