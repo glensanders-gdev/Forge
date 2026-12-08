@@ -4,8 +4,7 @@
 > fixtures, prototypes, screenshots and demos. Read on demand; nothing loads it automatically.
 > The always-loaded summary is `rules/common/mock-data.md`.
 
-**Last verified:** 2026-12-08. Research and sources: `docs/research/pii-safe-mock-data.md` in the
-Forge repository.
+**Last verified:** 2026-12-08. Each value cites its source in its own row.
 
 ## The Rule
 

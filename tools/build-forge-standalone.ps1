@@ -234,6 +234,8 @@ foreach ($name in $shipped) {
 $PackRoots = [ordered]@{
     'common'       = 'rules'
     'requirements' = 'standards'
+    # rules/common/mock-data.md cites it, so it ships wherever the common pack does.
+    'mock-data'    = 'standards'
 }
 foreach ($packEntry in $PackRoots.GetEnumerator()) {
     $pack = $packEntry.Key
