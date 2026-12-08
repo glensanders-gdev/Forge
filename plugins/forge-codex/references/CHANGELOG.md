@@ -50,6 +50,11 @@ nothing said twice.** From user feedback and a `$critic` pass.
   `tables.md` and the skill's failure modes; `reporting.md` now places acceptance criteria in
   Appendix E; `tables.md` § *Core terms* gains `AC`, and § *ID Namespaces* keeps its `Owns` cells
   reader-facing because M.3 copies them verbatim; M.3 no longer repeats the `[TBD]` entry from M.1.
+- **Gate reports name what each item asks** (`$review-ord` 2.5.2, `$review-brd` 2.4.3,
+  `$review-brd-v2` 1.0.1). The shared verdict table in `GATE-PROTOCOL.md` gains an `Item` column: a
+  short plain label for each OH or BH item, written at review time from the pack's definition, so a
+  reader who does not know the pack can tell what passed or failed. The label orients; the verdict
+  is still judged against the pack's full text. Both Copilot review prompts carry the same column.
 - Frontmatter version corrected to match `manifest.json` (it read 3.0.6 against 3.1.0).
 
 ---

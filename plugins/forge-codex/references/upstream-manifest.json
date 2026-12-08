@@ -119,9 +119,9 @@
     "write-ac": "1.7.0",
     "write-agent-brief": "1.1.0",
     "roap": "1.0.1",
-    "review-brd": "2.4.2",
-    "review-brd-v2": "1.0.0",
-    "review-ord": "2.5.1",
+    "review-brd": "2.4.3",
+    "review-brd-v2": "1.0.1",
+    "review-ord": "2.5.2",
     "review-language": "1.1.0",
     "review-resume": "1.0.0",
     "write-system-prompt": "1.0.1"

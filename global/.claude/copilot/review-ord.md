@@ -166,10 +166,10 @@ Deliver the report in numbered parts if it is long. End each part but the last w
 
 ### Verdicts
 
-| # | Verdict | Evidence |
-|---|---|---|
-| OH-1 | **Met** / **Met, with a declared gap** / **Unowned gap** / **Absent** | [section or row, and what makes it that verdict] |
-| ... one row for each of OH-1 to OH-16 ... | | |
+| # | Item | Verdict | Evidence |
+|---|---|---|---|
+| OH-1 | [what the item asks for, in about 8 plain words, from its definition in the standard] | **Met** / **Met, with a declared gap** / **Unowned gap** / **Absent** | [section or row, and what makes it that verdict] |
+| ... one row for each of OH-1 to OH-16 ... | | | |
 
 ### Outcome
 
