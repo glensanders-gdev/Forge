@@ -71,7 +71,7 @@ AC-001 (PRD-001.1): Checkout for a returning customer with a saved payment
 
 An ORD register row is already a declarative statement carrying its own quantified value and its measurement population — that *is* an acceptance criterion. Carry the `Business Tolerance` across verbatim, with both labelled values where the row is a KPP.
 
-**The instrument is not in the register.** A demand-side ORD names the population and leaves the instrument to the design response, recorded at the ORD's §17. Carry the instrument from §17 where it is populated; where it is pending, write `Verification: pending design response` rather than guessing. An AC that invents an instrument re-introduces exactly the pre-emption the demand-side rule exists to prevent.
+**The instrument is not in the register.** A demand-side ORD names the population and leaves the instrument to the design response, recorded in the ORD's Appendix D (§17 in a 3.x ORD). Carry the instrument from Appendix D where it is populated; where it is pending, write `Verification: pending design response` rather than guessing. An AC that invents an instrument re-introduces exactly the pre-emption the demand-side rule exists to prevent.
 
 ORD-004 [KPP] →
 ```
@@ -81,7 +81,7 @@ AC-002 (ORD-004, KPP): 95% of customer checkouts complete within 3 seconds
 ```
 
 The tolerance is the customer's wait, not a server latency figure, and the instrument stays
-pending until §17 names one. Keep the source ID and the KPP marker in the AC text so traceability survives the move into Jira.
+pending until Appendix D names one. Keep the source ID and the KPP marker in the AC text so traceability survives the move into Jira.
 
 ### Verbatim vs reference
 
@@ -135,9 +135,9 @@ outcomes only.
 | AC ID | Criterion | Source | Verification |
 |-------|-----------|--------|--------------|
 | AC-001 | [declarative testable condition, carried verbatim] | PRD-002 | [test / measure] |
-| AC-002 | [declarative testable condition, carried verbatim] | ORD-004 (KPP) | [carried from §17, or "pending design response"] |
+| AC-002 | [declarative testable condition, carried verbatim] | ORD-004 (KPP) | [carried from Appendix D, or "pending design response"] |
 
-`Verification` is a carried copy, from the ORD's §17 or the PRD — the source stays authoritative. Change it there and
+`Verification` is a carried copy, from the ORD's Appendix D or the PRD — the source stays authoritative. Change it there and
 re-run `$write-ac`; never edit it here.
 
 ## Child Epic / Story Acceptance Criteria

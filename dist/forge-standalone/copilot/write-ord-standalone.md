@@ -25,9 +25,9 @@ the output that it was skipped; never produce the script's output by hand.
 
 ---
 name: write-ord
-version: 3.0.6
+version: 4.0.0
 category: pipeline
-description: Synthesize a call transcript, document, conversation context, or structured notes into a business-focused, demand-side Operational Requirements Document (ORD) — executive summary first, quantified business tolerances organised by ISO/IEC 25010:2023 quality characteristics, with decisions, assumptions and dependencies as first-class registers, and business rules and reporting requirements in their own appendices. Use when the user runs /write-ord, provides a transcript or document to convert into an ORD, or wants to formalise operational requirements from a conversation.
+description: Synthesize a call transcript, document, conversation context, or structured notes into a business-focused, demand-side Operational Requirements Document (ORD) — executive summary first, quantified business tolerances organised by ISO/IEC 25010:2023 quality characteristics, with the body carrying only what a reader acts on and everything else in appendices: decisions, risks, issues, assumptions and dependencies (risks and issues staged for the RAID log), business rules, reporting, acceptance criteria, traceability, impact register, related documents and glossary. Use when the user runs /write-ord, provides a transcript or document to convert into an ORD, or wants to formalise operational requirements from a conversation.
 ---
 
 # Write ORD
@@ -41,7 +41,7 @@ to consume. Run with `--llm-only [ORD path]` **[AFK]** to regenerate the compani
 ORD without running either phase.
 
 **Business-focused means the core ORD explains what outcome is required — not how it is controlled.**
-Business rules (§13) explain how decisions are made; the Reporting Requirements Appendix (§14)
+Business rules (Appendix G) explain how decisions are made; the Reporting Requirements appendix (Appendix H)
 explains what reporting consumers need; the design response explains how it is implemented. Every
 requirement passes one test: *could an executive understand it without understanding reporting,
 governance, architecture or implementation?* If not, simplify it and move the detail to an appendix.
@@ -106,7 +106,7 @@ Where available, also read: the BRD and its version, scope and out-of-scope stat
 objectives, stakeholders, dependencies, known business rules, current-state processes, the target
 date and the milestone it serves, and any Product Manager prioritisation already given.
 
-**Missing inputs are recorded, never inferred** — as an entry-position row (§12), a gap, an
+**Missing inputs are recorded, never inferred** — as an entry-position row at the Phase 1 gate, a gap, an
 assumption with an owner and a confirm-by date, or a decision item.
 
 ### Phase 1 Process
@@ -172,14 +172,15 @@ assumption with an owner and a confirm-by date, or a decision item.
 12. Identify gaps at **sub-characteristic** level — check every sub-characteristic in the
     TAXONOMY.md taxonomy. Characteristic-level checking hides gaps inside a partially-covered
     characteristic. Also identify BRD objectives with no resulting operational requirement.
-13. **Draft testable acceptance criteria** (§15, `SCN-NNN`) for each requirement — at
+13. **Draft testable acceptance criteria** (Appendix E, `SCN-NNN`) for each requirement — at
     minimum a Sunny Day. **Where the requirement is a determination, measurement or eligibility
     decision, draft both a Favourable and an Adverse Sunny Day row**: a capability that runs correctly and returns bad news is not a
     failure, and what must be true then is a separate obligation that is routinely left unstated.
     Flag any determination requirement carrying only a Favourable row.
 14. Extract **assumptions and dependencies** as first-class items. Carry `/idea` assumptions forward
     with their Status. Every assumption cited as a requirement's `Source` needs a named owner and a
-    confirm-by date.
+    confirm-by date. Extract **risks and issues** the source raises — a risk may happen, an issue
+    already has — each with an owner and the requirements it affects, for staging in Appendix F.
 15. Identify **Key Performance Parameters** — requirements whose failure means the capability is
     unfit for purpose, not merely degraded. State each as a business-failure threshold carrying
     **threshold and objective** as two labelled values.
@@ -207,7 +208,7 @@ assumption with an owner and a confirm-by date, or a decision item.
     positions, name the affected requirements, and raise a decision item.
 20. **Apply the executive-altitude test** to every extracted tolerance — `tables.md` § *Requirement
     register*. A tolerance that fails it is rewritten to its outcome, with the detail routed to a
-    `BRL-NNN` rule or a §14 definition. List each rewrite in the summary.
+    `BRL-NNN` rule or an Appendix H definition. List each rewrite in the summary.
 21. **Compute the document tier** — the weakest `Status` carried by any KPP-bearing requirement.
 22. Present the Phase 1 Summary and pause.
 
@@ -222,7 +223,17 @@ assumption with an owner and a confirm-by date, or a decision item.
 ### Entry Position
 | # | Input | Status at assignment |
 |---|---|---|
-| E1–E9 | [per TEMPLATE.md §12] | Received / Partial / Absent |
+| E1 | BRD, or the 3 load-bearing elements | Received / Partial / Absent |
+| E2 | Business stakeholder list | |
+| E3 | Named approving business owners | |
+| E4 | Contracts, obligations, SLAs, incident history | |
+| E5 | Confirmed date and the milestone it serves | |
+| E6 | Confirmed allocation percentage | |
+| E7 | Notification when the design response is issued | |
+| E8 | As-is process inventory with named owners | |
+| E9 | System estate with named owners | |
+Size, allocation, available working days, and the tier these inputs support. A record for the
+gate, not an escalation — **it is not written into the ORD**.
 
 ### Operational Problems
 | Problem | Traces to BO-N | Closed by OBJ# |
@@ -257,11 +268,11 @@ Technical figures whose underlying tolerance could not be recovered: [list, or "
 **Fired:** Yes — [the reported measures] | No — [why]
 [Where fired:] data elements identified · reconciliation classes checked
 
-### Testable acceptance criteria (§15)
+### Testable acceptance criteria (Appendix E)
 Requirements with only a Favourable Sunny Day row: [list — each needs an Adverse row, or a
 reason it is not a determination]
 
-### Business Rules (§13)
+### Business Rules (Appendix G)
 | BRL# | Group | Rule type | Required decision | Rule | Status | Owner | Affects |
 |---|---|---|---|---|---|---|---|
 Rules cited from a PRD in the chain: [list, or "none"]
@@ -279,6 +290,10 @@ Data elements `New` or `Unconfirmed`: [list] → candidate reporting-data requir
 
 ### Decisions
 | D-NNN | Decision required | Affects | Owner | Status |
+|---|---|---|---|---|
+
+### Risks and Issues
+| R-/I- | Title | Affects | Owner | Already in the RAID log? |
 |---|---|---|---|---|
 
 ### Dependencies, Related Initiatives, Referred and Out-of-Scope
@@ -327,6 +342,12 @@ BRD objectives with no resulting requirement: [list, or "none"]
 ### Vague Statements Requiring Clarification
 - "[Quote]" — needs: [missing detail]
 
+### Open Items Without an Owner or Date
+| Open item | Where it lands | Proposed owner | Needed by |
+|---|---|---|---|
+Every `[TBD]` the draft will carry, with who resolves it and by when. An item nobody will own is
+written `Unowned — open` — the gate's unowned gap, visible rather than blank.
+
 ### Proposed System Name
 [Inferred, or flagged unknown]
 
@@ -347,8 +368,12 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
 
 ### Phase 2 Process
 1. Incorporate all corrections and gap-fills from the Phase 1 confirmation.
-2. Write the ORD following TEMPLATE.md. **All eighteen sections appear, in order**;
-   a section with nothing to state says so in one line. **All nine characteristics appear at
+2. Write the ORD following TEMPLATE.md. **§1–§7 always appear**; a body section with nothing to
+   state says so in one line. **An appendix or appendix subsection with no content is skipped
+   entirely**, and letters never close up; the header's `Appendices` line lists those present.
+   **The body carries what the reader acts on; supporting detail goes to its appendix** and is cited
+   from the body by ID. **Template guidance is never copied** — only headings, header fields, table
+   header rows and the *View of* / *Declaration* blockquotes are emitted as shown. **All nine characteristics appear at
    §7.1–7.9**; a characteristic with nothing to state says so explicitly. §4.2 always names
    staffing, infrastructure and the support model as out of scope.
 3. **Assign stable IDs** — `ORD-NNN`, `OBJ-NNN`, `SCN-NNN`, `IMP-NNN`, `REF-NNN`, `BRL-NNN`,
@@ -359,53 +384,74 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
 4. **Write every requirement per the shared rules.** A complete row is a declarative
    `Business Tolerance` carrying its own quantified value, an active verb-first
    `Requirement Title`, a `Ver`, a `Status`, a named `Owner`, and a `Source`. The up-link to its
-   objective and its BRD objective lives once, at §11 — never as a register column. A KPP carries
+   objective and its BRD objective lives once, in Appendix A — never as a register column. A KPP carries
    threshold and objective as two labelled values. Where source material gives no value, write
    `[TBD — source: "quoted vague statement"]` — never invent one, and never leave a cell blank in
    place of a TBD: a blank is indistinguishable from an oversight, a TBD with an owner and a date
-   conforms to 29148.
+   conforms to 29148. **Every `[TBD]`, anywhere in the ORD, names who resolves it and by when** —
+   `[TBD — <what is missing> · owner: <named role> · by yyyy-mm-dd]`, keeping the quoted source
+   where there is one. Where the gate confirmed nobody will own it, write
+   `[TBD — <what is missing> · Unowned — open]`. A bare `[TBD]` is an absence at the handoff gate,
+   not a declared gap.
 5. **Every binding statement in §7.1–§7.12 is a row with an `ORD-NNN` ID**, and every decision,
    assumption, dependency, referred requirement and business rule is a row in its own register.
-   §7.13 is a **view**: it cites existing IDs and introduces no new values.
+   Appendix K, the service level summary, is a **view** written only where a contract, SLA or
+   reporting consumer needs it: it cites existing IDs and introduces no new values.
 6. **Write §2–§6 for the business reader.** §3 carries the operational problems, each tracing to a
-   `BO-N` and each named by the `OBJ-NNN` that closes it. §2.4 is the target operational state — a
+   `BO-N` and each named by the `OBJ-NNN` that closes it, opening with the business context. §2.3 is
+   the target operational state — a
    **view of §6**, outcomes only, no mechanism; a sentence that would change when architecture
-   picks a different option does not belong. §4.4 is the actor register, governance roles excluded.
+   picks a different option does not belong. §5 is the actor register, governance roles excluded.
    State the structural deviation in the header's `Conformance` line.
-7. **Write §13 and §14.** §13 carries every `BRL-NNN`, grouped Classification / Reporting /
-   Governance, each with owner, status and affected requirements. §14 is populated where
-   `reporting.md` fired — consumers, measure definitions, data elements, and transparency, audit
-   and acceptance evidence — and otherwise carries one line saying it did not fire.
+7. **Write Appendix G and Appendix H.** Appendix G carries every `BRL-NNN`, grouped Classification / Reporting /
+   Governance — an empty group skipped — each with owner, status and affected requirements, under
+   its declaration line. Appendix H is written where `reporting.md` fired — consumers, measure
+   definitions, data elements, and transparency and audit needs citing their `SCN-NNN` — and is
+   skipped otherwise.
 8. **Run the form self-check before saving.** Every register row: `Requirement Title` active and
    verb-first; `Business Tolerance` noun-first, passive, carrying its own quantified value; no
    modal; no "the system"; no `can [verb]`; no technical target; **passes the executive-altitude
    test**, with no classification, cut-off, reconciliation or evidence mechanism in the row. Check against TEMPLATE.md
-   § *Worked register extract*, including its wrong-form table. Report rows checked and rows
-   corrected in the coverage summary.
+   § *Worked register extract*, including its wrong-form table. Then the document checks: **no
+   sentence of TEMPLATE.md guidance** survives in the ORD; **no empty appendix or subsection**
+   remains; **nothing is said twice** — no tolerance copied outside §7 except into the Appendix K
+   view, no acceptance criterion outside Appendix E, no version table outside Appendix N; and
+   **Appendix M covers every term, acronym, ID prefix and placeholder the document uses**, and
+   nothing it does not; **every `[TBD]` names an owner and a date, or reads `Unowned — open`**;
+   **every row in Appendix A carries an orphan answer**; and **every proposed criterion in
+   Appendix E ends with its provenance tag**. Report rows checked and rows corrected in the coverage summary.
 9. **Add a supporting view only where it improves comprehension** — TEMPLATE.md § *Supporting
    views*. Every view cites authoritative IDs and adds no value of its own; an entitlement matrix
    carries a legend defining each decision value. **The lenses exist to reduce overlooked
    consequences, not to raise page count** — a document is not more complete for being longer.
-10. **Record the registers and supplementary appendices.** §8 decisions (with `Resolution`), §9
-    assumptions, §10 dependencies, related initiatives and referred requirements — four
-    classifications, never one table. §11 traceability, with `Proposed AC` — proposed, never
-    assigned; `/write-ac` mints `AC-NNN`. §12 entry position. §15 testable acceptance
-    criteria, §16 interface detail, §17 conformance (left pending until the design response is
-    issued), §18 change history.
-11. **Check traceability at §11**, which is its single home — the register carries `Source`
+10. **Record the registers and supplementary appendices**, each only where it has content:
+    Appendix A traceability, with `Proposed AC` citing `SCN-NNN` rows — proposed, never assigned;
+    `/write-ac` mints `AC-NNN`. Appendix B assumptions. Appendix C referred requirements,
+    dependencies and related initiatives — with §4.2's out-of-scope items, four classifications,
+    never one table. Appendix D conformance, skipped until the design response is issued.
+    Appendix E testable acceptance criteria. Appendix F decisions (with `Resolution`), risks and
+    issues — staged per `tables.md` § *Risk and issue*: held in full under `[R-TBD-N]` /
+    `[I-TBD-N]` until `/raid` logs them, then a citation only. Appendix I impact register,
+    Appendix J interface detail, Appendix L related documents, Appendix M glossary — M.1–M.3
+    copied verbatim from `tables.md` for the entries used — and Appendix N change history, the only
+    version record.
+11. **Check traceability in Appendix A**, which is its single home — the register carries `Source`
     only. Every requirement traces to its objective, business requirement and business objective;
-    every business rule names its owner, status and affected requirements, and §11's `Business
-    rules` column agrees with each rule's `Affects`. Flag any row with no objective **and** no source
-    as **orphan scope**, and any BRD objective with no resulting register row as a **coverage gap**.
-    Do not silently resolve either.
+    every business rule names its owner, status and affected requirements, and Appendix A's `Business
+    rules` column agrees with each rule's `Affects`. **A row that reaches no BRD objective is orphan
+    scope** — `Orphan?` reads `Yes — no BRD` when no BRD exists, and `Yes — no BRD objective` when
+    one exists but the row traces to none of its objectives. It still traces to its `OBJ-NNN` and
+    source. Flag any BRD objective with no resulting register row as a **coverage gap**. Do not
+    silently resolve either.
 12. **State the document tier** in the header — the weakest `Status` on any KPP-bearing requirement.
     **State design support** in the header too: one entry per business unit in scope, read from the
     BRD's §6 `Design support` column where it carries one. A unit with nobody committed is
     `[TBD]` with its approving GM as owner and a date before SOAP drafting. The pack checks it at
     handoff as OH-16.
 13. **Write §1 Executive Summary last**, from the register that exists: the problem, the outcome,
-    what is changing, what is not changing, and the major unresolved decisions with their owners. It
-    cites IDs and restates no value a row carries.
+    what is changing, what is not changing, and what is unresolved — open decisions, high risks, open issues and KPPs resting on `Assumed` figures, each by ID with its
+    owner. The registers are appendices, so this paragraph is the approver's only view of them in
+    the body. It cites IDs and restates no value a row carries.
 14. Save to `docs/ord/[system-name]-ORD.md`.
 15. **Generate the LLM companion** from the saved ORD by running
     `python3 scripts/llm_companion.py docs/ord/[system-name]-ORD.md --generator "/write-ord [version]"`,
@@ -415,7 +461,8 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
     companion by hand instead.
 16. Present a coverage summary: sub-characteristics fully / partially specified or listed in §7.10;
     traceability completeness; the document tier and what would raise it; counts of assumptions,
-    dependencies, related initiatives, referred requirements, business rules and open decisions;
+    dependencies, related initiatives, referred requirements, business rules, open decisions, and
+    risks and issues staged for `/raid` (with how many are already logged);
     executive-altitude rewrites; and the companion line with its row and
     record counts.
 
@@ -453,6 +500,8 @@ how the two drift. The rules below are write-ord's own.
 **Authorship, not invention**
 
 - Never invent requirements not present in or inferable from the source material — use TBD instead.
+- Never write a `[TBD]` without an owner and a date. A bare `[TBD]` fails the handoff gate as an
+  absence; one the gate left unowned is written `Unowned — open`, never left bare.
   This binds every lens output equally: thresholds, business rules, report populations, exclusions,
   calculation methods, source systems, owners, delivery agents, support teams, queue names, SLAs and
   OLAs, retry limits, escalation paths, retention periods, lifecycle transitions, status values,
@@ -481,20 +530,31 @@ how the two drift. The rules below are write-ord's own.
 
 **Structure**
 
-- Never drop, merge or reorder a section of the eighteen. A section with nothing to state says so in
-  one line; numbering never closes up around it.
-- Never write a section from the requirements-documents pack's order into a 3.x ORD — the pack map
+- Never drop, merge or reorder a body section, and never reorder or re-letter an appendix. A body
+  section with nothing to state says so in one line; an empty appendix is skipped, and letters never
+  close up around it.
+- Never write the entry position (E1–E9) into the ORD. It is a Phase 1 gate record about the
+  inputs received, not a requirement, and no handoff item assesses it there.
+- Never move supporting material into the body. Decisions, risks, issues, assumptions,
+  dependencies, business rules, reporting detail, acceptance criteria, traceability, conformance,
+  interface detail, the impact register, related documents, the glossary and
+  change history, and the service level summary, are appendices, cited from the body by ID.
+- Never let §1 omit an open decision, high risk, open issue or assumed KPP that affects a
+  KPP-bearing requirement or the scope. With the registers in appendices, §1 is where an approver
+  sees them.
+- Never write a section from the requirements-documents pack's order, or the 3.x order, into a 4.x ORD — the pack map
   is in REFERENCE.md § *Deviations*, and a hybrid matches neither.
 - Never omit the Executive Summary, and never write it before the register exists. Never let it
-  restate a value a row carries, or describe the operating state — that is §2.4's job.
-- Never let a register row fail the executive-altitude test. Simplify it and move the detail to §13
-  or §14 — never delete the detail to make the row short.
+  restate a value a row carries, restate the tier the header holds, or describe the operating
+  state — that is §2.3's job.
+- Never let a register row fail the executive-altitude test. Simplify it and move the detail to Appendix G
+  or Appendix H — never delete the detail to make the row short.
 - Never write a classification, cut-off, calculation, reconciliation, exception, retention or
-  versioning mechanism into §7 — it is a `BRL-NNN` in §13, cited by the row.
-- Never omit §13. Every ORD carries the Business Rules Appendix, grouped Classification / Reporting /
-  Governance, with the functional-content declaration in its lead.
+  versioning mechanism into §7 — it is a `BRL-NNN` in Appendix G, cited by the row.
+- Never omit Appendix G while any business rule exists. It carries its rules grouped
+  Classification / Reporting / Governance, under the functional-content declaration line.
 - Never add a reporting section to the body — reporting outcomes are §7 rows, and their detail is
-  §14.
+  Appendix H.
 - Never treat a reporting consumer as out of scope because their process does not change — a figure
   they rely on moving is an impact on them.
 - Never assume a reporting platform already holds a new attribute, dimension or data element.
@@ -502,13 +562,14 @@ how the two drift. The rules below are write-ord's own.
   table — each has its own register and test.
 - Never fill `Design support` from an approver or an actor row. Approving a unit's tolerance is not a
   commitment to answer architecture's questions, and an inferred name is the failure OH-16 exists to catch.
-- Never reword or drop the header's `**Structure:** write-ord 3.x` marker line — `/review-ord`
-  matches it verbatim to read the document against the 3.x section map.
-- Never reword the §5.2 definitions — copy them verbatim from `tables.md`. Never record a descoped
-  item as `Won't`: descoping is a §4.2 exclusion with a §18 entry.
+- Never reword or drop the header's `**Structure:** write-ord 4.x` marker line — `/review-ord`
+  matches it verbatim to read the document against the 4.x section map, and `/write-ac`,
+  `/testplan` and `/write-reqs` read it to resolve appendix citations.
+- Never reword Appendix M.1–M.3 — copy the rows the document uses verbatim from `tables.md`. Never record a descoped
+  item as `Won't`: descoping is a §4.2 exclusion with an Appendix N entry.
 - Never leave an unresolved decision or an assumption embedded in a requirement's wording — it is a
-  §8 or §9 row the requirement cites.
-- Never write "solution vision", and never let §2.4 name a mechanism, product, platform, protocol
+  Appendix F or Appendix B row the requirement cites.
+- Never write "solution vision", and never let §2.3 name a mechanism, product, platform, protocol
   or integration pattern. If a sentence would change when architecture picks a different option, it
   is not a target operational state.
 - Never give a §3 problem an ID or a threshold — `OBJ-NNN` holds the measurable form, and a problem
@@ -518,12 +579,24 @@ how the two drift. The rules below are write-ord's own.
 - Never state an impact exclusion in §4.2 prose as well as in `Treatment` — §4.2 cites the ID, and
   keeps prose only for exclusions that have no row.
 - Never put a governance role in the actor register, and never give that register an ID prefix.
-- Never omit a requirement that falls outside scope — refer it (§10.3) with a named recipient.
+- Never omit a requirement that falls outside scope — refer it (Appendix C.1) with a named recipient.
   An omitted requirement is indistinguishable from one nobody had.
-- Never mint an `AC-NNN` — §11 carries a `Proposed AC`, and `/write-ac` owns the namespace.
-- Never mint a `D-NNN` — `/raid` owns decisions. Raise them and cite the ID. Where no RAID log
-  exists, carry a numbered `[D-TBD-N]` with the owner and what must be decided, cite it by number
-  from every row it governs, and never drop the row.
+- Never mint an `AC-NNN` — Appendix A's `Proposed AC` cites `SCN-NNN` rows, and `/write-ac` owns
+  the namespace.
+- Never copy template guidance into the ORD, and never emit an empty appendix or subsection — a
+  "none" line under an appendix heading is padding. Body sections §1–§7 are the only ones that state
+  an absence.
+- Never say anything twice. A tolerance lives in §7 (Appendix K is the one permitted view); an
+  acceptance criterion lives in Appendix E; versions live in Appendix N; conformance cites the
+  `ORD#` and never copies the tolerance. The one deliberate repeat is the provenance tag on a
+  proposed criterion, which carries the requirement's status and owner so they travel with the copy.
+- Never propose an acceptance criterion without its provenance tag, and never let a KPP's proposed
+  criterion carry one figure where the threshold and objective are two.
+- Never mint a `D-NNN`, `R-NNN` or `I-NNN` — `/raid` owns decisions, risks and issues. Raise them
+  and cite the ID. Until they are logged, carry a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]`
+  with the owner, cite it by number from every row it governs, and never drop the row.
+- Never keep a full risk or issue record once `/raid` has logged it. The row becomes ID, title and
+  `Affects`; two editable copies drift.
 - Never let a supporting view carry a value, a symbol or an asterisk it does not define.
 - Never lengthen the document because more lenses were run. The lenses reduce overlooked
   consequences; they do not raise page count.
@@ -539,16 +612,16 @@ how the two drift. The rules below are write-ord's own.
 | All characteristics are gaps | Proceed — all nine still appear, each carrying an explicit statement, and every sub-characteristic is listed in §7.10. Note the ORD is a shell requiring stakeholder workshops. Do not pad it with empty tables |
 | No business owner named for any requirement | Every row is `Provisional` at best, and `Assumed` where no documentary source exists. State the tier and the E2/E3 entry-position gap. Do not invent an owner |
 | A KPP can reach only `Assumed` inside the window | Flag it at the gate as the one item warranting escalation — it is the demand the design response most needs bounded |
-| Invoked by `/write-reqs` with a joint-authoring brief | Treat the brief's ORD-bound half as the extraction scope. Own the NFRs the PRD cites; still never read the PRD. §13 is still written: rules the brief places in the PRD are cited by their PRD ID, not restated. Suppress the standalone next-steps block |
+| Invoked by `/write-reqs` with a joint-authoring brief | Treat the brief's ORD-bound half as the extraction scope. Own the NFRs the PRD cites; still never read the PRD. Appendix G is still written: rules the brief places in the PRD are cited by their PRD ID, not restated. Suppress the standalone next-steps block |
 | KPP cannot be identified from source material | Ask at the Phase 1 gate. Do not write "KPPs not yet designated" on your own authority |
 | ORD already exists at the target path | Stop. "An ORD already exists at docs/ord/. Confirm overwrite or provide a new name." |
-| No RAID log exists in the project | Record the matter in full at §8.1 (decisions) or §8.2 (risks) with a numbered `[D-TBD-N]` or `[R-TBD-N]` in the ID cell, plus a named owner and a required-by date. A placeholder is not a mint; a dropped row is a lost decision |
+| No RAID log exists in the project | Record the matter in full in Appendix F.1 (decisions), F.2 (risks) or F.3 (issues) with a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]` in the ID cell, plus a named owner and a required-by date. A placeholder is not a mint; a dropped row is a lost decision |
 | An authoring standard cannot be read | Stop and name the file. Do not draft the register, the testable acceptance criteria or any criterion from memory — the output would be indistinguishable from a conformant one |
 | Requirements conflict (e.g. same measure defined two ways) | Preserve both, record each method's decision criteria, raise `/raid add decision`, and identify the affected requirements. Never resolve it without decision authority |
-| No BRD found | Note "No BRD found." Proceed — trace each requirement to its `OBJ-NNN` and to its proximate source (contract, incident record, named stakeholder) instead of a BRD objective |
+| No BRD found | Note "No BRD found." Proceed — trace each requirement to its `OBJ-NNN` and to its proximate source (contract, incident record, named stakeholder), and mark every Appendix A row `Orphan? Yes — no BRD`. The handoff gate's OH-7 accepts an explicit orphan flag in place of a BRD objective; `No` with an empty `BO` fails it |
 | BRD objective produces no register row, or a row has no objective and no source | Flag as a coverage gap or orphan scope. Do not silently resolve |
 | Source states no MoSCoW | Write `TBD` and list it at the gate — priority is the Product Manager's decision, never a drafting choice |
-| Staffing, training, policy or infrastructure requirements raised | Record in §10.3 with a resolver group and a named recipient, and keep the §4.2 exclusion. Never write them as requirements, and never drop them |
+| Staffing, training, policy or infrastructure requirements raised | Record in Appendix C.1 with a resolver group and a named recipient, and keep the §4.2 exclusion. Never write them as requirements, and never drop them |
 | Source names statuses or a lifecycle but no transitions | Extract the states, raise the missing transitions as gaps, and ask at the gate. Distinguish rollback after failed processing from reversal after successful processing — a source stating one has not stated the other |
 | Source states only the individual case where bulk processing is in scope | Extract the individual requirement. Raise bulk validation, partial bulk failure, bulk summary and manual fallback as gaps. Never carry the individual behaviour across |
 | Source gives an engineering threshold and no business tolerance | Keep the technical wording as `Source` evidence, carry `[TBD — source: "…"]` as the tolerance, and raise it at the gate. Never promote the figure to the requirement |
@@ -558,16 +631,16 @@ how the two drift. The rules below are write-ord's own.
 | A lens has no trigger in the source | Do not run it, do not report it, and do not record it as a coverage gap — an inapplicable lens is not a gap, the same rule the *(AI)* subsections follow |
 | A lens is run and finds nothing | Report "not evidenced". Never report it as satisfied — the two are different findings and only one is safe to act on |
 | Source states an impact but no treatment | `Treatment` is `[TBD]`. Ask at the gate. Never infer `No change required` from silence — that is the disposition most expensive to get wrong |
-| Source states a design disposition — "migrated", "decommissioned", "extended" | Refuse it as a treatment. Record the wording as `Source` evidence, set `Treatment` from the scope enum, and refer the design question (§10.3) |
+| Source states a design disposition — "migrated", "decommissioned", "extended" | Refuse it as a treatment. Record the wording as `Source` evidence, set `Treatment` from the scope enum, and refer the design question (Appendix C.1) |
 | A role name is the only evidence of authority | Record the actor and its operational role. Leave authority `[TBD]` — attendance, participation, approval and ownership are never inferred from a name |
 | Source has no BRD and no `BO-N` to trace §3 to | §3 is the ORD's own origin record. Trace each problem to its proximate source — contract, incident record, named stakeholder — and note the absence at E1 |
-| §2.4 cannot be written without naming a mechanism | The source has given a solution, not a target state. Write what is true for the business regardless of the mechanism; refer the rest (§10.3) and flag it at the gate |
+| §2.3 cannot be written without naming a mechanism | The source has given a solution, not a target state. Write what is true for the business regardless of the mechanism; refer the rest (Appendix C.1) and flag it at the gate |
 | Form self-check finds a row failing `language.md` | Correct it and count it. Report rows checked and rows corrected — a self-check reporting zero corrections on a first draft was not run |
-| A source statement mixes an outcome with its control logic | Split it: the outcome is the §7 row, the logic a `BRL-NNN` in §13 the row cites. List the split under *Executive-altitude rewrites* |
+| A source statement mixes an outcome with its control logic | Split it: the outcome is the §7 row, the logic a `BRL-NNN` in Appendix G the row cites. List the split under *Executive-altitude rewrites* |
 | Reporting is affected but the source names no consumer | Raise each consumer class at the gate as a question. Never infer a consumer, and never conclude there are none |
 | A measure needs an attribute or dimension with no evidence it exists | `DAT-NNN` with `Availability: Unconfirmed`, and a candidate reporting-data requirement at the gate. Never assume the reporting platform holds it |
 | An adjacent programme is named and its relationship is unclear | Apply the four tests in `tables.md` § *Related initiative*. Where none decides it, list it at the gate — never default it to a dependency |
-| An existing ORD in the 2.x structure is to be revised | Do not restructure silently. Ask at the gate whether to migrate it to the 3.x structure using the REFERENCE.md section map, or to revise in place under 2.x |
+| An existing ORD in the 2.x or 3.x structure is to be revised | Do not restructure silently. Ask at the gate whether to migrate it to the 4.x structure using the REFERENCE.md section map, or to revise in place under its own structure and keep its marker line |
 | Statement marked out of scope but written as an active commitment | Consistency-sweep finding. Do not delete and do not honour it — raise it at the gate and record the human's answer |
 
 ---
@@ -616,13 +689,13 @@ lens 14 are unconditional; every other lens is gated by its trigger.
 | 6 | **Processing mode** | More than one mode is in scope or implied — individual and bulk, or manual and automated | Individual processing; bulk processing; manual processing; automated processing; mode switching and who authorises it; human review; override; approval; reprocessing; bulk validation; partial bulk failure; bulk summary reporting; manual fallback | §7.8.1; §7.2.2 Fault Tolerance; `BRL-NNN`; `SCN-NNN` |
 | 7 | **Role, authority and cross-party consequence** | More than one party, team or organisation touches the same record or service | Submitter; initiator; viewer; editor; approver; executor; reviewer; override authority; owner of the affected service or record; party notified; party financially or operationally affected | §7.3 Security; §7.7; `BRL-NNN`; decision item |
 | 8 | **Access and entitlement** | The source states who may do what | Read; create; update; delete; approve; execute; override; administer; audit; bulk authority distinct from individual authority | §7.3.1 Confidentiality rows, with an optional entitlement view |
-| 9 | **Reported measure** | The `reporting.md` trigger fires | That file's class map in full, including the clock; every reporting consumer class it lists; whether each needed attribute, dimension and data element already exists | Per `reporting.md`: outcome rows in §7, measure definitions at §14.2, consumers at §14.1, `DAT-NNN` at §14.3, rules at §13 |
+| 9 | **Reported measure** | The `reporting.md` trigger fires | That file's class map in full, including the clock; every reporting consumer class it lists; whether each needed attribute, dimension and data element already exists | Per `reporting.md`: outcome rows in §7, measure definitions in Appendix H.2, consumers in Appendix H.1, `DAT-NNN` in Appendix H.3, rules in Appendix G |
 | 10 | **Data governance and auditability** | Data drives an operational decision or a reported figure | Confirmed source; ownership; definition; lineage; transformation; rule version; effective date; the ISO/IEC 25012 characteristic and its tolerance; duplicate and omission control; attribution; retention; audit reconstruction; reconciliation between operational and reported views | `DAT-NNN`; §7.6.2 Analyzability; §7.3.3 |
 | 11 | **Diagnostics and observability** | Monitoring, service health, assurance, testing or fault detection is in scope | How the condition is detected; diagnostic inputs; test outcomes; the evidence supporting a determination; isolated versus common-cause behaviour; correlation across related services, devices, locations or events; neighbouring-service comparison; false-positive and false-negative consequence; threshold consistency across channels; cross-channel outcome consistency; manual test availability; automated test use; operator visibility; escalation on diagnostic outcome; visibility of failed or inconclusive tests | §7.6.2 Analyzability; §7.2; §7.7; `BRL-NNN` |
 | 12 | **Commercial and charging consequence** | A lifecycle, performance, eligibility or reporting change can affect what is charged, credited or rebated | Charge commencement; charge cessation; rebate eligibility; fee treatment; credit or adjustment; effective date; billing stop and restart; downstream billing notification; invoice representation; dispute and enquiry handling; reconciliation from source event through calculation to applied amount; effect on another party | `IMP-NNN`; `BRL-NNN`; §7.3.2 Integrity; §7.8.1; `REF-NNN` where commercial owns the answer |
 | 13 | **Calendar and timing basis** | Any period, deadline, window, blackout or notification interval appears | Calendar basis; timezone; the holiday jurisdiction — state, territory, national or contractual; business-hour definition; commencement event; completion event; whether the starting day counts; cut-off time; weekend treatment; after-hours treatment; blackout dates; pause and resume | The `Business Tolerance` sentence itself, or a `[TBD]` on it |
 | 14 | **Cross-requirement consistency** | Always — run last, before the summary is presented | See § *The consistency sweep* below | Consolidation, or a decision item |
-| 15 | **Delivery and portfolio context** | The source explicitly names a programme, capability, epic or delivery item | Only what is explicit: BRD source; stakeholder source; business owner; programme or initiative; capability; epic; related delivery item; milestone; current scope decision; superseded or duplicate relationship | §11's write-back columns; §10.2 for an initiative this document neither depends on nor delivers |
+| 15 | **Delivery and portfolio context** | The source explicitly names a programme, capability, epic or delivery item | Only what is explicit: BRD source; stakeholder source; business owner; programme or initiative; capability; epic; related delivery item; milestone; current scope decision; superseded or duplicate relationship | Appendix A's write-back columns; Appendix C.3 for an initiative this document neither depends on nor delivers |
 
 ### Six traps these lenses exist to catch
 
@@ -635,7 +708,7 @@ obligation.
 **A correctly processed rejection is not a failure.** An adverse determination, a "Not Met", a
 failure to qualify — each is a Sunny Day with `Outcome: Adverse`, and what must be true then is a
 separate obligation. Where the source supports it, also state the inconclusive or insufficient-data
-behaviour and who reviews it. Testable acceptance criteria (§15) do not discharge this: where the
+behaviour and who reviews it. Testable acceptance criteria (Appendix E) do not discharge this: where the
 business requires a failed update to leave the last valid record unchanged, that is a register row
 *and* a Rainy Day testable acceptance criterion.
 
@@ -684,8 +757,8 @@ follows is the extraction judgement that precedes it.
 Drop the wrapper — *"the solution shall ensure"*, *"the system must"*, *"I want the ability to"*,
 *"users can"* — and lead with the governed object, event, population, process or outcome, stated as
 a delivered fact. Remove the technical mechanism wherever the business-visible outcome stands
-without it; retain the mechanism as `Source` evidence, interface detail (§16), a dependency,
-a constraint (§7.11), or referred response-side content (§10.3).
+without it; retain the mechanism as `Source` evidence, interface detail (Appendix J), a dependency,
+a constraint (§7.11), or referred response-side content (Appendix C.1).
 
 > ✗ `The solution shall ensure the transaction uses database rollback on failure`
 > ✓ `The last valid record is unchanged after a failed update`
@@ -710,11 +783,11 @@ what makes a KPP — and the declared deviation from the requirements-documents 
 the skill reads it:
 
 | File | Holds | Read in |
-|---|---|---|
+|---|---|---|---|
 | **REFERENCE.md** (this file) | Demand-side scope · requirement status taxonomy · KPPs · deviation map to the pack | Both phases |
 | [TAXONOMY.md](TAXONOMY.md) | ISO/IEC 25010:2023 characteristics · ISO/IEC 25059:2023 AI extension · 2011→2023 changes | Phase 1 — classification and gap check |
 | [ELICITATION.md](ELICITATION.md) | Elicitation lenses · consistency sweep · extraction judgement | Phase 1 — extraction |
-| [TEMPLATE.md](TEMPLATE.md) | The eighteen-section ORD template · supporting views · worked register extract | Phase 2 — writing and self-check |
+| [TEMPLATE.md](TEMPLATE.md) | The ORD template — seven-section body, Appendices A–N · supporting views · worked register extract | Phase 2 — writing and self-check |
 
 ---
 
@@ -726,7 +799,7 @@ solutioning: architecture, security, operations and service management sit **dow
 answer this document. They do not contribute to it.
 
 **Four artefacts, four questions.** The core ORD explains *what outcome is required*. The Business
-Rules Appendix (§13) explains *how decisions are made*. The Reporting Requirements Appendix (§14)
+Rules appendix (Appendix G) explains *how decisions are made*. The Reporting Requirements appendix (Appendix H)
 explains *what reporting consumers need*. The design response explains *how it will be implemented*
 — and is not this document.
 
@@ -735,7 +808,7 @@ system entering service — are not part of a 25010-anchored ORD covering proces
 
 | Classic section | Treatment |
 |---|---|
-| Staffing and organisational requirements | **Out of scope** — stated in §4.2, content raised is referred (§10.3) |
+| Staffing and organisational requirements | **Out of scope** — stated in §4.2, content raised is referred (Appendix C.1) |
 | Infrastructure and facilities | **Out of scope** — stated in §4.2, answered in the design response |
 | Support model (tiers, FTE, rosters) | **Out of scope.** The operating model is the design response's to specify |
 | Supportability of the system | **In scope**, under Maintainability — what must be observable, diagnosable and recoverable, and what a support function resolves without engineering |
@@ -754,7 +827,7 @@ omission. Status describes the maturity of a **business demand statement**, not 
 threshold — the ORD carries no technical thresholds.
 
 | Status | Definition | Evidence required |
-|---|---|---|
+|---|---|---|---|
 | **Committed** | The business owner has stated and agreed the tolerance, and it traces to an obligation, contract, incident record or explicit business decision | Owner name, date, forum, and the underlying source |
 | **Provisional** | The tolerance derives from something real — an existing SLA, contract, incident history, an analogous service — but no business owner has confirmed it applies here | Source citation |
 | **Assumed** | No business owner and no documentary source; the figure is a stated assumption | An `ASM-NNN` row that is testable, with a named owner, a confirm-by date, and the consequence if wrong |
@@ -806,52 +879,79 @@ discovered by a reviewer.
 **Why.** Field use showed the pack's order reads as a design and governance specification: the
 executive reads three sections before learning what outcome is wanted, and detailed controls crowd
 the requirements an approver has to sign. The 3.0.0 order leads with the outcome, keeps the register
-at executive altitude, and moves *how decisions are made* (§13) and *what reporting consumers need*
-(§14) into appendices.
+at executive altitude, and moves *how decisions are made* (Appendix G) and *what reporting consumers need*
+(Appendix H) into appendices.
 
-**Every 3.x ORD carries the marker line** `**Structure:** write-ord 3.x — deviation from the requirements-documents pack declared` in its header, verbatim. It is
-what `/review-ord` matches to switch to this map; reword it and the review falls back to the pack's
-layout and reports the structure as defects.
+**From write-ord 4.0.0 the body carries only what a reader acts on.** §1–§7 run outcome → problem →
+scope → actors → objectives → requirement register. Everything a reader looks up when needed moves
+to Appendices A–N, cited from the body by ID, and **an appendix with no content is skipped** — the
+header's `Appendices` line lists those present. Nothing is dropped or summarised; only its place
+moves. **What is still open is surfaced, not hidden:** §1 names every open decision, high risk,
+open issue and assumed KPP by ID and owner, and the header states the tier. Business context opens
+§3, so §2.3 is the target operational state; the actor register moves from §4.4 to §5; §6 and §7
+keep their 3.x numbers, so §7.x.y still equals pack §3.x.y.
+
+**Appendix letters follow the pack.** A Traceability, B Assumptions, C Referred requirements (with
+dependencies and related initiatives), D Conformance and E Scenarios carry the pack's own letters —
+the same letters a 2.x ORD used — and the appendices the pack does not have follow from F. A
+reviewer who knows the pack reads A–E without the map.
+
+**Risks and issues are staged, not kept.** The ORD records them while it is written, under
+`[R-TBD-N]` and `[I-TBD-N]`, in columns that match `/raid`'s tables. Once `/raid` logs one, the
+RAID log is authoritative and the ORD row is reduced to a citation — see `tables.md` § *Risk and
+issue*.
+
+**Every 4.x ORD carries the marker line** `**Structure:** write-ord 4.x — deviation from the requirements-documents pack declared` in its header, verbatim
+(a 3.x ORD carries the same line reading `write-ord 3.x`). It is what `/review-ord` matches to
+switch to this map, and what `/write-ac`, `/testplan` and `/write-reqs` read to tell an appendix
+citation from a 3.x section number; reword it and the review falls back to the pack's layout and
+reports the structure as defects.
 
 **Content is unchanged in kind; only its place moves.** Every item the pack's gate (OH-1 – OH-16)
 assesses is still produced. A reviewer applying the pack resolves each pack section through this
-map:
+map, reading the column that matches the ORD's marker line:
 
-| Pack § | Pack section | This document |
-|---|---|---|
-| — | Executive Summary *(not in pack)* | **§1** — mandatory |
-| 1.1 | Purpose | §2.1 |
-| 1.2 | Business objective traced from the BRD | §2.2 |
-| 2.1 | Business context | §2.3 |
-| — | Target operational state *(not in pack)* | §2.4 |
-| — | Operational problem statement *(not in pack)* | §3 |
-| 1.3 | Operational scope, in and out | §4.1, §4.2 |
-| 2.2 | Impact register | §4.3 |
-| — | Operational actor register *(not in pack)* | §4.4 |
-| 1.4 | Related documents | §4.5 |
-| 1.5 | Definitions | §5 (with acronyms) |
-| — | Operational objectives *(not in pack)* | §6 |
-| 3.1–3.9 | The nine ISO/IEC 25010 characteristics | **§7.1–§7.9** — sub-numbering unchanged, so pack §3.x.y is §7.x.y |
-| 3.10 | Coverage gaps | §7.10 |
-| 4 | Operating environment and constraints | §7.11 |
-| 5 | Operational hours and escalation tolerance | §7.12 |
-| 6 | *Not used* — staffing | Declared out of scope in §4.2 |
-| 7 | Service level requirements (view) | §7.13 |
-| 8 | *Not used* — infrastructure | Declared out of scope in §4.2 |
-| 9 | Trade-offs, risk and dependencies | §8 Decisions (8.1 open, 8.2 trade-offs and risks) · §10.1 Dependencies |
-| — | Related initiatives *(not in pack)* | §10.2 |
-| App. A | Traceability | §11 |
-| App. B | Assumption register | **§9** — promoted to the body |
-| App. C | Referred requirements | §10.3 |
-| App. D | ORD → SOAP conformance | §17 |
-| App. E | Scenario catalogue | §15 Testable acceptance criteria |
-| 2.3 | Entry position record | §12 |
-| — | Business rules *(pack: conditional, declared)* | §13 — every ORD, declared |
-| — | Reporting detail *(not in pack)* | §14 — where `reporting.md` fires |
-| — | Interface detail · Change history | §16 · §18 |
+| Pack § | Pack section | This document (4.x) | 3.x ORD |
+|---|---|---|---|
+| — | Executive Summary *(not in pack)* | **§1** — mandatory | §1 |
+| — | Document control | Appendix N — the only version record | Document Control · §18 |
+| 1.1 | Purpose | §2.1 | §2.1 |
+| 1.2 | Business objective traced from the BRD | §2.2 | §2.2 |
+| 2.1 | Business context | §3, opening paragraph | §2.3 |
+| — | Target operational state *(not in pack)* | §2.3 | §2.4 |
+| — | Operational problem statement *(not in pack)* | §3 | §3 |
+| 1.3 | Operational scope, in and out | §4.1, §4.2 | §4.1, §4.2 |
+| 2.2 | Impact register | Appendix I | §4.3 |
+| — | Operational actor register *(not in pack)* | §5 | §4.4 |
+| 1.4 | Related documents | Appendix L | §4.5 |
+| 1.5 | Definitions | Appendix M — core terms, status definitions, identifiers, document terms | §5 |
+| — | Operational objectives *(not in pack)* | §6 | §6 |
+| 3.1–3.9 | The nine ISO/IEC 25010 characteristics | **§7.1–§7.9** — sub-numbering unchanged, so pack §3.x.y is §7.x.y | §7.1–§7.9 |
+| 3.10 | Coverage gaps | §7.10 | §7.10 |
+| 4 | Operating environment and constraints | §7.11 | §7.11 |
+| 5 | Operational hours and escalation tolerance | §7.12 | §7.12 |
+| 6 | *Not used* — staffing | Declared out of scope in §4.2 | §4.2 |
+| 7 | Service level requirements (view) | Appendix K — only where a consumer needs it | §7.13 |
+| 8 | *Not used* — infrastructure | Declared out of scope in §4.2 | §4.2 |
+| 9 | Trade-offs, risk and dependencies | Appendix F (F.1 decisions, F.2 risks and trade-offs) · Appendix C.2 dependencies | §8 · §10.1 |
+| — | Issues *(not in pack)* | Appendix F.3 | — |
+| — | Related initiatives *(not in pack)* | Appendix C.3 | §10.2 |
+| App. A | Traceability | Appendix A | §11 |
+| App. B | Assumption register | Appendix B | §9 |
+| App. C | Referred requirements | Appendix C.1 | §10.3 |
+| App. D | ORD → SOAP conformance | Appendix D — once the response is issued | §17 |
+| App. E | Scenario catalogue | Appendix E | §15 |
+| 2.3 | Entry position record | **Not carried** — reported at the Phase 1 gate; no handoff item assesses it | §12 |
+| — | Business rules *(pack: conditional, declared)* | Appendix G — where any rule exists, declared | §13 |
+| — | Reporting detail *(not in pack)* | Appendix H — where `reporting.md` fires | §14 |
+| — | Interface detail | Appendix J | §16 |
+
+**A skipped appendix is not a missing pack section.** Where the map points at an appendix the ORD
+does not carry, the source had nothing for it: no assumption, no rule, no interface, no response
+yet. Read the absence against the header's `Appendices` line, not as a defect.
 
 **The 25010 sub-numbering is the one thing deliberately kept.** §7.x.y equals pack §3.x.y in every
-ORD, so the requirement-to-section map, the nine-characteristics quick reference and the
+3.x and 4.x ORD, so the requirement-to-section map, the nine-characteristics quick reference and the
 `reporting.md` / `ai.md` class maps translate by one digit and no lookup.
 
 Also retained as extensions: `IMP-NNN.Treatment` (scope disposition, enum closed in `tables.md`),
@@ -905,7 +1005,7 @@ Can the system exchange information and coexist with other systems?
 
 *ORD relevance:* what must keep working with each named counterpart system or party, and the
 business consequence when an exchange fails or arrives late — never a protocol or integration
-pattern. Technical attributes of an existing interface go to §16 as specification, not commitment.
+pattern. Technical attributes of an existing interface go to Appendix J as specification, not commitment.
 
 ### 4. Interaction Capability — ORD §7.7 *(formerly Usability — 2011)*
 Can specified users operate the system to achieve their goals?
@@ -919,7 +1019,7 @@ Can specified users operate the system to achieve their goals?
 
 *ORD relevance:* who must be able to use it and to what standard — an accessibility obligation
 (WCAG 2.2 AA where policy or law requires it), how quickly a new operator reaches competence, and
-what a customer completes without assistance. Training itself is referred (§10.3), never a
+what a customer completes without assistance. Training itself is referred (Appendix C.1), never a
 requirement here.
 
 ### 5. Reliability — ORD §7.2
@@ -1024,7 +1124,7 @@ AI consumed as a service. Re-check before treating this patch as stable.
 
 # write-ord — ORD Template
 
-The eighteen-section template Phase 2 writes, the supporting views it permits, and the worked
+The template Phase 2 writes — a seven-section body and Appendices A–N — the supporting views it permits, and the worked
 register extract every row is checked against. Scope, status and KPP rules are in
 [REFERENCE.md](REFERENCE.md).
 
@@ -1088,7 +1188,7 @@ dropped.
 | ✗ Written as a control | ✓ Outcome in the register | Detail moves to |
 |---|---|---|
 | `A resolution recorded after 17:00 on the fifth business day after month end is counted in the following month and the prior month is restated` | `The monthly figure is published within 5 business days of month end and is complete for that month` | `BRL-NNN` Reporting · Cut-off and Late-arriving data |
-| `Source, included, excluded and exception populations are reconciled record by record and in aggregate, and any variance is explained before publication` | `A published figure is reconciled to its source records before it is published` | `BRL-NNN` Governance · Reconciliation · §14.2 |
+| `Source, included, excluded and exception populations are reconciled record by record and in aggregate, and any variance is explained before publication` | `A published figure is reconciled to its source records before it is published` | `BRL-NNN` Governance · Reconciliation · Appendix H.2 |
 | `A figure found wrong after publication is recalculated under the rule version then in force. It is flagged as restated and resubmitted with a variance explanation` | `A published figure later found wrong is corrected in the next reporting cycle` | `BRL-NNN` Reporting · Restatement · Governance · Rule versioning |
 
 **The same requirements written wrong**
@@ -1101,7 +1201,7 @@ dropped.
 | `Notify affected parties promptly` | Verb-first is correct for a *title*; a tolerance is noun-first and passive, and "promptly" is unquantified |
 | `Order capture is restored within 4 hours` (title cell) | A title commands and carries no value — this is a tolerance in the wrong column |
 | `Attendance data is appropriately segregated` | Unquantified adjective. Name the population that may see it |
-| `Each determination retains a stable identifier linking the outcome to its originating record and the rule decision applied` | A control, not an outcome. No executive can read it; state *auditable and reproducible* and move the mechanism to a §13 governance rule |
+| `Each determination retains a stable identifier linking the outcome to its originating record and the rule decision applied` | A control, not an outcome. No executive can read it; state *auditable and reproducible* and move the mechanism to an Appendix G governance rule |
 
 ---
 
@@ -1109,14 +1209,28 @@ dropped.
 
 Save output to `docs/ord/[system-name]-ORD.md`.
 
-**The register schema, and the objective, scenario, business-rule, decision, related-initiative,
-impact, referred-requirement, assumption and dependency schemas are defined once** in
-`tables.md`; the reporting consumer, measure definition and data
-element schemas in `reporting.md`. They are authoritative there. This template shows where each
-lands and what each section is for — it does not restate a column set.
+**The register schema, and the objective, scenario, business-rule, decision, risk and issue,
+related-initiative, impact, referred-requirement, assumption and dependency schemas are defined
+once** in `tables.md`; the reporting consumer, measure definition
+and data element schemas in `reporting.md`. They are authoritative there. This template shows where
+each lands — it does not restate a column set.
 
-**Numbering is fixed.** Every section from §1 to §18 appears in every ORD, in this order. A section
-with nothing to state says so in one line — it is never dropped, and nothing closes up around it.
+**The body carries what a reader acts on; the appendices carry what a reader looks up.** §1–§7 are
+the outcome, the problem, the scope, the actors, the objectives and the requirement register. What
+is still open — decisions, risks, issues and assumed figures — is surfaced in §1 by ID. Every
+appendix is cited from the body by ID, holds detail, never a second commitment, and never repeats
+another section.
+
+**Body sections always appear; empty appendices never do.** §1–§7 appear in every ORD, and a body
+section with nothing to state says so in one line. **An appendix, or an appendix subsection, with
+no content is skipped entirely** — no heading, no "none" line. Letters are fixed by content and never
+close up: an ORD carrying no decisions, risks or issues goes from Appendix E to Appendix G. The
+header's `Appendices` line lists the ones present.
+
+**What is emitted.** Headings, header fields, table header rows and the italic blockquotes that open
+*View of* or *Declaration* are written into the ORD as shown. **Every other sentence below is
+guidance to the author and is never copied into the ORD** — the author writes the section's
+content in its place.
 
 ```markdown
 # Operational Requirements Document
@@ -1132,23 +1246,17 @@ with nothing to state says so in one line — it is never dropped, and nothing c
 **Classification:** [Internal / Confidential / Restricted]
 **Conformance:** ISO/IEC/IEEE 29148:2018 (stakeholder and system requirements), organised by
 ISO/IEC 25010:2023 quality characteristics at §7.
-**Structure:** write-ord 3.x — deviation from the requirements-documents pack declared — section map in
+**Appendices:** [the appendices present, by letter and title — e.g. `A Traceability · B Assumptions · E Testable Acceptance Criteria`]
+**Structure:** write-ord 4.x — deviation from the requirements-documents pack declared — section map in
 write-ord REFERENCE.md § *Deviations from the requirements-documents pack*.
-
----
-
-### Document Control
-
-| Version | Date | Author | Changes |
-|---|---|---|---|
-| 1.0 | YYYY-MM-DD | [Name] | Initial draft |
 
 ---
 
 ## 1. Executive Summary
 
-> *Narrative. Introduces no commitment that is not a row elsewhere, and restates no value a row
-> already carries — cite `ORD-NNN`, `OBJ-NNN` and `D-NNN` instead of repeating the figure.*
+Narrative. Introduces no commitment that is not a row elsewhere, and restates no value a row
+already carries — cite `ORD-NNN`, `OBJ-NNN`, `D-NNN`, `R-NNN`, `I-NNN` and `ASM-NNN` instead of
+repeating the figure.
 
 **Mandatory, and written last** — from the register that exists, never from the brief, which is how
 a summary comes to promise what the register does not contain. Five short paragraphs, in order:
@@ -1158,11 +1266,13 @@ a summary comes to promise what the register does not contain. Five short paragr
 3. **What is changing** — the processes, systems and reporting touched (`IMP-NNN` with
    `Treatment: Addressed`).
 4. **What is not changing** — the deliberate exclusions, citing §4.2.
-5. **Major unresolved decisions** — each open `D-NNN` that affects a KPP-bearing requirement or the
-   scope, with its owner, and the document tier.
+5. **What is unresolved** — each open decision, high risk and open issue
+   that affects a KPP-bearing requirement or the scope, and each KPP resting on an `Assumed`
+   figure — every one by ID with its owner. The full registers are Appendices F and B, and the tier is in the header; this
+   paragraph is how an approver sees what they are signing up to without opening them.
 
 For a reader who reads nothing else. **It never describes the operating state in detail** — that is
-§2.4's job.
+§2.3's job.
 
 ---
 
@@ -1176,10 +1286,7 @@ The Business Requirements Document (BRD) objective(s) this Operational Requireme
 serves, by `BO-N`. Where no BRD exists, say so and name the proximate
 source.
 
-### 2.3 Business context
-The operational mission this change serves. Prose by design.
-
-### 2.4 Target operational state
+### 2.3 Target operational state
 
 > *View of §6. Cites `OBJ-NNN`; states no value of its own and introduces no commitment.*
 
@@ -1195,7 +1302,8 @@ solution content from every author who reads it.
 
 ## 3. Problem Statement
 
-The specific operational problems this change addresses, **each stated as a problem whose solution
+Open with the business context — the operational mission this change serves, in a short
+paragraph. Then state the specific operational problems this change addresses, **each stated as a problem whose solution
 is unknown**. Prose. Each traces to a `BO-N`; each `OBJ-NNN` at §6 names the problem it closes.
 
 The BRD's problem is enterprise-level; this is the operational drill-down, and it is what lens 1
@@ -1218,50 +1326,19 @@ impact, `IMP-NNN.Treatment` is authoritative and this section cites the ID; pros
 exclusions that have no row.
 
 An out-of-scope item is excluded and delivered by nobody as a result of this document. Something
-another owner will deliver is a referred requirement (§10.3); adjacent work is a related initiative
-(§10.2). A deferred item still in scope is a `Won't` register row, not an exclusion.
+another owner will deliver is a referred requirement (Appendix C.1); adjacent work is a related initiative
+(Appendix C.3). A deferred item still in scope is a `Won't` register row, not an exclusion.
 
 **A descoped item** — in scope at an earlier version, removed since — is an exclusion here marked
-`Descoped in v[N]`, with the §18 entry recording when, by whom and why.
-
-### 4.3 Impact register
-What the change touches, who owns it, and whether this document addresses it — identification and
-accountability, never target state. `IMP-NNN` schema in `tables.md`, including the closed
-`Treatment` enum.
-
-### 4.4 Operational actors
-Who and what the operational process runs through. Schema in `tables.md` § *Operational actor*.
-**No ID: the actor name is the key.** Governance roles are not actors — they go in the header and
-at §12 (E2, E3). Reporting consumers are listed at §14.1, not here, unless they also act in the
-process.
-
-### 4.5 Related documents
-The reference list: every source this ORD cites, including the BRD, contracts, legislation,
-standards, incident records and existing service level agreements (SLAs). Schema in `tables.md` § *Reference list*, with
-citation forms from `language.md` § *Citing Sources*. One row for each source cited anywhere in the
-document, and no row that nothing cites.
-
-| Cited as | Full citation | Type |
-|---|---|---|
+`Descoped in v[N]`, with the Appendix N entry recording when, by whom and why.
 
 ---
 
-## 5. Glossary
+## 5. Operational Actors
 
-### 5.1 Terms
-Terms and acronyms used here, one table. Adopt ISO/IEC/IEEE 24765 and, for AI, ISO/IEC 22989:2022
-terms rather than coining local ones.
-
-| Term | Definition |
-|---|---|
-
-### 5.2 Prioritisation and status definitions
-The `MoSCoW`, `KPP`, `Status` and rule-status definitions, copied **verbatim** from `tables.md`
-§ *Prioritisation and status definitions*, including its note distinguishing `Won't` from out of
-scope and descoped. Never reworded per document. Head the table with this view note, on one
-paragraph immediately above it:
-
-> *View of `tables.md` § Prioritisation and status definitions. Copied verbatim; this table adds no new commitments.*
+Who and what the operational process runs through. Schema in `tables.md` § *Operational actor*.
+**No ID: the actor name is the key.** Governance roles are not actors — they go in the header. Reporting consumers are listed in Appendix H.1, not here, unless they also act in the
+process.
 
 ---
 
@@ -1278,14 +1355,14 @@ carry `[TBD — source: "…"]`; never invent a baseline. Each objective names t
 Organised by ISO/IEC 25010:2023 characteristic. **All nine appear, every time.** Register schema in
 `tables.md` § *Requirement register — the demand-side ORD*.
 
-> **Executive altitude.** Every `Business Tolerance` passes the test in `tables.md`: an executive
-> understands it without understanding reporting, governance, architecture or implementation.
-> Classification, cut-off, reconciliation and evidence detail is cited from §13 or §14, never
-> written into the row.
-> **[AI]** prefixes a `Business Tolerance` governed by `ai.md`.
-> **KPP** is its own column and carries threshold and objective as 2 labelled values.
-> **`Ver`** is the requirement's own version. **Traceability is not a register column** — it lives
-> once, at §11. No row states a technical target.
+**Executive altitude.** Every `Business Tolerance` passes the test in `tables.md`: an executive
+understands it without understanding reporting, governance, architecture or implementation.
+Classification, cut-off, reconciliation and evidence detail is cited from Appendix G or Appendix H, never
+written into the row.
+**[AI]** prefixes a `Business Tolerance` governed by `ai.md`.
+**KPP** is its own column and carries threshold and objective as 2 labelled values.
+**`Ver`** is the requirement's own version. **Traceability is not a register column** — it lives
+once, in Appendix A. No row states a technical target.
 
 **Sub-characteristics with no requirement are omitted from the body** and listed once in §7.10.
 **Characteristics are never omitted** — one with nothing to state says so explicitly.
@@ -1297,7 +1374,7 @@ A supporting view is permitted inside the subsection it serves — see § *Suppo
 | 7.1 | Performance Efficiency | Time Behavior · Resource Utilization · Capacity |
 | 7.2 | Reliability | Availability · Fault Tolerance · Recoverability · Faultlessness · **Robustness** *(AI)* |
 | 7.3 | Security | Confidentiality · Integrity · Non-repudiation and Accountability · Authenticity · Resistance · Compliance Frameworks · **Prompt Injection and Model Attack Surface** *(AI)* |
-| 7.4 | Compatibility | Interoperability *(detail → §16)* · Coexistence |
+| 7.4 | Compatibility | Interoperability *(detail → Appendix J)* · Coexistence |
 | 7.5 | Flexibility | Scalability · Adaptability · Installability · Replaceability |
 | 7.6 | Maintainability | Modifiability · Analyzability · Supportability · **Record-Keeping and Inference Logging** *(AI)* |
 | 7.7 | Interaction Capability | Accessibility · Learnability · Self-Descriptiveness · **User Controllability and Intervenability** *(AI)* · **Transparency and Explainability** *(AI)* |
@@ -1320,7 +1397,7 @@ belongs there, and so do accuracy and fairness thresholds on a learned or genera
 side; it is referred via `REF-NNN`, never a §7.10 gap.
 
 Where `reporting.md` fires, its class map routes reporting requirements into
-the subsections above. **It adds no subsection**; the detail behind them lands at §14.
+the subsections above. **It adds no subsection**; the detail behind them lands in Appendix H.
 
 ### 7.10 Coverage Gaps
 
@@ -1342,19 +1419,96 @@ residency and jurisdiction belong here as business constraints; hosting model do
 The business tolerance for availability of support — **the tolerance, never the roster.** Register
 rows. Severity definitions are context; the response and resolution tolerances are rows.
 
-### 7.13 Service Level Requirements
+---
 
-> *View of §7.1–§7.12. Values are authoritative in the referenced rows; this table adds no new
-> commitments.*
+## Appendix A — Traceability
 
-| ORD# | Section | Tolerance | Agreed value | Measurement period |
-|---|---|---|---|---|
+Every requirement to its operational objective, business requirement and business objective — or
+an explicit orphan flag. `Capability`, `Epic` and the PRD cross-link are written back, not authored
+here.
+
+| ORD# | OBJ | BR | BO | Orphan? | Business rules | Proposed AC | Capability | Epic | PRD# |
+|---|---|---|---|---|---|---|---|---|---|
+
+**Every row resolves to a BRD *objective*, not only to a business requirement, or is flagged as
+orphan scope** — a tolerance tracing only as far as a `BR-` has no funded outcome behind it.
+`Orphan?` reads `No`, `Yes — no BRD` where no BRD exists, or `Yes — no BRD objective`. `Business rules` lists the
+`BRL-NNN` rows the requirement relies on; the rule's own `Affects` column is the reverse view and
+must agree.
+
+**`Proposed AC` cites, never restates.** It lists the `SCN-NNN` rows in Appendix E proposed as the
+requirement's acceptance criteria — at least one per requirement. `/write-ac` owns `AC-NNN` and
+mints it.
 
 ---
 
-## 8. Decisions
+## Appendix B — Assumptions
 
-### 8.1 Open and resolved decisions
+`ASM-NNN` schema in `tables.md` § *Assumption*. Every assumption the document rests on, stated once
+here — **never embedded in a requirement's wording**. Owner and confirm-by are mandatory for any
+assumption a register row cites as its `Source`. State the expected trajectory — when these are
+expected to reach `Committed`. A falsified assumption is raised as a risk (`/raid add risk`).
+
+---
+
+## Appendix C — Referred Requirements, Dependencies and Related Initiatives
+
+Three registers, kept apart — the tests are in `tables.md` § *Related initiative*. A register with
+no row is skipped.
+
+### C.1 Referred requirements
+`REF-NNN` schema in `tables.md`. Content raised during elicitation that this ORD will not deliver,
+each with a resolver group and a named recipient. No row is classified against a 25010
+characteristic and no row becomes a requirement here.
+
+### C.2 Dependencies
+`DEP-NNN` schema in `tables.md`. Model and provider dependencies (`MDL-NNN`) where `ai.md` fires.
+
+### C.3 Related initiatives
+Schema in `tables.md` § *Related initiative*. No ID.
+
+---
+
+## Appendix D — Conformance: ORD to Design Response
+
+**Written when the design response is issued, and skipped until then** — an absent Appendix D means
+the response is pending. One row per requirement, citing its `ORD#`; the tolerance is read from §7
+and never copied here. Conformance is **Met**, **Met at threshold but not objective**, **Not met —
+trade-off proposed**, or **Unanswered**.
+
+| ORD# | Response | Conformance |
+|---|---|---|
+
+**An unanswered KPP is escalated rather than recorded.** Where a tolerance governs generated output,
+the response is the **evaluation instrument**: the ORD names the population, the response draws the
+set, picks the scorer and sets the pass mark. `ai.md`'s `EVL-NNN` schema governs its form.
+
+---
+
+## Appendix E — Testable Acceptance Criteria
+
+How each requirement is tested, and **the single home of every acceptance criterion in this
+document**: one row per requirement under one condition, with the end state that must hold.
+`/write-ac` mints `AC-NNN` from these rows — an `SCN-NNN` row is a testable acceptance criterion,
+never an `AC-NNN`.
+
+`SCN-NNN` schema in `tables.md` (§ *Scenario*; its `Scenario` column names the condition). Every
+requirement carries at least a Sunny Day row; a determination, measurement or eligibility
+requirement carries both a Favourable and an Adverse Sunny Day row.
+
+**A row proposed as an acceptance criterion is written in final form, ready to copy, and ends with
+its provenance tag** — `[ORD-NNN · vN.N · Status · owner: <named role> · confirm by yyyy-mm-dd]`,
+with `confirm by` left out for a `Committed` row. A KPP's proposed row states its threshold and
+objective as two labelled values. The tag repeats the row's status and owner on purpose: it is how
+the provenance travels with the copied criterion, and the handoff gate checks for it (OH-12).
+
+---
+
+## Appendix F — Decisions, Risks and Issues
+
+A subsection with no row is skipped.
+
+### F.1 Decisions
 `D-NNN` schema in `tables.md` § *Decision* — identifier, decision required, affected requirements,
 options, owner, required by, status, resolution. **`/raid` owns the namespace; this document never
 mints a decision ID** — where no RAID log exists, a numbered `[D-TBD-N]` with the owner and what must
@@ -1364,155 +1518,156 @@ thresholds, population, ownership or historical comparability appears here. **An
 decision is never left as an assumption inside a requirement.** Resolved rows stay, with their
 resolution.
 
-### 8.2 Accepted trade-offs and risks
-Risks are owned by the RAID log — cite `R-NNN`, never duplicate the record. State the business
-consequence of each accepted trade-off.
+### F.2 Risks and accepted trade-offs
+Schema in `tables.md` § *Risk and issue*. **Staged for the RAID log, never kept here.** Before
+`/raid add risk` mints an `R-NNN`, the row carries `[R-TBD-N]` and is held in full; once logged,
+the row keeps only ID, title and the requirements it affects, and the RAID log is authoritative.
+An accepted trade-off also states the business consequence accepted.
+
+### F.3 Issues
+Schema in `tables.md` § *Risk and issue*. Something that has already happened and bears on this
+document — a blocker, a contested obligation, an unobtainable source. Staged the same way:
+`[I-TBD-N]` until `/raid add issue` mints the `I-NNN`, then a citation only.
 
 ---
 
-## 9. Assumptions
+## Appendix G — Business Rules
 
-`ASM-NNN` schema in `tables.md` § *Assumption*. Every assumption the document rests on, stated once
-here — **never embedded in a requirement's wording**. Owner and confirm-by are mandatory for any
-assumption a register row cites as its `Source`. State the expected trajectory — when these are
-expected to reach `Committed`. A falsified assumption is raised as a risk (`/raid add risk`).
+> *Declaration: business rules are functional content, carried here by design. The body states what
+> must happen; this appendix states how decisions are made.*
 
----
+`BRL-NNN` schema in `tables.md` § *Business rule*. Every rule names its owner, its status and the
+requirements it affects. Where a PRD in the chain already states a rule, the row cites the PRD's ID
+and restates nothing. **Groups in this order; a group with no rule is skipped**, and the appendix is
+skipped only when the document carries no rule at all.
 
-## 10. Dependencies
-
-Three registers, kept apart — the tests are in `tables.md` § *Related initiative*.
-
-### 10.1 Dependencies
-`DEP-NNN` schema in `tables.md`. Model and provider dependencies (`MDL-NNN`) where `ai.md` fires.
-
-### 10.2 Related initiatives
-Schema in `tables.md` § *Related initiative*. No ID.
-
-### 10.3 Referred requirements
-`REF-NNN` schema in `tables.md`. Content raised during elicitation that this ORD will not deliver,
-each with a resolver group and a named recipient. No row is classified against a 25010
-characteristic and no row becomes a requirement here.
-
----
-
-## 11. Traceability
-
-Every requirement to its operational objective, business requirement and business objective — or
-an explicit orphan flag. `Capability`, `Epic` and the PRD cross-link are written back, not authored
-here.
-
-| ORD# | OBJ | BR | BO | Orphan? | Business rules | Proposed AC | Capability | Epic | PRD# |
-|---|---|---|---|---|---|---|---|---|---|
-
-**Every row resolves to a BRD *objective*, not only to a business requirement** — a tolerance
-tracing only as far as a `BR-` has no funded outcome behind it. `Business rules` lists the
-`BRL-NNN` rows the requirement relies on; the rule's own `Affects` column is the reverse view and
-must agree.
-
-**`Proposed AC` is proposed, not assigned.** `/write-ac` owns `AC-NNN` and mints it.
-
----
-
-## 12. Entry Position Assessment
-
-Recorded at assignment. **A record, not an escalation.**
-
-| # | Input | Status at assignment |
-|---|---|---|
-| E1 | BRD, or the 3 load-bearing elements | Received / Partial / Absent |
-| E2 | Business stakeholder list | |
-| E3 | Named approving business owners | |
-| E4 | Contracts, obligations, SLAs, incident history | |
-| E5 | Confirmed date and the milestone it serves | |
-| E6 | Confirmed allocation percentage | |
-| E7 | Notification when the design response is issued | |
-| E8 | As-is process inventory with named owners | |
-| E9 | System estate with named owners | |
-
-State size, allocation, available working days, and the tier those inputs support.
-
----
-
-## 13. Business Rules Appendix
-
-> Business rules are functional content, carried here by design: the core ORD states **what must
-> happen**, and this register states **how decisions are made**. Every rule names its owner, its
-> status and the requirements it affects.
-
-`BRL-NNN` schema in `tables.md` § *Business rule*. **Present in every ORD.** Where a PRD in the
-chain already states a rule, the row cites the PRD's ID and restates nothing. A group with no rule
-says so in one line.
-
-### 13.1 Classification rules
+### G.1 Classification rules
 Inclusion · exclusion · cohort assignment · eligibility.
 
-### 13.2 Reporting rules
+### G.2 Reporting rules
 Reporting periods · cut-offs · late-arriving data · calculations · restatements.
 
-### 13.3 Governance rules
+### G.3 Governance rules
 Reconciliation · exception handling · evidence retention · rule versioning.
 
 ---
 
-## 14. Reporting Requirements Appendix
+## Appendix H — Reporting Requirements
 
 **Present where `reporting.md` fires** — the change creates, alters or retires a measure, KPI, SLA,
-performance metric or compliance figure somebody reports. Where it does not fire, the section
-carries one line saying so. Schemas in `reporting.md`. Every binding statement here cites an
+performance metric or compliance figure somebody reports. Where it does not fire, the appendix
+is skipped. Schemas in `reporting.md`. Every binding statement here cites an
 `ORD#`; this appendix holds detail, never a second register.
 
-### 14.1 Reporting consumers
+### H.1 Reporting consumers
 Regulatory · contractual · operational · management · executive · audit — each consumer the source
 evidences, its need, the measures it uses, and what this change moves for it.
 
-### 14.2 Reporting measures
+### H.2 Reporting measures
 One measure definition per reported measure — population, clock, rule set, lineage, correction
 path, dimensions — keyed by the register row it details.
 
-### 14.3 Reporting data — attributes, dimensions and data elements
+### H.3 Reporting data — attributes, dimensions and data elements
 `DAT-NNN`. `Availability` is `Unconfirmed` until the source confirms an element already exists —
 never assume an existing reporting platform holds it.
 
-### 14.4 Transparency, audit and acceptance
+### H.4 Transparency, audit and acceptance
 What a consumer or auditor is shown about how a figure was produced, and what is retained for
-audit — each citing the register row and the §13 governance rule that carries it. **Acceptance
+audit — each citing the register row and the Appendix G governance rule that carries it. **Acceptance
 evidence for a reporting requirement is what an auditor would accept as proof** — the figure
-reproduced from retained records under the rule version in force — so it is stated here beside the
-audit need. The proposed acceptance criterion itself is written once, in §11's `Proposed AC`
-column, and never repeated here.
+reproduced from retained records under the rule version in force. State the audit need here and
+cite the `SCN-NNN` row in Appendix E that tests it; the criterion itself is never restated.
 
 ---
 
-## 15. Testable Acceptance Criteria
+## Appendix I — Impact Register
 
-How each requirement is tested: one row per requirement under one condition, with the end state
-that must hold. These rows are inputs to `/write-ac`, which mints `AC-NNN` from them and from §11's
-`Proposed AC` — an `SCN-NNN` row is a testable acceptance criterion, never an `AC-NNN`.
+What the change touches, who owns it, and whether this document addresses it — identification and
+accountability, never target state. `IMP-NNN` schema in `tables.md`, including the closed
+`Treatment` enum.
 
-`SCN-NNN` schema in `tables.md` (§ *Scenario*; its `Scenario` column names the condition). The
-requirement-level rows and this section are one table. Every requirement carries at least a Sunny Day row; a determination, measurement or
-eligibility requirement carries both a Favourable and an Adverse Sunny Day row.
+---
 
-## 16. Interface Detail
+## Appendix J — Interface Detail
 
 Per-interface technical attributes keyed to §7.4.1 rows by `ORD#`. Specification, not commitment.
 
-## 17. Conformance — ORD to Design Response
+---
 
-**Completed when the design response is issued.** One row per requirement: **Met**, **Met at
-threshold but not objective**, **Not met — trade-off proposed**, or **Unanswered**.
+## Appendix K — Service Level Summary
 
-| ORD# | Tolerance stated | Response | Conformance |
+**Written only where a contract, SLA or reporting consumer needs the service levels in one place**;
+otherwise skipped. A view: it cites `ORD#` and restates the agreed value by reference, per
+`tables.md` § *View Tables*.
+
+> *View of §7. Values are authoritative in the referenced rows; this table adds no new commitments.*
+
+| ORD# | Section | Tolerance | Agreed value | Measurement period |
+|---|---|---|---|---|
+
+---
+
+## Appendix L — Related Documents
+
+The reference list: every source this ORD cites, including the BRD, contracts, legislation,
+standards, incident records and existing service level agreements (SLAs). Schema in `tables.md` § *Reference list*, with
+citation forms from `language.md` § *Citing Sources*. One row for each source cited anywhere in the
+document, and no row that nothing cites.
+
+| Cited as | Full citation | Type |
+|---|---|---|
+
+---
+
+## Appendix M — Glossary
+
+Every term, acronym and identifier the document uses, defined once. **Emit only the entries the
+document uses**; a subsection with no entry is skipped. M.1–M.3 are views of `tables.md`, copied
+verbatim and never reworded.
+
+### M.1 Core terms and acronyms
+
+> *View of `tables.md` § Core terms. Copied verbatim; this table adds no new commitments.*
+
+| Term | Definition |
+|---|---|
+
+### M.2 Prioritisation and status definitions
+
+> *View of `tables.md` § Prioritisation and status definitions. Copied verbatim; this table adds no new commitments.*
+
+The `MoSCoW`, `KPP`, `Status` and rule-status definitions, with the note distinguishing `Won't`
+from out of scope and descoped.
+
+### M.3 Identifiers
+
+> *View of `tables.md` § ID Namespaces. Copied verbatim; this table adds no new commitments.*
+
+| Prefix | Identifies |
+|---|---|
+
+One row per prefix the document uses, including the column headings that name one (`BO`, `BR`,
+`PRD#`). `[TBD — …]` is defined once, in M.1; the staged RAID placeholders are covered by the
+`D-NNN` · `R-NNN` · `I-NNN` row.
+
+### M.4 Document terms
+
+Terms specific to this change — products, populations, local roles — that M.1 does not hold. Adopt
+ISO/IEC/IEEE 24765 and, for AI, ISO/IEC 22989:2022 terms rather than coining local ones.
+
+| Term | Definition |
+|---|---|
+
+---
+
+## Appendix N — Change History
+
+**The document's only version record.** Every version, every status or value change, and every
+descoping: what changed, when, by whom, why, and which assumption or decision it closed.
+
+| Version | Date | Author | Change |
 |---|---|---|---|
-
-**An unanswered KPP is escalated rather than recorded.** Where a tolerance governs generated output,
-the response is the **evaluation instrument**: the ORD names the population, the response draws the
-set, picks the scorer and sets the pass mark. `ai.md`'s `EVL-NNN` schema governs its form.
-
-## 18. Change History
-
-Every version, and every descoping: what was removed from scope, when, by whom, and why.
+| 1.0 | YYYY-MM-DD | [Name] | Initial draft |
 ```
 
 ---
@@ -2087,7 +2242,7 @@ restorable within one business day, beyond which obligation X is breached"* is a
 - **`Business Tolerance` is written at executive altitude.** The test: *could an executive
   understand it without understanding reporting, governance, architecture or implementation?* If
   not, it states the outcome and the breach consequence, and the detail moves to a `BRL-NNN` rule
-  (§13) or a §14 reporting definition the row cites — *"published results are auditable and
+  (Appendix G) or an Appendix H reporting definition the row cites — *"published results are auditable and
   reproducible"*, not *"each included, excluded and exception record retains a stable identifier
   linking …"*. Moving detail never drops it.
 - **`Business Tolerance` carries its own quantified value.** No separate threshold column — under
@@ -2108,14 +2263,14 @@ restorable within one business day, beyond which obligation X is breached"* is a
   standing travels with it to whoever writes the Capability AC. Without it a downstream reader
   cannot tell an agreed tolerance from a revised one.
 - **Traceability is not a register column.** The up-link — the `OBJ-NNN` objective and the BRD
-  objective it serves via its business requirement — lives once, in §11 Traceability. Carrying it in both
+  objective it serves via its business requirement — lives once, in Appendix A Traceability. Carrying it in both
   places is the restatement the § *View Tables* rule forbids. A row tracing only as far as a `BR-N`
-  has no funded outcome behind it, which is what §11's `via` makes visible.
+  has no funded outcome behind it, which is what Appendix A's `via` makes visible.
 - **`Source` is the evidence, not the speaker alone.** A contract clause, a regulatory obligation, an
   incident record or an `ASM-NNN`. Where the only source is a stakeholder, name Business Unit,
   Function and Name.
 - **There is no `Verification` column.** The measurement *population* belongs inside the tolerance
-  sentence; the *instrument* that measures it is the design response, recorded at §17 when
+  sentence; the *instrument* that measures it is the design response, recorded in Appendix D when
   the SOAP is issued. A demand-side ORD that names its own instrument has pre-empted the review it
   exists to inform.
 
@@ -2131,8 +2286,8 @@ as house convention; neither is cited as a standards obligation.
 
 #### Prioritisation and status definitions
 
-**Emitted verbatim into every ORD at §5.2**, so a reader meets the three axes defined before meeting
-the register. In the ORD the table is headed as a **view** of this section, so the LLM companion
+**Emitted verbatim into every ORD in Appendix M.2**, where a reader looks up the three axes the
+register uses. In the ORD the table is headed as a **view** of this section, so the LLM companion
 omits it — the companion's own Vocabulary already carries these definitions. Never reworded per document — the definitions are what make one ORD's `Must` mean the
 same as another's.
 
@@ -2146,25 +2301,52 @@ same as another's.
 | Status | **Committed** | The business owner has stated and agreed the tolerance, and it traces to an obligation, contract, incident record or business decision. | Evidence |
 | Status | **Provisional** | The tolerance derives from a real source — an SLA, contract, incident history, analogous service — not yet confirmed by the owner for this change. | Evidence |
 | Status | **Assumed** | No owner confirmation and no documentary source; rests on an `ASM-NNN` with a named owner and a confirm-by date. | Evidence |
-| Rule status | **Confirmed** | The rule owner has agreed the business rule as written in §13. | Rule owner |
+| Rule status | **Confirmed** | The rule owner has agreed the business rule as written in Appendix G. | Rule owner |
 | Rule status | **Provisional** | A source states the rule, but its owner has not confirmed it for this change. The same word as the requirement status, applied to a rule. | Evidence |
 | Rule status | **Unresolved** | The rule is not decided. `Rule` carries a `[TBD]`, and the row cites the decision item that settles it. | Evidence |
 
 **`Won't` is not out of scope.** A `Won't` item is in this document's scope and deferred; an
 out-of-scope item is never delivered by this document (ORD §4.2). **An item removed from scope after
 agreement is descoped, and descoping is a scope change, not a priority** — it is recorded as a §4.2
-exclusion with a §18 change-history entry stating when, by whom and why, never as a `Won't`.
+exclusion with an Appendix N change-history entry stating when, by whom and why, never as a `Won't`.
 
 **Delivery Agent, Operational Owner, Timing and Verification are deliberately absent.** Each names
 something the demand side does not know and cannot commit: who will build it, who will run it, when
 it will be scheduled, and what instrument will prove it. Timing lives at the objective
-(`OBJ-NNN` § *Target Date*), which the requirement inherits through §11. Traceability and the
-written-back downstream links both live in §11 Traceability, not in the register.
+(`OBJ-NNN` § *Target Date*), which the requirement inherits through Appendix A. Traceability and the
+written-back downstream links both live in Appendix A Traceability, not in the register.
 
 **`MoSCoW` is an extension to the demand-side standard.** The standard does not require it; these
 rules keep it because `/write-ac` gates AC altitude on it. It is business prioritisation, so it sits
 on the demand side legitimately — but an ORD authored to the pack alone carrying no `MoSCoW` column
 is conforming, not defective.
+
+#### Core terms
+
+**Emitted into ORD Appendix M.1 — only the rows for terms the document uses — and copied verbatim.**
+The LLM companion's vocabulary (`write-ord/scripts/llm_companion.py`, `TERMS` and `PREFIXES`)
+carries the same meanings for a model; change both together.
+
+| Term | Definition |
+|---|---|
+| ORD | Operational Requirements Document — the business's quantified operational demand on a change. States tolerances, never the technical target that meets them |
+| BRD | Business Requirements Document — the business case and objectives (`BO-N`) this ORD serves |
+| PRD | Product Requirements Document — the functional requirements; carries business rules the ORD cites |
+| AC | Acceptance criterion — a numbered `AC-NNN`, minted by `/write-ac` from the scenarios in Appendix E. The ORD proposes; it never assigns one |
+| SOAP | Solution on a Page — solution architecture's design response to this ORD |
+| KPP | Key Performance Parameter — a requirement whose failure makes the change unfit for purpose. Defined with its values in M.2 |
+| MoSCoW | Must · Should · Could · Won't (this release) — business priority. Values in M.2 |
+| RAID | Risks, Actions, Issues, Decisions — the project log that owns `R-`, `I-` and `D-` items. Assumptions are not a RAID quadrant |
+| SLA / OLA | Service Level Agreement (with a customer or party) / Operational Level Agreement (between internal teams) |
+| Business Tolerance | The quantified demand a requirement states — what the business can accept, and the consequence beyond it |
+| Threshold / Objective | A KPP's two labelled values: the minimum acceptable, and the desired |
+| Document tier | The weakest status carried by any KPP-bearing requirement — how far the document as a whole can be relied on |
+| `[AI]` | Marks a requirement governing learned or generated behaviour |
+| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. It names who resolves it and by when, or reads `Unowned — open`. Never filled by guessing |
+| View | A table that restates IDs and values held elsewhere and adds no commitment |
+| Sunny Day · Rainy Day · Edge Case | Scenario conditions: everything behaving · something failing · a valid boundary |
+| Favourable · Adverse | Sunny Day outcomes: the thing measured passes · the capability worked and the answer is unfavourable — not a failure |
+| ISO/IEC 25010 | The software product quality model whose nine characteristics organise §7 |
 
 #### Operational objective
 
@@ -2197,6 +2379,11 @@ measured* passes or fails, and it applies only on a Sunny Day: a determination t
 and returns bad news is not a capability failure. That is why a fourth `Scenario` value was not
 added — it would conflate the two axes.
 
+- **In an ORD, a row proposed as an acceptance criterion ends with its provenance tag** —
+  `[ORD-NNN · vN.N · Status · owner: … · confirm by …]`, without `confirm by` when `Committed` —
+  and a KPP's carries its threshold and objective. The tag deliberately repeats the requirement's
+  status and owner so they travel with the copied criterion. The `Ver` bullet above uses the same
+  form.
 - **`Outcome` is `Favourable` / `Adverse`, and `—` where the axis does not apply.** A Rainy Day has
   no outcome because nothing was determined.
 - **A determination, measurement or eligibility requirement carrying only a Favourable Sunny Day row
@@ -2210,8 +2397,8 @@ added — it would conflate the two axes.
 #### Business rule
 
 **The ORD states what must happen; the business rule register states how decisions are made.**
-Every ORD carries the register at §13, grouped into three, whether or not a functional requirements
-document follows — a requirement that embeds its classification, cut-off or reconciliation logic has
+Every ORD that carries a rule holds it in Appendix G, grouped into three — a group with no rule is
+skipped — whether or not a functional requirements document follows — a requirement that embeds its classification, cut-off or reconciliation logic has
 been written at the wrong altitude, and the register is where that detail goes instead. Where a PRD
 in the chain already states a rule, the row cites the PRD criterion (`PRD-NNN.N`) and restates
 nothing — the PRD states rules as criteria and never mints `BRL-NNN`.
@@ -2228,8 +2415,8 @@ nothing — the PRD states rules as criteria and never mints `BRL-NNN`.
 
 - **`Owner`, `Status` and `Affects` are mandatory on every row** — a rule with no affected
   requirement governs nothing, and one with no owner has nobody to change it.
-- **Business rules are functional content carried by the ORD by design.** State that in the §13
-  lead so a reviewer reading against a scope that excludes them sees a declaration, not an absorption.
+- **Business rules are functional content carried by the ORD by design.** State that in the Appendix G
+  declaration line so a reviewer reading against a scope that excludes them sees a declaration, not an absorption.
 
 - **`Required Decision` and `Rule` are OMG DMN's two levels, kept in two columns.** The decision
   is what must be determined — *whether a complaint counts in the measure*. The rule is the decision
@@ -2247,7 +2434,7 @@ nothing — the PRD states rules as criteria and never mints `BRL-NNN`.
 #### Decision
 
 Every unresolved business decision is a first-class row — never an assumption embedded in a
-requirement. ORD §8.1.
+requirement. ORD Appendix F.1.
 
 | ID | Decision required | Affects | Options | Owner | Required by | Status | Resolution |
 |---|---|---|---|---|---|---|---|
@@ -2260,9 +2447,30 @@ local to the document and is replaced, everywhere it is cited, when `/raid` mint
 A `Resolved` row is kept, not deleted — the resolution is the record the affected requirements
 were changed against.
 
+#### Risk and issue
+
+The ORD **stages** risks and issues for the RAID log; it does not keep them. ORD Appendix F.2 and
+F.3. A risk may happen; an issue already has — a blocker, a contested obligation, a source that
+cannot be obtained.
+
+| ID | Title | Description | Probability | Impact | Affects | Owner | Status |
+|---|---|---|---|---|---|---|---|
+| R-NNN | [short title] | [cause → event → business consequence] | High / Medium / Low | High / Medium / Low | [ORD-NNN, OBJ-NNN, …] | [named] | Open / Mitigated / Closed |
+
+| ID | Title | Description | Affects | Owner | Status |
+|---|---|---|---|---|---|
+| I-NNN | [short title] | [what has happened and its business consequence] | [ORD-NNN, OBJ-NNN, …] | [named] | Open / Resolved |
+
+The columns match `/raid`'s RISKS and ISSUES tables, so a staged row transfers without rewriting.
+`/raid` owns `R-NNN` and `I-NNN`. **Before transfer** the ID cell carries a numbered placeholder —
+`[R-TBD-1]`, `[I-TBD-1]` — and the row is held in full. **After transfer** the RAID log is
+authoritative: the ID is replaced everywhere it is cited and the ORD row keeps only `ID`, `Title`
+and `Affects`, so the record never exists in two editable places. A risk this document accepts
+as a trade-off also states the business consequence accepted.
+
 #### Related initiative
 
-Adjacent work this document neither depends on nor delivers. ORD §10.2. **No ID — the initiative
+Adjacent work this document neither depends on nor delivers. ORD Appendix C.3. **No ID — the initiative
 name is the key**, on the operational-actor reasoning: it identifies, and commits nothing.
 
 | Initiative | Relationship | Owner | Routed items | Status |
@@ -2333,13 +2541,12 @@ never authority the source did not state, and never a target operating model.
   extending it. A prefix here would buy reference precision and cost a namespace every sibling
   skill must avoid colliding with.
 - **Governance roles are not actors.** The SME who informed the document, the business owner who
-  approves it and the convenor who wrote it belong in the document header and the entry-position
-  record. A table mixing *the billing platform* with *the SME who reviewed this* serves neither
+  approves it and the convenor who wrote it belong in the document header. A table mixing *the billing platform* with *the SME who reviewed this* serves neither
   purpose.
 - **Notification is a view, not a column.** Who is told what, and when, cites the requirement rows
   that carry it.
 - `Owner` accepts `[TBD]` with a confirm-by date. Where no stakeholder list arrives at assignment,
-  a `[TBD]` per actor is what makes the absence countable; one entry-position row is not.
+  a `[TBD]` per actor is what makes the absence countable; one line in the gate summary is not.
 
 #### Referred requirement
 
@@ -2393,7 +2600,7 @@ outcome, which a register row cannot. Its **acceptance criteria** are rows:
 
 #### Reference list
 
-One table holds every source the document cites: the ORD's §4.5, the BRD's Appendix B and the
+One table holds every source the document cites: the ORD's Appendix L, the BRD's Appendix B and the
 PRD's § *References*. The citation forms are in `language.md` § *Citing Sources*.
 
 | Cited as | Full citation | Type |
@@ -2475,15 +2682,19 @@ Authorised prefixes. See ADR-0001 for the requirement prefixes and their extensi
 | `ORD-NNN` | Operational requirements | `/write-ord` |
 | `AC-NNN` | Acceptance criteria | `/write-ac` |
 | `OBJ-NNN` | Operational objectives — the outcome layer every ORD row traces to | `/write-ord` |
-| `BRL-NNN` | Business rules — every ORD, see § *Business rule* | `/write-ord` |
+| `BRL-NNN` | Business rules | `/write-ord` |
 | `SCN-NNN` | Scenarios — requirement-level and catalogue, one namespace | `/write-ord` |
 | `IMP-NNN` | Impacts — workflows and systems touched, with named owners | `/write-ord` |
 | `REF-NNN` | Referred requirements — raised here, delivered elsewhere | `/write-ord` |
-| `DAT-NNN` | Data elements — conditional, schema in `reporting.md` | `/write-ord` |
+| `DAT-NNN` | Data elements over a reported measure | `/write-ord` |
 | `ASM-NNN` | Assumptions | whichever document records it |
 | `DEP-NNN` | Dependencies | whichever document records it |
 | `EVL-NNN` | Evaluation sets — schema in `ai.md` | `/write-ord` (the PRD cites, never mints — see below) |
 | `MDL-NNN` | Model / provider dependencies — schema in `ai.md` | `/write-ord` (as above) |
+| `D-NNN` · `R-NNN` · `I-NNN` | Decisions · risks · issues | `/raid` — a document stages them as `[D-TBD-N]` · `[R-TBD-N]` · `[I-TBD-N]` until logged |
+
+The `Owns` column is copied verbatim into ORD Appendix M.3, so it holds reader-facing meanings only.
+`BRL-NNN` schema: § *Business rule*. `DAT-NNN` is conditional, schema in `reporting.md`.
 
 `EVL-NNN` and `MDL-NNN` were added by ADR-0003 and apply only where `ai.md` is triggered.
 **Both have exactly one assigning skill, like every other prefix here.** `/write-reqs` authors the
@@ -2790,11 +3001,11 @@ The class map. A row that does not appear here has no AI-specific home and follo
 | Human oversight — who intervenes, when, with what authority | ORD § 7.7.4 and § 7.12 Operational Hours and Escalation Tolerance | AI Act Art. 14 |
 | Record-keeping and inference logging | ORD § 7.6.4 Record-Keeping and Inference Logging, § 7.6.2 Analyzability | AI Act Art. 12 |
 | Data governance, provenance, labelling method | ORD § 7.11 Operating Environment and Constraints | AI Act Art. 10, ISO/IEC 5259 |
-| Drift detection and re-verification cadence | ORD § 7.8.3, § 7.6.2 Analyzability, § 7.13 Service Level Requirements | ISO/IEC 5338 |
-| Model and provider dependency | ORD § 10.1 Dependencies, keyed to `MDL-NNN` | — |
+| Drift detection and re-verification cadence | ORD § 7.8.3, § 7.6.2 Analyzability, Appendix K Service Level Summary | ISO/IEC 5338 |
+| Model and provider dependency | ORD Appendix C.2 Dependencies, keyed to `MDL-NNN` | — |
 | Prompt-injection and model-specific attack surface | ORD § 7.3.7 Prompt Injection and Model Attack Surface | AI Act Art. 15 |
 | Prohibited output — unacceptable at any rate, zero tolerance | ORD § 7.9.3 Prohibited Outputs, or § 7.3 Security where it is a disclosure | AI Act Art. 15 |
-| Evaluation sets and model dependencies (registers) | ORD § 10.1 Dependencies, keyed to `EVL-NNN` / `MDL-NNN` | — |
+| Evaluation sets and model dependencies (registers) | ORD Appendix C.2 Dependencies, keyed to `EVL-NNN` / `MDL-NNN` | — |
 
 **The ORD subsections named above are defined in** `skills/write-ord/TAXONOMY.md` § *ISO/IEC
 25059:2023 — AI Extension* and are scaffolded in its §7 template marked *(AI — 25059)*. They are
@@ -2888,8 +3099,8 @@ demonstrated.
 | ISO/IEC 25059:2023 | Extends the ORD's ISO/IEC 25010:2023 taxonomy — adds functional adaptability, robustness, user controllability, transparency, intervenability. Does not replace it. Second edition under member-body vote. Australian adoption: **AS ISO/IEC 25059:2024**. |
 | ISO/IEC/IEEE 29148:2018 | Unchanged for the PRD. The good-requirement characteristics hold; only the evidence satisfying *verifiable* changes. |
 | ISO/IEC 22989:2022 | Vocabulary. Adopt its terms rather than coining local ones — record them in the project glossary. |
-| ISO/IEC 23894 | AI risk management. Feeds ORD § 8.2 and `/raid`. |
-| ISO/IEC 5338 | AI system life-cycle processes. Feeds ORD § 7.12 and § 7.13. |
+| ISO/IEC 23894 | AI risk management. Feeds ORD Appendix F.2 and `/raid`. |
+| ISO/IEC 5338 | AI system life-cycle processes. Feeds ORD § 7.12 and Appendix K. |
 | EU AI Act — Regulation (EU) 2024/1689, as amended by (EU) 2026/1744 | Supplies requirement classes (Arts. 9–15, Annex IV), not document structure. Application dates are in the stamp below, verified 2026-08-24. |
 | ISO/IEC 42001:2023 | Organisational management system, above the document layer. Out of scope for this file. |
 | ISO/IEC 5259 series | Data quality for ML. A data-as-subject schema is deferred per ADR-0003. |
@@ -3021,7 +3232,7 @@ the figure was produced eighteen months later.
 
 Per the same reasoning as ADR-0003 there is **no separate reporting requirements document**.
 Requirements land in the existing register, in the section the class map assigns; the detail that
-makes them reproducible lands in the ORD's **§14 Reporting Requirements Appendix** — see
+makes them reproducible lands in the ORD's **Appendix H, Reporting Requirements** — see
 § *Altitude — outcome in the register, detail in the appendix*.
 
 ### The Rule
@@ -3057,19 +3268,19 @@ or contractual — that determines which days count.
 
 > ✗ `A monthly compliance report is produced`
 > ✗ `The monthly compliance figure counts every service order closed in the calendar month in the reporting entity's local time, excluding orders cancelled by the customer, classified under the BRL-004 rule set version in force at closure, counted to a cut-off five business days after month end …` — complete, but written at the wrong altitude: no executive can read it, and the register row has become the rule set
-> ✓ Register row: `The monthly compliance figure is published within five business days of month end and is reproducible from its source records, beyond which obligation X §4 is breached` · §14.2 measure definition for that `ORD#`: population, clock, cut-off, lineage and correction path · §13 rules `BRL-004` (classification) and `BRL-009` (late-arriving closures and restatement)
+> ✓ Register row: `The monthly compliance figure is published within five business days of month end and is reproducible from its source records, beyond which obligation X §4 is breached` · Appendix H.2 measure definition for that `ORD#`: population, clock, cut-off, lineage and correction path · Appendix G rules `BRL-004` (classification) and `BRL-009` (late-arriving closures and restatement)
 
 ### Altitude — outcome in the register, detail in the appendix
 
 **The five parts are mandatory; where they are written is not the register.** A register row states
 the business outcome a reporting consumer needs — published, on time, reproducible, auditable — and
-the consequence of breach. The five-part measure definition is written once in the ORD's **§14.2**,
+the consequence of breach. The five-part measure definition is written once in the ORD's **Appendix H.2**,
 keyed by the `ORD#` it details, and the classification, cut-off, restatement and reconciliation
-logic is written once as `BRL-NNN` rows in **§13**.
+logic is written once as `BRL-NNN` rows in **Appendix G**.
 
 **The test for a register row:** *could an executive understand it without understanding reporting,
 governance, architecture or implementation?* If not, the row states the outcome and cites the
-§14.2 definition or the `BRL-NNN` that carries the detail. A measure missing any of its five parts
+Appendix H.2 definition or the `BRL-NNN` that carries the detail. A measure missing any of its five parts
 across row, definition and rules is still unspecified — moving detail to the appendix is never a
 licence to drop it.
 
@@ -3088,8 +3299,8 @@ finds out when it moves. Identify each consumer class the source evidences:
 | Executive | Executive and board reporting |
 | Audit | Internal and external audit |
 
-Each consumer is a row in §14.1 (schema below). Where a consumer's need is a commitment, it is also
-a register row in the section the class map assigns, and the §14.1 row cites it. **A consumer class
+Each consumer is a row in Appendix H.1 (schema below). Where a consumer's need is a commitment, it is also
+a register row in the section the class map assigns, and the Appendix H.1 row cites it. **A consumer class
 with no evidence in the source is a question for the gate, never an inferred row.**
 
 ### New reporting data
@@ -3139,16 +3350,16 @@ rules.
 
 **Nothing here adds a §7 subsection.** Reporting requirements are ordinary operational requirements
 whose *content* this file governs; they land in the 25010 subsections that already exist. A parallel
-reporting section in the body would restate the register. **The §14 appendix is not that section** —
+reporting section in the body would restate the register. **Appendix H is not that section** —
 it holds consumers, measure definitions, data elements, and transparency, audit and acceptance
-evidence, and every binding statement in it cites an `ORD#`. Proposed acceptance criteria stay in
-§11.
+evidence, and every binding statement in it cites an `ORD#`. Acceptance criteria live in Appendix E;
+Appendix A's `Proposed AC` cites them.
 
 ### Canonical schema
 
 #### Data element register
 
-Lands at ORD §14.3.
+Lands at ORD Appendix H.3.
 
 | ID | Data element | Kind | Used by | Quality characteristic | Tolerance | Availability | Source | Lineage | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3172,7 +3383,7 @@ Lands at ORD §14.3.
 
 #### Reporting consumer register
 
-Lands at ORD §14.1. **No ID — the consumer name is the key**, on the same reasoning as the
+Lands at ORD Appendix H.1. **No ID — the consumer name is the key**, on the same reasoning as the
 operational actor register in `tables.md`: a consumer row identifies a subject and
 commits nothing.
 
@@ -3182,7 +3393,7 @@ commits nothing.
 
 #### Measure definition
 
-Lands at ORD §14.2, one row per reported measure, keyed by the register row it details. **A
+Lands at ORD Appendix H.2, one row per reported measure, keyed by the register row it details. **A
 definition, not a commitment** — the binding statement is the `ORD#` row, so this carries no
 priority, status or owner of its own.
 
@@ -3192,7 +3403,7 @@ priority, status or owner of its own.
 ### Reconciliation
 
 Where a measure is reported against an obligation, the document establishes — as `BRL-NNN` rules in
-§13 (governance and classification groups), cited by the register row that states the outcome:
+Appendix G (governance and classification groups), cited by the register row that states the outcome:
 the **source population**; the **included**, **excluded** and **exception** populations; **duplicate
 and omission control**; **record-level** and **aggregate** reconciliation; **variance treatment**;
 and **restatement treatment**.
@@ -3301,7 +3512,7 @@ to 25012 or 25024.
 - Never state a technical data tolerance where a business one belongs (see `language.md`).
 - Never add a §7 subsection for reporting — these are ordinary requirements in existing subsections.
 - Never write the five-part measure definition into a register row — the row states the outcome and
-  the §14.2 definition carries the five parts.
+  the Appendix H.2 definition carries the five parts.
 - Never mark a data element `Existing — confirmed` without source confirmation.
 - Never infer a reporting consumer the source does not evidence — raise the class at the gate.
 - Never cite ISAE/ASAE 3402, DAMA-DMBOK or BABOK as the authority for a requirement.
@@ -3507,7 +3718,7 @@ pack's worked ORD:
   including one the document leaves blank: `(blank in document)`. A missing field reads as a
   column that does not exist.
 - **A table keyed by another record's ID is folded into that record**, never emitted as a second
-  record under the same ID — traceability (ORD §11), interface detail and SOAP conformance
+  record under the same ID — traceability (ORD Appendix A), interface detail and SOAP conformance
   each become a sub-list named for their table, every column included. A record with no row in a
   folded table says so: `traceability: (no row in document)`. A fold adds structure, never a value.
 - **Every ID-keyed record carries `referenced_by`** — the IDs of other records whose cells name it:

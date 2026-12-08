@@ -23,3 +23,4 @@
 | 2026-09-16 | /ingest 2.0.0 + /knowledge-health 1.2.0 archive design | 3 | 3 | 3 | 9 |
 | 2026-10-07 | /write-ord 3.0.0 — business-focused ORD restructure (PR #93) | 2 | 4 | 4 | 10 |
 | 2026-10-07 | /write-ord 3.0.0 — second pass (TAXONOMY/ELICITATION delta) | 0 | 1 | 0 | 1 |
+| 2026-12-08 | /write-ord 4.0.0 — body §1–§7, appendices A–N, RAID staging | 1 | 7 | 5 | 13 |
