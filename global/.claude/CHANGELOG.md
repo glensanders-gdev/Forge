@@ -11,6 +11,64 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.37.0 — 2026-12-08
+
+**`/write-ord` 4.0.0: the most relevant information up front, supporting material in appendices,
+nothing said twice.** From user feedback and a `/critic` pass.
+
+- **Body, §1–§7:** executive summary, objective, problem (opening with the business context),
+  scope, operational actors, objectives and the requirement register. §2.3 is now the target
+  operational state; the actor register moves from §4.4 to §5; §6 and §7 keep their numbers, so
+  §7.x.y still equals pack §3.x.y.
+- **Appendices A–N, lettered to match the pack where it has one:** A Traceability, B Assumptions,
+  C Referred requirements, dependencies and related initiatives, D Conformance, E Testable
+  acceptance criteria, then F Decisions, risks and issues, G Business rules, H Reporting, I Impact
+  register, J Interface detail, K Service level summary, L Related documents, M Glossary, N Change history.
+- **Empty appendices are skipped**, not stubbed. Letters never close up; the header's new
+  `Appendices` line lists those present. Conformance is skipped until the design response is issued.
+- **Entry position removed from the ORD.** The E1–E9 input check stays in the Phase 1 gate summary;
+  no handoff item assesses it in the document.
+- **Glossary:** M.1 core terms and acronyms (KPP, SOAP, RAID, MoSCoW, document tier, …), M.2 the
+  status definitions, M.3 identifiers and placeholders, M.4 document terms — only the entries used.
+  M.1 and M.3 come from `tables.md`, which gains § *Core terms* and RAID rows in § *ID Namespaces*.
+- **No repetition:** Document Control removed (Appendix N is the only version record); conformance
+  cites `ORD#` instead of copying the tolerance; acceptance criteria live only in Appendix E, with
+  traceability's `Proposed AC` citing `SCN-NNN`; §7.13 becomes Appendix K, written only where a
+  consumer needs it; the tier is stated once, in the header.
+- **Template guidance is never copied into the ORD.** Only headings, header fields, table headers
+  and *View of* / *Declaration* notes are emitted; the self-check looks for leaked guidance, empty
+  appendices, repeated content and glossary gaps.
+- **Risks and issues are staged for the RAID log** under `[R-TBD-N]` / `[I-TBD-N]` in
+  `/raid`-compatible columns (new `tables.md` § *Risk and issue*), then reduced to a citation once
+  logged. The executive summary names every open decision, high risk, open issue and assumed KPP.
+- **Marker line** is now `write-ord 4.x`; the pack section map carries a 3.x column and a note on
+  reading skipped appendices.
+- **Downstream:** `/write-ac`, `/testplan` and `/write-reqs` read traceability at Appendix A and
+  conformance at Appendix D — the same letters as a 2.x ORD — with §11 / §17 for a 3.x ORD, and an
+  absent Appendix D as pending. `/review-ord` reads skipped appendices as absences, not defects.
+- **Test-run fixes** (from a full run on a sample transcript): stale F.2/F.3 references in
+  `tables.md` and the skill's failure modes; `reporting.md` now places acceptance criteria in
+  Appendix E; `tables.md` § *Core terms* gains `AC`, and § *ID Namespaces* keeps its `Owns` cells
+  reader-facing because M.3 copies them verbatim; M.3 no longer repeats the `[TBD]` entry from M.1.
+- **Three gaps found by `/review-ord` on the test ORD, closed in `/write-ord`:**
+  - **Every `[TBD]` names an owner and a date**, as `[TBD — … · owner: … · by yyyy-mm-dd]`, or reads
+    `Unowned — open` where the gate left it unowned. The Phase 1 summary lists open items without
+    one, and the self-check rejects a bare `[TBD]`, which the handoff gate reads as an absence.
+  - **No BRD means orphan scope.** Appendix A's `Orphan?` reads `Yes — no BRD` (or `Yes — no BRD
+    objective`), the explicit flag OH-7 accepts; `No` with an empty `BO` failed it.
+  - **Proposed criteria carry their provenance.** Each Appendix E row proposed as an acceptance
+    criterion is in final form and ends with `[ORD-NNN · vN.N · Status · owner · confirm by]`, and a
+    KPP's states its threshold and objective (OH-12, pack §6.2). `tables.md` § *Scenario* records the
+    tag; `/write-ac` carries it verbatim into the AC.
+- **Gate reports name what each item asks** (`/review-ord` 2.5.2, `/review-brd` 2.4.3,
+  `/review-brd-v2` 1.0.1). The shared verdict table in `GATE-PROTOCOL.md` gains an `Item` column: a
+  short plain label for each OH or BH item, written at review time from the pack's definition, so a
+  reader who does not know the pack can tell what passed or failed. The label orients; the verdict
+  is still judged against the pack's full text. Both Copilot review prompts carry the same column.
+- Frontmatter version corrected to match `manifest.json` (it read 3.0.6 against 3.1.0).
+
+---
+
 ## v4.36.0 — 2026-12-08
 
 **Safe values for mock data, as an on-demand standard.** IDEA-009 (`/mock-data`) journey steps 1–2.

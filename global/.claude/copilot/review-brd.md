@@ -214,10 +214,10 @@ If the report would be long, deliver it in numbered parts ending "Type CONTINUE 
 
 ### Verdicts
 
-| # | Verdict | Evidence |
-|---|---|---|
-| BH-1 | **[Met / Met, with a declared gap / Unowned gap / Absent]** | [section or row, and what makes it that verdict; for any declared gap, where it reappears downstream] |
-| BH-2 | … | … |
+| # | Item | Verdict | Evidence |
+|---|---|---|---|
+| BH-1 | [what the item asks for, in about 8 plain words, from its definition in the standard] | **[Met / Met, with a declared gap / Unowned gap / Absent]** | [section or row, and what makes it that verdict; for any declared gap, where it reappears downstream] |
+| BH-2 | … | … | … |
 (through BH-10)
 
 ### Outcome

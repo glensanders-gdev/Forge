@@ -39,7 +39,7 @@ Can the system exchange information and coexist with other systems?
 
 *ORD relevance:* what must keep working with each named counterpart system or party, and the
 business consequence when an exchange fails or arrives late — never a protocol or integration
-pattern. Technical attributes of an existing interface go to §16 as specification, not commitment.
+pattern. Technical attributes of an existing interface go to Appendix J as specification, not commitment.
 
 ### 4. Interaction Capability — ORD §7.7 *(formerly Usability — 2011)*
 Can specified users operate the system to achieve their goals?
@@ -53,7 +53,7 @@ Can specified users operate the system to achieve their goals?
 
 *ORD relevance:* who must be able to use it and to what standard — an accessibility obligation
 (WCAG 2.2 AA where policy or law requires it), how quickly a new operator reaches competence, and
-what a customer completes without assistance. Training itself is referred (§10.3), never a
+what a customer completes without assistance. Training itself is referred (Appendix C.1), never a
 requirement here.
 
 ### 5. Reliability — ORD §7.2

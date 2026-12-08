@@ -102,9 +102,9 @@ control.
 
 ### Verdicts
 
-| # | Verdict | Evidence |
-|---|---|---|
-| BH-1 | **Met, with one declared gap** | [section or row, and what makes it that verdict] |
+| # | Item | Verdict | Evidence |
+|---|---|---|---|
+| BH-1 | [what the item asks for, in a few plain words] | **Met, with one declared gap** | [section or row, and what makes it that verdict] |
 
 ### Outcome
 
@@ -169,6 +169,12 @@ hold. Drafted, not raised.]
 
 [Anything the gate does not reach — content quality, altitude beyond the items, downstream fit.]
 ```
+
+**The `Item` column orients a reader who does not know the pack.** Write it at review time from the
+item's own definition in the criteria just read — a short plain-language label, about 8 words, such
+as *Impact register, each row with a named owner*. It names what was assessed; it is not the
+criterion, adds no condition, and is never written from memory. The verdict is judged against the
+pack's full text, not against the label.
 
 **Report what the verdicts did not do, where it matters.** A recorded gap drives the maturity tier
 only where it reaches a KPP-bearing requirement. Recording a gap and tier-driving it are two

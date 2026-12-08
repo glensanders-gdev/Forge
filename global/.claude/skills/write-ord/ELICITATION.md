@@ -40,13 +40,13 @@ lens 14 are unconditional; every other lens is gated by its trigger.
 | 6 | **Processing mode** | More than one mode is in scope or implied — individual and bulk, or manual and automated | Individual processing; bulk processing; manual processing; automated processing; mode switching and who authorises it; human review; override; approval; reprocessing; bulk validation; partial bulk failure; bulk summary reporting; manual fallback | §7.8.1; §7.2.2 Fault Tolerance; `BRL-NNN`; `SCN-NNN` |
 | 7 | **Role, authority and cross-party consequence** | More than one party, team or organisation touches the same record or service | Submitter; initiator; viewer; editor; approver; executor; reviewer; override authority; owner of the affected service or record; party notified; party financially or operationally affected | §7.3 Security; §7.7; `BRL-NNN`; decision item |
 | 8 | **Access and entitlement** | The source states who may do what | Read; create; update; delete; approve; execute; override; administer; audit; bulk authority distinct from individual authority | §7.3.1 Confidentiality rows, with an optional entitlement view |
-| 9 | **Reported measure** | The `reporting.md` trigger fires | That file's class map in full, including the clock; every reporting consumer class it lists; whether each needed attribute, dimension and data element already exists | Per `reporting.md`: outcome rows in §7, measure definitions at §14.2, consumers at §14.1, `DAT-NNN` at §14.3, rules at §13 |
+| 9 | **Reported measure** | The `reporting.md` trigger fires | That file's class map in full, including the clock; every reporting consumer class it lists; whether each needed attribute, dimension and data element already exists | Per `reporting.md`: outcome rows in §7, measure definitions in Appendix H.2, consumers in Appendix H.1, `DAT-NNN` in Appendix H.3, rules in Appendix G |
 | 10 | **Data governance and auditability** | Data drives an operational decision or a reported figure | Confirmed source; ownership; definition; lineage; transformation; rule version; effective date; the ISO/IEC 25012 characteristic and its tolerance; duplicate and omission control; attribution; retention; audit reconstruction; reconciliation between operational and reported views | `DAT-NNN`; §7.6.2 Analyzability; §7.3.3 |
 | 11 | **Diagnostics and observability** | Monitoring, service health, assurance, testing or fault detection is in scope | How the condition is detected; diagnostic inputs; test outcomes; the evidence supporting a determination; isolated versus common-cause behaviour; correlation across related services, devices, locations or events; neighbouring-service comparison; false-positive and false-negative consequence; threshold consistency across channels; cross-channel outcome consistency; manual test availability; automated test use; operator visibility; escalation on diagnostic outcome; visibility of failed or inconclusive tests | §7.6.2 Analyzability; §7.2; §7.7; `BRL-NNN` |
 | 12 | **Commercial and charging consequence** | A lifecycle, performance, eligibility or reporting change can affect what is charged, credited or rebated | Charge commencement; charge cessation; rebate eligibility; fee treatment; credit or adjustment; effective date; billing stop and restart; downstream billing notification; invoice representation; dispute and enquiry handling; reconciliation from source event through calculation to applied amount; effect on another party | `IMP-NNN`; `BRL-NNN`; §7.3.2 Integrity; §7.8.1; `REF-NNN` where commercial owns the answer |
 | 13 | **Calendar and timing basis** | Any period, deadline, window, blackout or notification interval appears | Calendar basis; timezone; the holiday jurisdiction — state, territory, national or contractual; business-hour definition; commencement event; completion event; whether the starting day counts; cut-off time; weekend treatment; after-hours treatment; blackout dates; pause and resume | The `Business Tolerance` sentence itself, or a `[TBD]` on it |
 | 14 | **Cross-requirement consistency** | Always — run last, before the summary is presented | See § *The consistency sweep* below | Consolidation, or a decision item |
-| 15 | **Delivery and portfolio context** | The source explicitly names a programme, capability, epic or delivery item | Only what is explicit: BRD source; stakeholder source; business owner; programme or initiative; capability; epic; related delivery item; milestone; current scope decision; superseded or duplicate relationship | §11's write-back columns; §10.2 for an initiative this document neither depends on nor delivers |
+| 15 | **Delivery and portfolio context** | The source explicitly names a programme, capability, epic or delivery item | Only what is explicit: BRD source; stakeholder source; business owner; programme or initiative; capability; epic; related delivery item; milestone; current scope decision; superseded or duplicate relationship | Appendix A's write-back columns; Appendix C.3 for an initiative this document neither depends on nor delivers |
 
 ### Six traps these lenses exist to catch
 
@@ -59,7 +59,7 @@ obligation.
 **A correctly processed rejection is not a failure.** An adverse determination, a "Not Met", a
 failure to qualify — each is a Sunny Day with `Outcome: Adverse`, and what must be true then is a
 separate obligation. Where the source supports it, also state the inconclusive or insufficient-data
-behaviour and who reviews it. Testable acceptance criteria (§15) do not discharge this: where the
+behaviour and who reviews it. Testable acceptance criteria (Appendix E) do not discharge this: where the
 business requires a failed update to leave the last valid record unchanged, that is a register row
 *and* a Rainy Day testable acceptance criterion.
 
@@ -108,8 +108,8 @@ follows is the extraction judgement that precedes it.
 Drop the wrapper — *"the solution shall ensure"*, *"the system must"*, *"I want the ability to"*,
 *"users can"* — and lead with the governed object, event, population, process or outcome, stated as
 a delivered fact. Remove the technical mechanism wherever the business-visible outcome stands
-without it; retain the mechanism as `Source` evidence, interface detail (§16), a dependency,
-a constraint (§7.11), or referred response-side content (§10.3).
+without it; retain the mechanism as `Source` evidence, interface detail (Appendix J), a dependency,
+a constraint (§7.11), or referred response-side content (Appendix C.1).
 
 > ✗ `The solution shall ensure the transaction uses database rollback on failure`
 > ✓ `The last valid record is unchanged after a failed update`

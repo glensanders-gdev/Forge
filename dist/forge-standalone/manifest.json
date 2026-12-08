@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.36.0",
+  "version": "4.37.0",
   "skill_count": 79,
   "skills": [
     {
@@ -257,13 +257,13 @@
     },
     {
       "name": "review-brd",
-      "version": "2.4.2",
+      "version": "2.4.3",
       "category": "pipeline",
       "description": "Assess a submitted BRD against the requirements-documents pack on three independent questions — the handoff gate (BH-1 to BH-10, the [TBD] rule, four outcomes), business definition readiness (BD-1 to BD-10, four outcomes) and acceptance derivability (the criteria that cannot yet be derived) — then project the ORD's lead time, tier and confidence from the BRD's condition and resourcing, and lay out the path to readiness. Returns per-item verdicts with evidence and mechanically derived outcomes, never resolving a business decision on the business's behalf. Criteria are read from the pack at review time, never recalled. Use when a BRD arrives for ORD development, when /review-brd is run, or before ORD work is assigned against a BRD."
     },
     {
       "name": "review-brd-v2",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "pipeline",
       "description": "Review a two-file BRD — the BRD from /write-brd-v2 and its -SR.md stakeholder requirements from /write-stakeholder. Works out which stage the work has reached, then checks what that stage allows. BRD only — is it ready for stakeholder requirements? Both files — are they consistent with each other, and ready together for ORD development? The second stage applies the BH-1 – BH-10 handoff gate, business definition readiness, acceptance derivability and the readiness projection, all read from the requirements pack via /review-brd's criteria and protocol. It does not penalise v2's lean layout as defects. Advisory: per-item verdicts with evidence and outcomes derived from them, never a score. Use when /review-brd-v2 is run, or a v2 BRD needs a readiness check before stakeholder requirements or before ORD work is assigned."
     },
@@ -281,7 +281,7 @@
     },
     {
       "name": "review-ord",
-      "version": "2.5.1",
+      "version": "2.5.2",
       "category": "pipeline",
       "description": "Assess a submitted ORD against the published §7.1 handoff gate — OH-1 to OH-16, the four outcomes, the §7.3 refuse-to-produce scan and the §5 tier rule — returning a per-item verdict table with evidence and a mechanically derived outcome. Criteria are read from the requirements-documents pack at review time, never recalled. Use when an ORD is ready for solution architecture, when /review-ord is run, or before handoff is declared."
     },
@@ -413,7 +413,7 @@
     },
     {
       "name": "write-ac",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "category": "pipeline",
       "description": "Transform a PRD and ORD into Jira acceptance criteria — promote KPPs and headline outcomes to Capability-level AC, flow story detail to child Epics/Stories, carry PRD-NNN/ORD-NNN traceability into each criterion, and optionally push to the linked Jira Capability behind a confirmation gate. Use when the user runs /write-ac, has a PRD and/or ORD ready to turn into Jira acceptance criteria, or is promoting a project to a Jira Capability."
     },
@@ -449,9 +449,9 @@
     },
     {
       "name": "write-ord",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "category": "pipeline",
-      "description": "Synthesize a call transcript, document, conversation context, or structured notes into a business-focused, demand-side Operational Requirements Document (ORD) — executive summary first, quantified business tolerances organised by ISO/IEC 25010:2023 quality characteristics, with decisions, assumptions and dependencies as first-class registers, and business rules and reporting requirements in their own appendices. Use when the user runs /write-ord, provides a transcript or document to convert into an ORD, or wants to formalise operational requirements from a conversation."
+      "description": "Synthesize a call transcript, document, conversation context, or structured notes into a business-focused, demand-side Operational Requirements Document (ORD) — executive summary first, quantified business tolerances organised by ISO/IEC 25010:2023 quality characteristics, with the body carrying only what a reader acts on and everything else in appendices: decisions, risks, issues, assumptions and dependencies (risks and issues staged for the RAID log), business rules, reporting, acceptance criteria, traceability, impact register, related documents and glossary. Use when the user runs /write-ord, provides a transcript or document to convert into an ORD, or wants to formalise operational requirements from a conversation."
     },
     {
       "name": "write-prd",
