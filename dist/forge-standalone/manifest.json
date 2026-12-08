@@ -443,7 +443,7 @@
     },
     {
       "name": "write-brd-v2",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "pipeline",
       "description": "Author a concise, outcome-focused Business Requirements Document that secures alignment and funding for a change — why change is required, what success looks like, and the boundaries of the initiative — without describing solution design. The body carries what the approver acts on (summary, objectives and cost of failure, scope, principles and constraints, approving GMs); assumptions, dependencies, business owners and SMEs, the stakeholder-requirements pointer and the identifier legend go to appendices, each skipped when empty. Grills one question at a time where context is thin, writes the BRD to docs/brd/, and points Appendix F at the separate -SR.md file /write-stakeholder writes. Shaped to clear the BH-1 – BH-4 bar, checked by /review-brd-v2. Use when a lean funding-alignment BRD is needed from an idea, brief, transcript or conversation, or when /write-brd-v2 is run."
     },

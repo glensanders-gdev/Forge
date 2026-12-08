@@ -27,7 +27,7 @@ Execution mode: **[HITL]** — elicit one question at a time, then write behind 
 
 **Authoring standards** — `language.md` and `tables.md` govern
 wording and table form. Where this skill sets a BRD-specific form (the objective table, the `[TBD]`
-rule), this skill wins and says so.
+rule, the dependency `Required For` column), this skill wins and says so.
 
 ---
 
@@ -175,16 +175,13 @@ body.
 
 Conditions believed true but not yet verified.
 
-| ID | Assumption | Validation owner | Impact if false | Confirm by | Status |
-|---|---|---|---|---|---|
+Use `tables.md` § *Assumption* as written — its columns, its `Status` values (default
+**Unvalidated**) and its rule that `If false` is mandatory. In a BRD:
 
-- IDs are `ASM-NNN`. `Validation owner` is the domain or business unit owning validation, preferably a
-  named individual.
-- `Status` is **Unvalidated**, **Validated** or **Falsified**, defaulting to Unvalidated.
+- `Owner` is the domain or business unit owning validation, preferably a named individual.
 - A **Validated** assumption becomes a constraint — move the row to §4 with the validation as its
   source.
-- A **Falsified** assumption's exposure is raised in the RAID log, and its `R-NNN` is written in
-  `Impact if false`.
+- A **Falsified** assumption is escalated as `tables.md` describes, with its `R-NNN` in `If false`.
 - Note which assumptions the funded objective rests on — §1 names them.
 
 **Completion:** removing any assumption would materially affect the initiative.
@@ -193,13 +190,15 @@ Conditions believed true but not yet verified.
 
 External requirements needed for success.
 
-| ID | External Dependency | Owner | Required For | Needed by | Status |
-|---|---|---|---|---|---|
+Use `tables.md` § *Dependency*, with one recorded extension: a `Required For` column after `Owner`,
+citing the `BO-N` or §3.1 row the dependency serves. An approver reads a dependency by what it puts at
+risk, and the standard schema does not say.
 
-- IDs are `DEP-NNN`. `Owner` is the domain or business unit providing it, preferably a named
-  individual.
-- `Status` is **Open**, **Met** or **At risk**. A dependency no longer needed is deleted, not kept as
-  a status.
+| ID | Depends on | Type | Owner | Required For | Needed by | Status |
+|---|---|---|---|---|---|---|
+
+- `Owner` is the domain or business unit providing it, preferably a named individual.
+- A dependency no longer needed is deleted, not kept as a status.
 
 **Completion:** every dependency sits outside the initiative's direct control.
 

@@ -35,6 +35,9 @@ each rule stated once.** The same feedback `/write-ord` 4.0.0 took, revised by a
   write, removed. Process steps now run in document order. Template guidance is never emitted, with
   gate checks for leaked guidance, empty appendices and legend coverage.
 - **No RAID log:** the skill tells the user and offers `/raid`, rather than staging risks in the BRD.
+- **Assumption and dependency tables follow `tables.md`** (2.0.1, separate commit): the skill had
+  redefined both with different column names. Assumptions now use the standard schema as written;
+  dependencies add one recorded extension, `Required For`.
 - **`/review-brd-v2` 1.1.0 and `/write-stakeholder` 1.1.0** detect the layout and read 2.x or 1.x
   section numbers; a skipped 2.x appendix is an empty register, not a defect, and the new gate lines
   are not applicable to a 1.x BRD.
