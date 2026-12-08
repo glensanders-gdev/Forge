@@ -31,6 +31,7 @@ Generate a concise standup summary from the project's living documents. No input
    - Run `$feature-flag check` — surface any flags past their removal date
    - If within `freeze_warning_days_ahead` of a freeze period → flag it
    - If today is a likely public holiday for any configured team locale → note it
+   - If `~/.agents/skills/check-rai/SOURCES.md` exists and its `next_review` date has passed → flag that the responsible AI sources are due for review. If the file is missing, skip silently
    - Read `~/.codex/forge/forge-version`. Read `Forge staleness warning (days)` from `~/.codex/forge/preferences.md` (default 30 if not set). If `updated:` date (falling back to `installed:` for older stamps) is more than that many days ago → flag with version and age. If file is missing, skip silently.
 8. Produce the standup report.
 9. Ask: "Are these the right goals for today, or do you want to adjust?"
@@ -47,6 +48,7 @@ Generate a concise standup summary from the project's living documents. No input
 - 🚩 Overdue feature flags: [FF-NNN flag-name (N days overdue), ...]
 - ❄️ Freeze period approaching: [reason] — [window] ([N days away])
 - 🗓️ Public holiday check: [locale] — verify team availability for [date]
+- 🧭 Responsible AI sources overdue for review since [next_review] — run $check-rai --review-sources
 - 🔧 Forge v[version] installed [N] days ago — run $update-forge to check for newer skills
 
 ### Yesterday
