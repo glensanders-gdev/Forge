@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.38.0",
+  "version": "4.39.0",
   "skill_count": 80,
   "skills": [
     {
@@ -263,7 +263,7 @@
     },
     {
       "name": "review-brd-v2",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "category": "pipeline",
       "description": "Review a two-file BRD — the BRD from /write-brd-v2 and its -SR.md stakeholder requirements from /write-stakeholder. Works out which stage the work has reached, then checks what that stage allows. BRD only — is it ready for stakeholder requirements? Both files — are they consistent with each other, and ready together for ORD development? The second stage applies the BH-1 – BH-10 handoff gate, business definition readiness, acceptance derivability and the readiness projection, all read from the requirements pack via /review-brd's criteria and protocol. It does not penalise v2's lean layout as defects. Advisory: per-item verdicts with evidence and outcomes derived from them, never a score. Use when /review-brd-v2 is run, or a v2 BRD needs a readiness check before stakeholder requirements or before ORD work is assigned."
     },
@@ -443,9 +443,9 @@
     },
     {
       "name": "write-brd-v2",
-      "version": "1.0.0",
+      "version": "2.0.1",
       "category": "pipeline",
-      "description": "Author a concise, outcome-focused Business Requirements Document that secures alignment and funding for a change — why change is required, what success looks like, and the boundaries of the initiative — without describing solution design. Grills one question at a time where context is thin, writes the BRD to docs/brd/, and points §8 Stakeholder Requirements and §9 Traceability at the separate -SR.md file /write-stakeholder writes. Shaped to clear the BH-1 – BH-4 bar, checked by /review-brd-v2. Use when a lean funding-alignment BRD is needed from an idea, brief, transcript or conversation, or when /write-brd-v2 is run."
+      "description": "Author a concise, outcome-focused Business Requirements Document that secures alignment and funding for a change — why change is required, what success looks like, and the boundaries of the initiative — without describing solution design. The body carries what the approver acts on (summary, objectives and cost of failure, scope, principles and constraints, approving GMs); assumptions, dependencies, business owners and SMEs, the stakeholder-requirements pointer and the identifier legend go to appendices, each skipped when empty. Grills one question at a time where context is thin, writes the BRD to docs/brd/, and points Appendix F at the separate -SR.md file /write-stakeholder writes. Shaped to clear the BH-1 – BH-4 bar, checked by /review-brd-v2. Use when a lean funding-alignment BRD is needed from an idea, brief, transcript or conversation, or when /write-brd-v2 is run."
     },
     {
       "name": "write-copilot-prompt",
@@ -473,7 +473,7 @@
     },
     {
       "name": "write-stakeholder",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "pipeline",
       "description": "Add stakeholder requirements to an existing BRD — operational accountabilities, high-level business rules, business policies and compliance mandates, written system-neutral in a strict declarative blueprint, anchored to business capability and process-step headings, with SR-[DOMAIN]-[PROCESS]-NNN IDs, versioned anchors to externally mastered rules, and baseline appendix tables for anything un-mastered. Writes its own -SR.md file beside the BRD from /write-brd-v2, which it reads and never edits — the requirements, a routing register for every statement it declines, and traceability in both directions. Use when a BRD needs its stakeholder requirements, or when /write-stakeholder is run."
     },

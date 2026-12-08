@@ -11,6 +11,39 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.39.0 — 2026-12-08
+
+**`/write-brd-v2` 2.0.0: what the approver acts on up front, supporting registers in appendices,
+each rule stated once.** The same feedback `/write-ord` 4.0.0 took, revised by a `/critic` pass.
+
+- **Body, §1–§5:** executive summary, objectives and cost of failure, scope, design principles and
+  constraints, and the approving GMs. The approvers stay in the body because they approve the
+  decision §1 seeks.
+- **Appendices C–G:** C Assumptions, D Dependencies, E Business owners and SMEs, F the pointer to the
+  `-SR.md` file (replacing the one-line §8 and §9), G an identifier legend. **A and B are never
+  written**, because the pack's BRD uses them for process scope and references, so a letter never
+  means two things across BRD layouts. An empty appendix is skipped; the header's `Appendices` line
+  lists those present.
+- **Executive summary written last, citing and never copying:** new `Funded Against`, `Rests On` and
+  `Open` labels name the funded `BO-N`, the assumptions it rests on and the `[TBD]`s blocking the
+  decision, one line each. Current state is capped at two sentences.
+- **Constraints:** one row per constraint found; empty categories named in one *No constraint found*
+  line instead of a padded row each.
+- **Skill text de-duplicated:** the `[TBD]` rule and the no-solution rule each have one home; the
+  verification gate and failure modes name the rule rather than restating it. Completion criteria
+  merged into the purpose statement and gate. Rules about business requirements, which v2 does not
+  write, removed. Process steps now run in document order. Template guidance is never emitted, with
+  gate checks for leaked guidance, empty appendices and legend coverage.
+- **No RAID log:** the skill tells the user and offers `/raid`, rather than staging risks in the BRD.
+- **Assumption and dependency tables follow `tables.md`** (2.0.1, separate commit): the skill had
+  redefined both with different column names. Assumptions now use the standard schema as written;
+  dependencies add one recorded extension, `Required For`.
+- **`/review-brd-v2` 1.1.0 and `/write-stakeholder` 1.1.0** detect the layout and read 2.x or 1.x
+  section numbers; a skipped 2.x appendix is an empty register, not a defect, and the new gate lines
+  are not applicable to a 1.x BRD.
+
+---
+
 ## v4.38.0 — 2026-12-08
 
 **New skill: `/write-copilot-prompt`.** Forge now has one authoring skill per output shape.
