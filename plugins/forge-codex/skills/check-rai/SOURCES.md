@@ -9,7 +9,7 @@ depends on the changed fact.
 | **last_reviewed** | 2026-12-08 |
 | **next_review** | 2027-03-08 |
 | **review_cadence** | Quarterly (every 3 months) |
-| **reviewed_by** | Initial research (`docs/research/responsible-ai-check.md` in Forge) |
+| **reviewed_by** | Quarterly review 2026-12-08 (initial research: `docs/research/responsible-ai-check.md` in Forge) |
 
 The review procedure is in [REVIEW-SOURCES.md](REVIEW-SOURCES.md). Every review moves both dates
 forward, even when nothing has changed.
@@ -20,14 +20,16 @@ forward, even when nothing has changed.
 
 | ID | Source | Owner | Status | Version / date seen | URL | Verified |
 |----|--------|-------|--------|---------------------|-----|----------|
-| S1 | Australia's AI Ethics Principles | DISR | Voluntary | Page updated 2 Dec 2025 | https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles/australias-ai-ethics-principles | 2026-12-08 |
+| S1 | Australia's AI Ethics Principles | DISR | Voluntary | Page updated 2 Dec 2025 | https://www.industry.gov.au/publications/australias-ai-ethics-principles | 2026-12-08 |
 | S2 | Policy for the responsible use of AI in government | DTA | Mandatory for non-corporate Commonwealth entities | v2.1, 21 Oct 2026 (v2.0 effective 15 Dec 2025) | https://www.digital.gov.au/ai/ai-in-government-policy | 2026-12-08 |
 | S3 | AI impact assessment tool and guidance | DTA | Mandatory for in-scope use cases under S2 | Updated 1 Dec 2025 | https://www.digital.gov.au/ai/impact-assessment-tool/introduction | 2026-12-08 |
-| S4 | AI technical standard | DTA | Strongly recommended under S2 | Not confirmed | https://www.digital.gov.au/policy/ai/AI-technical-standard | Unverified version |
-| S5 | Agentic AI addendum to S4 | DTA | Best practice | Not confirmed | https://www.digital.gov.au/policy/ai/agentic-ai-addendum-introduction | Unverified version |
+| S4 | AI technical standard | DTA | Strongly recommended under S2 | Last updated 22 Aug 2025; 42 statements | https://www.digital.gov.au/policy/ai/AI-technical-standard | 2026-12-08 |
+| S5 | Agentic AI addendum to S4 | DTA | Best practice | 8 statements (AGT.1 to AGT.8); no date shown | https://www.digital.gov.au/policy/ai/agentic-ai-addendum-introduction | Unverified version |
 | S6 | Guidance for AI Adoption (AI6), implementation guidance | NAIC (DISR) | Voluntary, for industry | Published 21 Oct 2025; PDF 5 May 2026 | https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance | 2026-12-08 |
 | S7 | Using public generative AI tools safely and responsibly (staff guidance) | DTA | S2 says agencies should consider it | Not confirmed | https://www.digital.gov.au/policy/ai/staff-guidance-public-generative-ai | Unverified version |
-| S8 | National AI Plan | DISR | Policy direction; no AI-specific statute | Dec 2025 | https://www.industry.gov.au/publications/national-ai-plan | 2026-12-08 |
+| S8 | National AI Plan | DISR | Policy direction; no AI-specific statute | Published 2 Dec 2025 | https://www.industry.gov.au/publications/national-ai-plan/keep-australians-safe | 2026-12-08 |
+| S9 | Be clear about AI-generated content | NAIC (DISR) | Voluntary, for industry | Published 22 Apr 2026 | https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/be-clear-about-ai-use | 2026-12-08 |
+| S10 | AI and Australian law | NAIC (DISR) | Summary of general law; not legal advice | No date shown | https://www.ai.gov.au/staying-safe-and-responsible/ai-and-australian-law | Unverified version |
 
 ## Facts the Checks Depend On
 
@@ -69,6 +71,13 @@ security risk.
 **S3: mechanics.**
 - **Threshold assessment (sections 1 to 4):** inherent risk is rated as likelihood × consequence. The highest single rating sets the overall rating, and uncertainty takes the higher rating.
 - **Full assessment (sections 5 to 12):** required when any rating is medium or high.
+- **Inherent risk categories (sections 3.1 to 3.8):** service accessibility and inclusion · unfair discrimination · stereotyping or demeaning representations · harm · privacy · security of the data used (sensitivity or classification) · security of the system (implementation, sourcing, characteristics) · reputational risk or public confidence.
+- **Risk matrix (likelihood × consequence → rating).** Consequence runs Insignificant, Minor, Moderate, Major, Severe:
+  - Almost certain (91%+): Medium, Medium, High, High, High
+  - Likely (61–90%): Medium, Medium, Medium, High, High
+  - Possible (31–60%): Low, Medium, Medium, High, High
+  - Unlikely (5–30%): Low, Low, Medium, Medium, High
+  - Rare (under 5%): Low, Low, Low, Medium, Medium
 - **Roles:** an assessing officer and an approving officer.
 - **Internal processes:** may replace the tool only if they cover all its provisions and produce the same or a higher risk outcome.
 
@@ -93,11 +102,15 @@ security risk.
 
 S6 evolves the 2024 Voluntary AI Safety Standard (10 guardrails), which has not been withdrawn.
 
-**S8: legal context.** Mandatory guardrails for high-risk AI were not pursued in December 2025.
-Existing laws apply: privacy, consumer, anti-discrimination and administrative law.
+**S8: legal context.** The government will build on existing legal and regulatory frameworks rather
+than introduce an AI-specific statute, and is establishing an AI Safety Institute. Existing law
+applies: privacy, consumer, anti-discrimination and administrative law. S10 summarises the general
+laws that apply to AI harms.
+
+**S9: AI-generated content.** Organisations should decide when and how to tell customers, staff and
+the public that AI created or changed content.
 
 ## Open Items for the Next Review
 
-- Confirm the S4, S5 and S7 versions and dates.
-- Read the S3 .docx template for its risk categories (3.1 to 3.8) and its likelihood and consequence tables, then refine [CHECKS.md § Screen](CHECKS.md#screen).
+- Confirm the S5, S7 and S10 dates. None of these pages shows one.
 - Record what changed in S2 v2.1. The DTA calls it "minor updates" and publishes no change log.

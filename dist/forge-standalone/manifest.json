@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.35.0",
+  "version": "4.35.1",
   "skill_count": 79,
   "skills": [
     {
@@ -65,7 +65,7 @@
     },
     {
       "name": "check-rai",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "code-quality",
       "description": "Check work for responsible AI readiness against Australia's AI Ethics Principles, with a government (DTA AI policy) or industry (Guidance for AI Adoption) overlay and an agentic overlay. Covers documents, code and described use cases. AFK check, HITL review, advisory only. Use when user runs /check-rai, work designs or builds an AI use case, or the cited sources are due for their quarterly review (--review-sources)."
     },

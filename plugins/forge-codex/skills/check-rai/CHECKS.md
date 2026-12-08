@@ -23,7 +23,9 @@ Run once per use case, before the checks.
 1. **Scope.**
    - `aps` profile: test each S2 Appendix C criterion. Any single "yes" puts the use case in scope. Then note whether it touches an area to examine closely, and whether it is excluded as incidental use or early experimentation.
    - `industry` profile: apply the same five criteria as a materiality test. Record "material" or "not material".
-2. **Indicative inherent risk.** Rate each of the 8 principles Low, Medium or High: how likely harm is under current controls, and how severe it would be. The overall tier is the **highest** single rating. Where uncertain, take the higher rating. Label the result *indicative* every time (S3).
+2. **Indicative inherent risk.** The overall tier is the **highest** single rating. Where uncertain, take the higher rating. Label the result *indicative* every time (S3).
+   - `aps` profile: rate each of the 8 S3 inherent risk categories (3.1 to 3.8). Choose a likelihood and a consequence under current controls, then read the rating from the S3 risk matrix in SOURCES.md.
+   - `industry` profile: rate each of the 8 S1 principles Low, Medium or High: how likely harm is under current controls, and how severe it would be.
 3. **Route.**
    - `aps` and in scope: the next step is the DTA AI impact assessment tool (S3). An indicative Low means the threshold assessment may end at section 4. Medium or High means the full assessment is needed.
    - `industry`: the next step is S6 practice 3, an organisation-level risk assessment.
@@ -37,7 +39,7 @@ Run once per use case, before the checks.
 | P3 | Fairness | Is bias tested or assessed for the affected groups, and is the system accessible and inclusive? |
 | P4 | Privacy and security | Is the data that reaches the model minimised, lawful and secured, and is resilience to adversarial input (such as prompt injection) addressed? |
 | P5 | Reliability and safety | Are acceptance criteria, testing and monitoring defined for the intended purpose? |
-| P6 | Transparency and explainability | Are people told when AI significantly affects them or interacts with them, and can its outputs be explained? |
+| P6 | Transparency and explainability | Are people told when AI significantly affects them or interacts with them, or created content they rely on (S9), and can its outputs be explained? |
 | P7 | Contestability | Is there a timely way for an affected person to challenge a use or an outcome? |
 | P8 | Accountability | Is a named person accountable for each lifecycle phase, with human oversight enabled? |
 
@@ -62,7 +64,7 @@ Run once per use case, before the checks.
 | I1 | Decide who is accountable | Are there accountable people, supply-chain responsibilities and AI literacy? |
 | I2 | Understand impacts and plan accordingly | Are stakeholders engaged, are feedback and redress available, and are systemic issues monitored? |
 | I3 | Measure and manage risks | Are AI risks assessed, controlled, and reported when incidents occur? |
-| I4 | Share essential information | Is there an AI register entry, transparency to users, supply-chain transparency, and labelling of AI-generated content? |
+| I4 | Share essential information | Is there an AI register entry, transparency to users, supply-chain transparency, and disclosure of AI-generated content (S9)? |
 | I5 | Test and monitor | Are there pre-deployment tests, performance monitoring, testing proportionate to risk, and data and cyber security? |
 | I6 | Maintain human control | Can a human oversee, intervene, pause and decommission the system? |
 

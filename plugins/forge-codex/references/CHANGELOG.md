@@ -11,6 +11,22 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.35.1 — 2026-12-08
+
+**The first `$check-rai` quarterly source review.** Run with `--review-sources` and applied on
+`CONFIRM`. All 8 sources were fetched with the `curl` fallback.
+
+- **`$check-rai` 1.0.1:**
+  - **S1:** the AI Ethics Principles moved to `industry.gov.au/publications/australias-ai-ethics-principles`. Content unchanged.
+  - **S4:** the technical standard's date is now confirmed: last updated 22 Aug 2025, 42 statements.
+  - **S5:** the agentic addendum's 8 statements are confirmed. It stays unverified because the page shows no date.
+  - **S3:** the DTA impact assessment tool's 8 inherent risk categories (3.1 to 3.8) and its 5×5 likelihood × consequence matrix were read from its Word template and added. Under the `aps` profile, the screen now rates those categories, in place of the 8 principles.
+  - **S8:** the fact now says only what the official page supports: build on existing law, and establish an AI Safety Institute. The claim that mandatory guardrails were dropped came from secondary reporting, so it was cut.
+  - **New sources:** S9, the National AI Centre's *Be clear about AI-generated content* (22 Apr 2026), now cited by checks P6 and I4. S10, *AI and Australian law*, for legal context.
+  - **Review dates:** the review fell on the day of the initial research, so the dates stay as they were: next review 2027-03-08.
+
+---
+
 ## v4.35.0 — 2026-12-08
 
 **A responsible AI readiness check, built on the Australian Government's AI standards.** Forge had
