@@ -11,6 +11,26 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.35.1 — 2026-12-08
+
+**The builds now check the citations inside the rules and standards they ship, not only inside
+skills.** `rules/common/mock-data.md` cited `~/.codex/forge/standards/mock-data/safe-values.md` before
+the `mock-data` pack was shipped, and both builds passed it.
+
+- **Standalone build:** the dangling-reference scan also covers `dist/forge-standalone/rules/` and
+  `standards/`. A rule or standard that cites a `~/.codex/forge/{rules,standards,skills}/`, `rules/` or
+  `standards/` path absent from the distribution fails the build and is listed in the build report.
+  A pack a rule cites needs its own `$PackRoots` entry.
+- **Codex build:** a rule or standard citing `~/.codex/forge/rules/` or `~/.codex/forge/standards/` adapted to
+  `~/.codex/forge/...`, which nothing creates. In `references/coding-guidance/` and
+  `references/standards/` those paths now point at the plugin's `references/coding-guidance/` and
+  `references/standards/`, and each one must resolve or the build fails. Bundled copies inside a
+  skill's `standards/` folder are unchanged.
+- No generated output changes on this release beyond the version stamp: nothing shipped today
+  carries such a citation.
+
+---
+
 ## v4.35.0 — 2026-12-08
 
 **A responsible AI readiness check, built on the Australian Government's AI standards.** Forge had
