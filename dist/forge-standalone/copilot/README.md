@@ -106,7 +106,7 @@ These need a repo, terminal, git or the agent's own state, so they have no usefu
 | setup-brain | Scaffolds folders |
 | tdd | Needs a test runner in the loop |
 | token-report | Reads AI usage logs |
-| write-a-skill | Writes and registers skill folders |
+| write-a-skill, write-copilot-prompt | Write and register skill folders and prompt files in a repository |
 
 ## Maintenance
 

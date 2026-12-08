@@ -24,3 +24,4 @@
 | 2026-10-07 | /write-ord 3.0.0 — business-focused ORD restructure (PR #93) | 2 | 4 | 4 | 10 |
 | 2026-10-07 | /write-ord 3.0.0 — second pass (TAXONOMY/ELICITATION delta) | 0 | 1 | 0 | 1 |
 | 2026-12-08 | /write-ord 4.0.0 — body §1–§7, appendices A–N, RAID staging | 1 | 7 | 5 | 13 |
+| 2026-12-08 | write-a-skill split into write-claude-skill + write-copilot-skill (v5.0.0) | 2 | 4 | 3 | 9 |

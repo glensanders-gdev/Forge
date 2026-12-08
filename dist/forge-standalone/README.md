@@ -1,6 +1,6 @@
 # Skills
 
-79 skills for [Claude Code](https://claude.com/claude-code) — practical, self-contained
+80 skills for [Claude Code](https://claude.com/claude-code) — practical, self-contained
 workflows for getting real work done with an AI assistant.
 
 They cover the parts of software delivery that benefit most from structure: writing
@@ -197,6 +197,7 @@ that have no chat version.
 | [`/intent-layers`](skills/intent-layers/SKILL.md) | Alias for /context-health. Audits token load and recommends directory-scoped AGENTS.md child nodes. Use when thinking about context structure in terms… |
 | [`/learn`](skills/learn/SKILL.md) | Capture a pattern observed during a session as an instinct — a recurring behaviour change the agent carries into future sessions. Accepts an optional… |
 | [`/write-a-skill`](skills/write-a-skill/SKILL.md) | Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentio… |
+| [`/write-copilot-prompt`](skills/write-copilot-prompt/SKILL.md) | Adapt a skill into one paste-ready prompt file for Microsoft 365 Copilot Chat, update a prompt after its skill changed, or write a new single-file pro… |
 
 ### Other
 
@@ -216,7 +217,7 @@ These files are generated, so edits made directly here are overwritten on the ne
 release. Open an issue describing what needs changing and it will be fixed upstream
 and republished.
 
-Release 4.37.1.
+Release 4.38.0.
 
 ## Credits
 

@@ -2,7 +2,7 @@
 name: write-a-skill
 category: framework
 standalone: true
-description: Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill.
+description: Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill. For a single paste-ready prompt for Microsoft 365 Copilot Chat, use /write-copilot-prompt.
 ---
 
 # Write a Skill
@@ -16,6 +16,10 @@ Create a new skill following the standard structure. Skills live in `~/.claude/s
 >
 > **Names** — [RESERVED-NAMES.md](RESERVED-NAMES.md) holds the names Claude Code already claims,
 > and step 2 below gates on it. A shadowed skill never loads and says nothing about why.
+>
+> **One file for a chat assistant?** This skill writes the folder an agent installs. To adapt a
+> skill into one paste-ready prompt for Microsoft 365 Copilot Chat, or write one from scratch, use
+> `/write-copilot-prompt`. A skill can have both: write the folder here first, then adapt it there.
 
 ## Process
 
@@ -183,7 +187,8 @@ company content into a public repository. Commit it in the company repo instead,
    - Updated skill: bump the existing version (`1.0.0` → `1.1.0`, `1.1.0` → `1.2.0`, etc.). Never leave the manifest at the old version after a meaningful change — a frozen version number is the same as no version number.
    - **`manifest.json` is the only place a skill's version lives.** Never add a `version:` field to `SKILL.md` frontmatter — the template above has none. A version in both files is two sources of truth for one number, and the copy in frontmatter is the one that goes stale, silently, because nothing reads it. `/skill-health` reports one as ⚠️ Amber.
 4. Update `~/.claude/CHANGELOG.md` — add an entry for the new or changed skill under the current framework version.
-5. Fence any host-product claim. The Codex build rewrites <!--no-adapt-->`Claude Code` → `Codex` and `~/.claude/` → `~/.codex/forge/`<!--/no-adapt--> on every adapted file, so a sentence naming one host as a *distinct product* ships as a false statement. See <!--no-adapt-->`CLAUDE.md`<!--/no-adapt--> § Naming a host product.<!--/forge-only-->
+5. Fence any host-product claim. The Codex build rewrites <!--no-adapt-->`Claude Code` → `Codex` and `~/.claude/` → `~/.codex/forge/`<!--/no-adapt--> on every adapted file, so a sentence naming one host as a *distinct product* ships as a false statement. See <!--no-adapt-->`CLAUDE.md`<!--/no-adapt--> § Naming a host product.
+6. **Copilot prompt.** If `global/.claude/copilot/[skill-name].md` exists, the change is not done until that prompt matches it: update it with `/write-copilot-prompt`. For a new `standalone: true` skill that works without a repository, offer `/write-copilot-prompt` to adapt it. Never write a Copilot prompt from this skill.<!--/forge-only-->
 
 ## When to Split Files
 
@@ -207,6 +212,7 @@ Before finalising, verify:<!--forge-only-->
 - [ ] `SKILL.md` is under 100 lines — dense reference tables, stub templates, and rarely-needed config extracted to `REFERENCE.md` or additional named files
 - [ ] No time-sensitive information included
 - [ ] Command file created if slash command needed<!--forge-only-->
+- [ ] **Copilot prompt in sync** — `global/.claude/copilot/[skill-name].md`, if one exists, updated via `/write-copilot-prompt` in the same change
 - [ ] **If adapting from an external source** — use `/user:assimilate` instead. It handles attribution, fit evaluation, and adaptation automatically.
 - [ ] Terminology consistent with `docs/CONTEXT.md`
 - [ ] `manifest.json` updated with new skill and version `"1.0.0"`
