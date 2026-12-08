@@ -18,7 +18,7 @@ the figure was produced eighteen months later.
 
 Per the same reasoning as ADR-0003 there is **no separate reporting requirements document**.
 Requirements land in the existing register, in the section the class map assigns; the detail that
-makes them reproducible lands in the ORD's **§14 Reporting Requirements Appendix** — see
+makes them reproducible lands in the ORD's **Appendix H, Reporting Requirements** — see
 § *Altitude — outcome in the register, detail in the appendix*.
 
 ## The Rule
@@ -54,19 +54,19 @@ or contractual — that determines which days count.
 
 > ✗ `A monthly compliance report is produced`
 > ✗ `The monthly compliance figure counts every service order closed in the calendar month in the reporting entity's local time, excluding orders cancelled by the customer, classified under the BRL-004 rule set version in force at closure, counted to a cut-off five business days after month end …` — complete, but written at the wrong altitude: no executive can read it, and the register row has become the rule set
-> ✓ Register row: `The monthly compliance figure is published within five business days of month end and is reproducible from its source records, beyond which obligation X §4 is breached` · §14.2 measure definition for that `ORD#`: population, clock, cut-off, lineage and correction path · §13 rules `BRL-004` (classification) and `BRL-009` (late-arriving closures and restatement)
+> ✓ Register row: `The monthly compliance figure is published within five business days of month end and is reproducible from its source records, beyond which obligation X §4 is breached` · Appendix H.2 measure definition for that `ORD#`: population, clock, cut-off, lineage and correction path · Appendix G rules `BRL-004` (classification) and `BRL-009` (late-arriving closures and restatement)
 
 ## Altitude — outcome in the register, detail in the appendix
 
 **The five parts are mandatory; where they are written is not the register.** A register row states
 the business outcome a reporting consumer needs — published, on time, reproducible, auditable — and
-the consequence of breach. The five-part measure definition is written once in the ORD's **§14.2**,
+the consequence of breach. The five-part measure definition is written once in the ORD's **Appendix H.2**,
 keyed by the `ORD#` it details, and the classification, cut-off, restatement and reconciliation
-logic is written once as `BRL-NNN` rows in **§13**.
+logic is written once as `BRL-NNN` rows in **Appendix G**.
 
 **The test for a register row:** *could an executive understand it without understanding reporting,
 governance, architecture or implementation?* If not, the row states the outcome and cites the
-§14.2 definition or the `BRL-NNN` that carries the detail. A measure missing any of its five parts
+Appendix H.2 definition or the `BRL-NNN` that carries the detail. A measure missing any of its five parts
 across row, definition and rules is still unspecified — moving detail to the appendix is never a
 licence to drop it.
 
@@ -85,8 +85,8 @@ finds out when it moves. Identify each consumer class the source evidences:
 | Executive | Executive and board reporting |
 | Audit | Internal and external audit |
 
-Each consumer is a row in §14.1 (schema below). Where a consumer's need is a commitment, it is also
-a register row in the section the class map assigns, and the §14.1 row cites it. **A consumer class
+Each consumer is a row in Appendix H.1 (schema below). Where a consumer's need is a commitment, it is also
+a register row in the section the class map assigns, and the Appendix H.1 row cites it. **A consumer class
 with no evidence in the source is a question for the gate, never an inferred row.**
 
 ## New reporting data
@@ -136,16 +136,16 @@ rules.
 
 **Nothing here adds a §7 subsection.** Reporting requirements are ordinary operational requirements
 whose *content* this file governs; they land in the 25010 subsections that already exist. A parallel
-reporting section in the body would restate the register. **The §14 appendix is not that section** —
+reporting section in the body would restate the register. **Appendix H is not that section** —
 it holds consumers, measure definitions, data elements, and transparency, audit and acceptance
 evidence, and every binding statement in it cites an `ORD#`. Proposed acceptance criteria stay in
-§11.
+Appendix A.
 
 ## Canonical schema
 
 ### Data element register
 
-Lands at ORD §14.3.
+Lands at ORD Appendix H.3.
 
 | ID | Data element | Kind | Used by | Quality characteristic | Tolerance | Availability | Source | Lineage | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -169,7 +169,7 @@ Lands at ORD §14.3.
 
 ### Reporting consumer register
 
-Lands at ORD §14.1. **No ID — the consumer name is the key**, on the same reasoning as the
+Lands at ORD Appendix H.1. **No ID — the consumer name is the key**, on the same reasoning as the
 operational actor register in [tables.md](tables.md): a consumer row identifies a subject and
 commits nothing.
 
@@ -179,7 +179,7 @@ commits nothing.
 
 ### Measure definition
 
-Lands at ORD §14.2, one row per reported measure, keyed by the register row it details. **A
+Lands at ORD Appendix H.2, one row per reported measure, keyed by the register row it details. **A
 definition, not a commitment** — the binding statement is the `ORD#` row, so this carries no
 priority, status or owner of its own.
 
@@ -189,7 +189,7 @@ priority, status or owner of its own.
 ## Reconciliation
 
 Where a measure is reported against an obligation, the document establishes — as `BRL-NNN` rules in
-§13 (governance and classification groups), cited by the register row that states the outcome:
+Appendix G (governance and classification groups), cited by the register row that states the outcome:
 the **source population**; the **included**, **excluded** and **exception** populations; **duplicate
 and omission control**; **record-level** and **aggregate** reconciliation; **variance treatment**;
 and **restatement treatment**.
@@ -298,7 +298,7 @@ to 25012 or 25024.
 - Never state a technical data tolerance where a business one belongs (see [language.md](language.md)).
 - Never add a §7 subsection for reporting — these are ordinary requirements in existing subsections.
 - Never write the five-part measure definition into a register row — the row states the outcome and
-  the §14.2 definition carries the five parts.
+  the Appendix H.2 definition carries the five parts.
 - Never mark a data element `Existing — confirmed` without source confirmation.
 - Never infer a reporting consumer the source does not evidence — raise the class at the gate.
 - Never cite ISAE/ASAE 3402, DAMA-DMBOK or BABOK as the authority for a requirement.

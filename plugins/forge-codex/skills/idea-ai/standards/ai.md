@@ -124,11 +124,11 @@ The class map. A row that does not appear here has no AI-specific home and follo
 | Human oversight — who intervenes, when, with what authority | ORD § 7.7.4 and § 7.12 Operational Hours and Escalation Tolerance | AI Act Art. 14 |
 | Record-keeping and inference logging | ORD § 7.6.4 Record-Keeping and Inference Logging, § 7.6.2 Analyzability | AI Act Art. 12 |
 | Data governance, provenance, labelling method | ORD § 7.11 Operating Environment and Constraints | AI Act Art. 10, ISO/IEC 5259 |
-| Drift detection and re-verification cadence | ORD § 7.8.3, § 7.6.2 Analyzability, § 7.13 Service Level Requirements | ISO/IEC 5338 |
-| Model and provider dependency | ORD § 10.1 Dependencies, keyed to `MDL-NNN` | — |
+| Drift detection and re-verification cadence | ORD § 7.8.3, § 7.6.2 Analyzability, Appendix K Service Level Summary | ISO/IEC 5338 |
+| Model and provider dependency | ORD Appendix C.2 Dependencies, keyed to `MDL-NNN` | — |
 | Prompt-injection and model-specific attack surface | ORD § 7.3.7 Prompt Injection and Model Attack Surface | AI Act Art. 15 |
 | Prohibited output — unacceptable at any rate, zero tolerance | ORD § 7.9.3 Prohibited Outputs, or § 7.3 Security where it is a disclosure | AI Act Art. 15 |
-| Evaluation sets and model dependencies (registers) | ORD § 10.1 Dependencies, keyed to `EVL-NNN` / `MDL-NNN` | — |
+| Evaluation sets and model dependencies (registers) | ORD Appendix C.2 Dependencies, keyed to `EVL-NNN` / `MDL-NNN` | — |
 
 **The ORD subsections named above are defined in** `skills/write-ord/TAXONOMY.md` § *ISO/IEC
 25059:2023 — AI Extension* and are scaffolded in its §7 template marked *(AI — 25059)*. They are
@@ -222,8 +222,8 @@ demonstrated.
 | ISO/IEC 25059:2023 | Extends the ORD's ISO/IEC 25010:2023 taxonomy — adds functional adaptability, robustness, user controllability, transparency, intervenability. Does not replace it. Second edition under member-body vote. Australian adoption: **AS ISO/IEC 25059:2024**. |
 | ISO/IEC/IEEE 29148:2018 | Unchanged for the PRD. The good-requirement characteristics hold; only the evidence satisfying *verifiable* changes. |
 | ISO/IEC 22989:2022 | Vocabulary. Adopt its terms rather than coining local ones — record them via `$add-term`. |
-| ISO/IEC 23894 | AI risk management. Feeds ORD § 8.2 and `$raid`. |
-| ISO/IEC 5338 | AI system life-cycle processes. Feeds ORD § 7.12 and § 7.13. |
+| ISO/IEC 23894 | AI risk management. Feeds ORD Appendix F.2 and `$raid`. |
+| ISO/IEC 5338 | AI system life-cycle processes. Feeds ORD § 7.12 and Appendix K. |
 | EU AI Act — Regulation (EU) 2024/1689, as amended by (EU) 2026/1744 | Supplies requirement classes (Arts. 9–15, Annex IV), not document structure. Application dates are in the stamp below, verified 2026-08-24. |
 | ISO/IEC 42001:2023 | Organisational management system, above the document layer. Out of scope for this file. |
 | ISO/IEC 5259 series | Data quality for ML. A data-as-subject schema is deferred per ADR-0003. |

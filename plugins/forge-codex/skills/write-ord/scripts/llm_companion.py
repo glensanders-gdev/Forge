@@ -56,7 +56,7 @@ PREFIXES = {
     "AC": "acceptance criterion",
     "OBJ": "operational objective — the outcome layer between a BRD objective and a requirement",
     "BRL": "business rule — the business decision a rule makes, not its logic",
-    "SCN": "testable acceptance criterion (§15) — one requirement tested under one condition; an input to /write-ac, never an AC-NNN",
+    "SCN": "testable acceptance criterion (Appendix E) — one requirement tested under one condition; an input to /write-ac, never an AC-NNN",
     "IMP": "impact — a workflow or system the change touches, with its owner; identification only",
     "REF": "referred requirement — raised here, not delivered by this document, handed to a named recipient",
     "DAT": "data element over a reported measure, with its ISO/IEC 25012 quality characteristic",
@@ -65,6 +65,7 @@ PREFIXES = {
     "EVL": "evaluation set for learned or generated behaviour",
     "MDL": "model or provider dependency",
     "R": "risk in the RAID log",
+    "I": "issue in the RAID log",
     "D": "decision in the RAID log",
 }
 TERMS = [
@@ -76,6 +77,8 @@ TERMS = [
     ("[TBD", "a declared gap: the value is not known. Never fill it"),
     ("[EVL-TBD", "the threshold is known; the evaluation set that proves it is not yet numbered"),
     ("[D-TBD", "a decision raised but not yet numbered in the RAID log"),
+    ("[R-TBD", "a risk staged here, not yet logged in the RAID log"),
+    ("[I-TBD", "an issue staged here, not yet logged in the RAID log"),
     ("Unowned — open", "no owner exists in the records. A finding, not a blank"),
     ("Sunny Day", "scenario condition: everything available and behaving"),
     ("Rainy Day", "scenario condition: something failing — dependency down, timeout, refusal"),
@@ -97,7 +100,7 @@ TERMS = [
 OPEN_VALUES = ("assumed", "provisional", "unvalidated", "falsified", "open", "at risk",
                "partial", "absent", "referred, not accepted", "pending", "unresolved")
 OPEN_COLUMNS = ("status", "conformance", "soap response")
-OPEN_MARKERS = ("[TBD", "[EVL-TBD", "[D-TBD", "[R-TBD", "[SYSTEM-NAME-TBD]", "Unowned — open",
+OPEN_MARKERS = ("[TBD", "[EVL-TBD", "[D-TBD", "[R-TBD", "[I-TBD", "[SYSTEM-NAME-TBD]", "Unowned — open",
                 "None in chain")
 PROSE_GAP_RE = re.compile(r"declared gap|remain open", re.IGNORECASE)
 PLACEHOLDER_RE = re.compile(r"\[(?:name|owner|date|role|system name)\]", re.IGNORECASE)

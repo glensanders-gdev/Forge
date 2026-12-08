@@ -33,10 +33,12 @@ Read in full: **§7.1** (the bar OH-1 – OH-7, the supporting items OH-8 – OH
 and *What the ORD does not supply*), **§7.3**, **§5** with its tier rule, **§5.2** on KPPs, and
 **§2.1**. Read `reference/example-ORD.md` as the **worked reference implementation**.
 
-Where the ORD's header carries the line `**Structure:** write-ord 3.x` (written verbatim by
-`$write-ord` 3.x — match on that prefix), resolve pack template sections through the section map in `~/.agents/skills/write-ord/REFERENCE.md` § *Deviations
-from the requirements-documents pack* (pack §3.x.y = ORD §7.x.y), and treat the structure difference
-as a declared deviation, not a defect.
+Where the ORD's header carries the line `**Structure:** write-ord 4.x` or `**Structure:** write-ord 3.x`
+(written verbatim by `$write-ord` — match on that prefix), resolve pack template sections through the
+section map in `~/.agents/skills/write-ord/REFERENCE.md` § *Deviations from the requirements-documents
+pack*, reading the column for that version (pack §3.x.y = ORD §7.x.y). Treat the structure difference
+as a declared deviation, not a defect. A 4.x ORD skips empty appendices; read an absence by the map's
+note on skipped appendices, never as a missing section.
 
 Three desk references answer specific questions — read each when its question arises:
 `requirement-to-section-map.md` (is this requirement in the right place),
@@ -83,7 +85,7 @@ ORD-specific criteria to apply while doing so, each defined in the standard rath
   actor row** — approving a tolerance is not a commitment to answer design questions.
 - **Business rules present in the ORD** — assess the **declaration**, not the presence. §7.1
   *What the ORD does not supply* permits a carried rule register where the carry is declared as a
-  deviation. Undeclared functional content fails; declared content passes (§13 carries the declaration) and is recorded as
+  deviation. Undeclared functional content fails; declared content passes (the Business Rules appendix carries the declaration — Appendix G in a 4.x ORD, §13 in 3.x) and is recorded as
   evidence that the chain lacks a functional requirements document. Data entities and functional
   acceptance criteria are not covered by that permission and stay referred.
 
