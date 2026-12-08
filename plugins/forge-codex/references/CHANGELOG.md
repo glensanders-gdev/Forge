@@ -11,6 +11,37 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.35.0 — 2026-12-08
+
+**A responsible AI readiness check, built on the Australian Government's AI standards.** Forge had
+`rules/common/ai-use.md` for how staff use AI tools. It had nothing for work that builds AI into a
+product, and `$idea-ai` names no Responsible AI gate. The research is in
+`docs/research/responsible-ai-check.md`.
+
+- **`$check-rai` 1.0.0 (new, standalone):** checks documents, a codebase or a use case described in
+  chat.
+  - **The spine:** the 8 AI Ethics Principles.
+  - **Profiles:** `aps` (the DTA *Policy for the responsible use of AI in government* v2.1) or
+    `industry` (the default: the NAIC's *Guidance for AI Adoption*, 6 practices), plus an
+    `agentic` overlay drawn from the DTA's agentic AI addendum.
+  - **Screening:** it screens each use case against the policy's in-scope criteria and gives an
+    *indicative* inherent-risk tier, where the highest rating wins and uncertainty rounds up. It then
+    routes to the instrument that decides.
+  - **Output:** the living report `docs/rai-report.md`, with a HITL decision on every gap.
+  - **Advisory only:** it never describes work as compliant or approved, and never presents itself as
+    the DTA AI impact assessment.
+  - **Sources:** one register, `SOURCES.md`, with `last_reviewed` and `next_review` dates. Every
+    check cites a source ID from it.
+- **Quarterly source review:** every `$check-rai` run carries a banner once `next_review` has passed.
+  `$check-rai --review-sources` re-fetches each source, falling back to `curl` when the web fetch
+  tool fails, and compares versions and the facts the checks rely on. A failed fetch counts as
+  unverified, never as unchanged. It writes nothing without `CONFIRM`, and it offers a scheduled
+  quarterly reminder.
+- **`$standup` 1.0.4:** flags the responsible AI sources as overdue when `check-rai/SOURCES.md` has
+  passed its `next_review` date.
+
+---
+
 ## v4.34.0 — 2026-12-08
 
 **A mock contact data baseline, adapted from ACMA's reserved numbers for creative works.** The

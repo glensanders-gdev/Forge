@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.34.0",
-  "skill_count": 78,
+  "version": "4.35.0",
+  "skill_count": 79,
   "skills": [
     {
       "name": "accessibility",
@@ -62,6 +62,12 @@
       "version": "2.1.1",
       "category": "pipeline",
       "description": "Scan the codebase and project documents for Personal Identifying Information (PII). Classifies findings as Necessary or Incidental, assesses handling of Necessary PII, suggests remediation, and saves a living compliance report. AFK scan, HITL review. Use when user runs /check-pii, during QA before /approve, or when /approve detects unresolved PII findings."
+    },
+    {
+      "name": "check-rai",
+      "version": "1.0.0",
+      "category": "code-quality",
+      "description": "Check work for responsible AI readiness against Australia's AI Ethics Principles, with a government (DTA AI policy) or industry (Guidance for AI Adoption) overlay and an agentic overlay. Covers documents, code and described use cases. AFK check, HITL review, advisory only. Use when user runs /check-rai, work designs or builds an AI use case, or the cited sources are due for their quarterly review (--review-sources)."
     },
     {
       "name": "check-scope",
@@ -329,7 +335,7 @@
     },
     {
       "name": "standup",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "category": "session",
       "description": "Summarise the last session, state today's goals, and surface any blockers. Use when user wants a session summary, runs /standup, or wants to orient themselves at the start of a working session."
     },
