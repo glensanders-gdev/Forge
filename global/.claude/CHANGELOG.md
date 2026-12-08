@@ -11,7 +11,7 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
-## v4.34.0 — 2026-12-08
+## v4.35.0 — 2026-12-08
 
 **`/write-ord` 4.0.0: the most relevant information up front, supporting material in appendices,
 nothing said twice.** From user feedback and a `/critic` pass.
@@ -47,6 +47,25 @@ nothing said twice.** From user feedback and a `/critic` pass.
   conformance at Appendix D — the same letters as a 2.x ORD — with §11 / §17 for a 3.x ORD, and an
   absent Appendix D as pending. `/review-ord` reads skipped appendices as absences, not defects.
 - Frontmatter version corrected to match `manifest.json` (it read 3.0.6 against 3.1.0).
+
+---
+
+## v4.34.0 — 2026-12-08
+
+**A mock contact data baseline, adapted from ACMA's reserved numbers for creative works.** The
+Australian Communications and Media Authority reserves phone numbers for use in TV, film and other
+fiction; they belong to no person or business. Forge had guidance for fake emails and names in
+`/check-pii`, but nothing for phone numbers, so mock data and faker output could carry live
+Australian numbers.
+
+- **`rules/common/mock-contact-data.md` (new, always loaded):** the reserved geographic ranges
+  (`(02|03|07|08) 5550 xxxx` and `7010 xxxx`), the 30 reserved `0491` mobiles, and the reserved
+  1800 and 1300 numbers. It says where they apply (UI mock data, `/prototype`, fixtures, seed data,
+  demos), gives failure modes (more than 30 mobiles, other locales, real SMS or OTP delivery) and
+  "never" rules (never invent a number, never ship faker's default phone output). Credited to ACMA.
+  The page's scam and number-privacy links are not adopted.
+- **`/check-pii` 2.1.1:** adds a remediation example for incidental Australian phone numbers,
+  pointing at the reserved set.
 
 ---
 
