@@ -97,6 +97,7 @@ Print the following reference exactly:
 | `push-standards` | Extract codebase patterns into .codex/forge/CODING-STANDARDS.md project-specific section |
 | `write-adr` | Create an Architecture Decision Record for a hard design decision |
 | `security-assessment` | Structured security audit — OWASP Top 10, AI threat model, optional tool scan (semgrep/bandit/trivy), gitignored report |
+| `check-rai` | Check AI work for responsible AI readiness against Australia's AI Ethics Principles plus the DTA policy (government) or the AI6 practices (industry), with agentic checks when agents are found. AFK screens scope and indicative risk, HITL reviews each gap; advisory only. `--review-sources` runs the quarterly source review, gated by CONFIRM |
 | `resolve-findings` | Mark a security finding resolved — records fix in the report and closes the kanban ticket |
 | `review-performance` | Performance audit — AI-led static analysis and optional tool scan (Lighthouse, bundle analyser), gitignored report |
 | `update-readme` | Propose README updates for new features, changed behaviour, version history |

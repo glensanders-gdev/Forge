@@ -1,6 +1,6 @@
 # Skills
 
-78 skills for [Claude Code](https://claude.com/claude-code) — practical, self-contained
+79 skills for [Claude Code](https://claude.com/claude-code) — practical, self-contained
 workflows for getting real work done with an AI assistant.
 
 They cover the parts of software delivery that benefit most from structure: writing
@@ -105,6 +105,7 @@ that have no chat version.
 |---|---|
 | [`/accessibility`](skills/accessibility/SKILL.md) | Design, implement, and audit inclusive digital products using WCAG 2.2 Level AA standards. Generates semantic ARIA for Web and accessibility attribute… |
 | [`/ai-first-engineering`](skills/ai-first-engineering/SKILL.md) | Operating principles for teams delivering software with AI-assisted code generation. Shapes how planning, review, architecture, and testing work when… |
+| [`/check-rai`](skills/check-rai/SKILL.md) | Check work for responsible AI readiness against Australia's AI Ethics Principles, with a government (DTA AI policy) or industry (Guidance for AI Adopt… |
 | [`/critic`](skills/critic/SKILL.md) | Critically evaluate the current framework, plan, PRD, skill, or design. Surfaces weaknesses, risks, inconsistencies, and gaps with honest prioritised… |
 | [`/diagnose`](skills/diagnose/SKILL.md) | Systematically diagnose a failing ticket, bug, or repeated error. Use when /diagnose is invoked manually, or when the AI has failed the same ticket tw… |
 | [`/git-guardrails`](skills/git-guardrails/SKILL.md) | Set up a PreToolUse hook that hard-blocks dangerous git commands (push, reset --hard, clean -f, branch -D, checkout ., restore .) before Claude can ex… |
@@ -215,7 +216,7 @@ These files are generated, so edits made directly here are overwritten on the ne
 release. Open an issue describing what needs changing and it will be fixed upstream
 and republished.
 
-Release 4.34.0.
+Release 4.35.0.
 
 ## Credits
 
