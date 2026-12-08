@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/glensanders-gdev/skills",
-  "version": "4.35.0",
+  "version": "4.36.0",
   "skill_count": 79,
   "skills": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "name": "check-pii",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "category": "pipeline",
       "description": "Scan the codebase and project documents for Personal Identifying Information (PII). Classifies findings as Necessary or Incidental, assesses handling of Necessary PII, suggests remediation, and saves a living compliance report. AFK scan, HITL review. Use when user runs /check-pii, during QA before /approve, or when /approve detects unresolved PII findings."
     },

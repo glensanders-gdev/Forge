@@ -11,6 +11,27 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.36.0 — 2026-12-08
+
+**Safe values for mock data, as an on-demand standard.** IDEA-009 (`/mock-data`) journey steps 1–2.
+Research with primary-source checks is in `docs/research/pii-safe-mock-data.md`.
+
+- **`standards/mock-data/safe-values.md` (new, on demand):** reserved values by type — RFC 2606
+  emails and domains, RFC 5737 / 3849 / 9637 IP ranges, ACMA Australian phone numbers (moved from
+  the rule), NANPA `555-01xx`, Stripe test cards — and synthetic patterns that fail validation for
+  types with no reservation (TFN, ABN, ACN, Medicare, licence, passport, BSB). Adds a selection
+  order (reserved → named sandbox → synthetic pattern → ask), faker overrides for Python Faker and
+  faker-js `en_AU`, and the finding that the ABR's own example ABN is the ATO's live ABN. UK Ofcom
+  ranges are marked unverified.
+- **`rules/common/mock-contact-data.md` → `rules/common/mock-data.md`:** shrunk from the full phone
+  table to a pointer, a four-line quick reference and the "never" rules, covering all identity
+  types rather than phones only. Lower per-session token load.
+- **`$check-pii` 2.1.2:** remediation examples point to the standard and add a line for incidental
+  identifiers (TFN, ABN, ACN, Medicare, card numbers).
+- **`skill-health/STANDARDS.md`:** registers the standard and the rule.
+
+---
+
 ## v4.35.0 — 2026-12-08
 
 **A responsible AI readiness check, built on the Australian Government's AI standards.** Forge had
