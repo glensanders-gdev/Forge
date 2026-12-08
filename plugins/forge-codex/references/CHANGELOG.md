@@ -50,6 +50,16 @@ nothing said twice.** From user feedback and a `$critic` pass.
   `tables.md` and the skill's failure modes; `reporting.md` now places acceptance criteria in
   Appendix E; `tables.md` § *Core terms* gains `AC`, and § *ID Namespaces* keeps its `Owns` cells
   reader-facing because M.3 copies them verbatim; M.3 no longer repeats the `[TBD]` entry from M.1.
+- **Three gaps found by `$review-ord` on the test ORD, closed in `$write-ord`:**
+  - **Every `[TBD]` names an owner and a date**, as `[TBD — … · owner: … · by yyyy-mm-dd]`, or reads
+    `Unowned — open` where the gate left it unowned. The Phase 1 summary lists open items without
+    one, and the self-check rejects a bare `[TBD]`, which the handoff gate reads as an absence.
+  - **No BRD means orphan scope.** Appendix A's `Orphan?` reads `Yes — no BRD` (or `Yes — no BRD
+    objective`), the explicit flag OH-7 accepts; `No` with an empty `BO` failed it.
+  - **Proposed criteria carry their provenance.** Each Appendix E row proposed as an acceptance
+    criterion is in final form and ends with `[ORD-NNN · vN.N · Status · owner · confirm by]`, and a
+    KPP's states its threshold and objective (OH-12, pack §6.2). `tables.md` § *Scenario* records the
+    tag; `$write-ac` carries it verbatim into the AC.
 - **Gate reports name what each item asks** (`$review-ord` 2.5.2, `$review-brd` 2.4.3,
   `$review-brd-v2` 1.0.1). The shared verdict table in `GATE-PROTOCOL.md` gains an `Item` column: a
   short plain label for each OH or BH item, written at review time from the pack's definition, so a

@@ -342,6 +342,12 @@ BRD objectives with no resulting requirement: [list, or "none"]
 ### Vague Statements Requiring Clarification
 - "[Quote]" — needs: [missing detail]
 
+### Open Items Without an Owner or Date
+| Open item | Where it lands | Proposed owner | Needed by |
+|---|---|---|---|
+Every `[TBD]` the draft will carry, with who resolves it and by when. An item nobody will own is
+written `Unowned — open` — the gate's unowned gap, visible rather than blank.
+
 ### Proposed System Name
 [Inferred, or flagged unknown]
 
@@ -382,7 +388,11 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
    threshold and objective as two labelled values. Where source material gives no value, write
    `[TBD — source: "quoted vague statement"]` — never invent one, and never leave a cell blank in
    place of a TBD: a blank is indistinguishable from an oversight, a TBD with an owner and a date
-   conforms to 29148.
+   conforms to 29148. **Every `[TBD]`, anywhere in the ORD, names who resolves it and by when** —
+   `[TBD — <what is missing> · owner: <named role> · by yyyy-mm-dd]`, keeping the quoted source
+   where there is one. Where the gate confirmed nobody will own it, write
+   `[TBD — <what is missing> · Unowned — open]`. A bare `[TBD]` is an absence at the handoff gate,
+   not a declared gap.
 5. **Every binding statement in §7.1–§7.12 is a row with an `ORD-NNN` ID**, and every decision,
    assumption, dependency, referred requirement and business rule is a row in its own register.
    Appendix K, the service level summary, is a **view** written only where a contract, SLA or
@@ -407,7 +417,9 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
    remains; **nothing is said twice** — no tolerance copied outside §7 except into the Appendix K
    view, no acceptance criterion outside Appendix E, no version table outside Appendix N; and
    **Appendix M covers every term, acronym, ID prefix and placeholder the document uses**, and
-   nothing it does not. Report rows checked and rows corrected in the coverage summary.
+   nothing it does not; **every `[TBD]` names an owner and a date, or reads `Unowned — open`**;
+   **every row in Appendix A carries an orphan answer**; and **every proposed criterion in
+   Appendix E ends with its provenance tag**. Report rows checked and rows corrected in the coverage summary.
 9. **Add a supporting view only where it improves comprehension** — TEMPLATE.md § *Supporting
    views*. Every view cites authoritative IDs and adds no value of its own; an entitlement matrix
    carries a legend defining each decision value. **The lenses exist to reduce overlooked
@@ -426,9 +438,11 @@ Runs after the human confirms the Phase 1 summary. Writes the ORD using the temp
 11. **Check traceability in Appendix A**, which is its single home — the register carries `Source`
     only. Every requirement traces to its objective, business requirement and business objective;
     every business rule names its owner, status and affected requirements, and Appendix A's `Business
-    rules` column agrees with each rule's `Affects`. Flag any row with no objective **and** no source
-    as **orphan scope**, and any BRD objective with no resulting register row as a **coverage gap**.
-    Do not silently resolve either.
+    rules` column agrees with each rule's `Affects`. **A row that reaches no BRD objective is orphan
+    scope** — `Orphan?` reads `Yes — no BRD` when no BRD exists, and `Yes — no BRD objective` when
+    one exists but the row traces to none of its objectives. It still traces to its `OBJ-NNN` and
+    source. Flag any BRD objective with no resulting register row as a **coverage gap**. Do not
+    silently resolve either.
 12. **State the document tier** in the header — the weakest `Status` on any KPP-bearing requirement.
     **State design support** in the header too: one entry per business unit in scope, read from the
     BRD's §6 `Design support` column where it carries one. A unit with nobody committed is
@@ -486,6 +500,8 @@ how the two drift. The rules below are write-ord's own.
 **Authorship, not invention**
 
 - Never invent requirements not present in or inferable from the source material — use TBD instead.
+- Never write a `[TBD]` without an owner and a date. A bare `[TBD]` fails the handoff gate as an
+  absence; one the gate left unowned is written `Unowned — open`, never left bare.
   This binds every lens output equally: thresholds, business rules, report populations, exclusions,
   calculation methods, source systems, owners, delivery agents, support teams, queue names, SLAs and
   OLAs, retry limits, escalation paths, retention periods, lifecycle transitions, status values,
@@ -572,7 +588,10 @@ how the two drift. The rules below are write-ord's own.
   an absence.
 - Never say anything twice. A tolerance lives in §7 (Appendix K is the one permitted view); an
   acceptance criterion lives in Appendix E; versions live in Appendix N; conformance cites the
-  `ORD#` and never copies the tolerance.
+  `ORD#` and never copies the tolerance. The one deliberate repeat is the provenance tag on a
+  proposed criterion, which carries the requirement's status and owner so they travel with the copy.
+- Never propose an acceptance criterion without its provenance tag, and never let a KPP's proposed
+  criterion carry one figure where the threshold and objective are two.
 - Never mint a `D-NNN`, `R-NNN` or `I-NNN` — `/raid` owns decisions, risks and issues. Raise them
   and cite the ID. Until they are logged, carry a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]`
   with the owner, cite it by number from every row it governs, and never drop the row.
@@ -599,7 +618,7 @@ how the two drift. The rules below are write-ord's own.
 | No RAID log exists in the project | Record the matter in full in Appendix F.1 (decisions), F.2 (risks) or F.3 (issues) with a numbered `[D-TBD-N]`, `[R-TBD-N]` or `[I-TBD-N]` in the ID cell, plus a named owner and a required-by date. A placeholder is not a mint; a dropped row is a lost decision |
 | An authoring standard cannot be read | Stop and name the file. Do not draft the register, the testable acceptance criteria or any criterion from memory — the output would be indistinguishable from a conformant one |
 | Requirements conflict (e.g. same measure defined two ways) | Preserve both, record each method's decision criteria, raise `/raid add decision`, and identify the affected requirements. Never resolve it without decision authority |
-| No BRD found | Note "No BRD found." Proceed — trace each requirement to its `OBJ-NNN` and to its proximate source (contract, incident record, named stakeholder) instead of a BRD objective |
+| No BRD found | Note "No BRD found." Proceed — trace each requirement to its `OBJ-NNN` and to its proximate source (contract, incident record, named stakeholder), and mark every Appendix A row `Orphan? Yes — no BRD`. The handoff gate's OH-7 accepts an explicit orphan flag in place of a BRD objective; `No` with an empty `BO` fails it |
 | BRD objective produces no register row, or a row has no objective and no source | Flag as a coverage gap or orphan scope. Do not silently resolve |
 | Source states no MoSCoW | Write `TBD` and list it at the gate — priority is the Product Manager's decision, never a drafting choice |
 | Staffing, training, policy or infrastructure requirements raised | Record in Appendix C.1 with a resolver group and a named recipient, and keep the §4.2 exclusion. Never write them as requirements, and never drop them |
@@ -1411,13 +1430,15 @@ here.
 | ORD# | OBJ | BR | BO | Orphan? | Business rules | Proposed AC | Capability | Epic | PRD# |
 |---|---|---|---|---|---|---|---|---|---|
 
-**Every row resolves to a BRD *objective*, not only to a business requirement** — a tolerance
-tracing only as far as a `BR-` has no funded outcome behind it. `Business rules` lists the
+**Every row resolves to a BRD *objective*, not only to a business requirement, or is flagged as
+orphan scope** — a tolerance tracing only as far as a `BR-` has no funded outcome behind it.
+`Orphan?` reads `No`, `Yes — no BRD` where no BRD exists, or `Yes — no BRD objective`. `Business rules` lists the
 `BRL-NNN` rows the requirement relies on; the rule's own `Affects` column is the reverse view and
 must agree.
 
 **`Proposed AC` cites, never restates.** It lists the `SCN-NNN` rows in Appendix E proposed as the
-requirement's acceptance criteria. `/write-ac` owns `AC-NNN` and mints it.
+requirement's acceptance criteria — at least one per requirement. `/write-ac` owns `AC-NNN` and
+mints it.
 
 ---
 
@@ -1474,6 +1495,12 @@ never an `AC-NNN`.
 `SCN-NNN` schema in `tables.md` (§ *Scenario*; its `Scenario` column names the condition). Every
 requirement carries at least a Sunny Day row; a determination, measurement or eligibility
 requirement carries both a Favourable and an Adverse Sunny Day row.
+
+**A row proposed as an acceptance criterion is written in final form, ready to copy, and ends with
+its provenance tag** — `[ORD-NNN · vN.N · Status · owner: <named role> · confirm by yyyy-mm-dd]`,
+with `confirm by` left out for a `Committed` row. A KPP's proposed row states its threshold and
+objective as two labelled values. The tag repeats the row's status and owner on purpose: it is how
+the provenance travels with the copied criterion, and the handoff gate checks for it (OH-12).
 
 ---
 
@@ -2315,7 +2342,7 @@ carries the same meanings for a model; change both together.
 | Threshold / Objective | A KPP's two labelled values: the minimum acceptable, and the desired |
 | Document tier | The weakest status carried by any KPP-bearing requirement — how far the document as a whole can be relied on |
 | `[AI]` | Marks a requirement governing learned or generated behaviour |
-| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. Never filled by guessing |
+| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. It names who resolves it and by when, or reads `Unowned — open`. Never filled by guessing |
 | View | A table that restates IDs and values held elsewhere and adds no commitment |
 | Sunny Day · Rainy Day · Edge Case | Scenario conditions: everything behaving · something failing · a valid boundary |
 | Favourable · Adverse | Sunny Day outcomes: the thing measured passes · the capability worked and the answer is unfavourable — not a failure |
@@ -2352,6 +2379,11 @@ measured* passes or fails, and it applies only on a Sunny Day: a determination t
 and returns bad news is not a capability failure. That is why a fourth `Scenario` value was not
 added — it would conflate the two axes.
 
+- **In an ORD, a row proposed as an acceptance criterion ends with its provenance tag** —
+  `[ORD-NNN · vN.N · Status · owner: … · confirm by …]`, without `confirm by` when `Committed` —
+  and a KPP's carries its threshold and objective. The tag deliberately repeats the requirement's
+  status and owner so they travel with the copied criterion. The `Ver` bullet above uses the same
+  form.
 - **`Outcome` is `Favourable` / `Adverse`, and `—` where the axis does not apply.** A Rainy Day has
   no outcome because nothing was determined.
 - **A determination, measurement or eligibility requirement carrying only a Favourable Sunny Day row

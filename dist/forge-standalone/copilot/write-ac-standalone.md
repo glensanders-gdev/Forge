@@ -64,7 +64,7 @@ Runs unattended. Reads the source requirements and sorts them by altitude — no
    - **A KPP carries threshold and objective as two labelled values.** Carry both across. Collapsing them to one figure is the defect this handoff is most prone to.
    - **Where it lives:** in a 4.x ORD (header line `**Structure:** write-ord 4.x`) conformance is **Appendix D** and traceability **Appendix A** — the same letters as a 2.x ORD; in a 3.x ORD they are §17 and §11. Read whichever the marker line names.
    - **A 2.x ORD** — one with no `**Structure:** write-ord 3.x` or `write-ord 4.x` header line — uses the earlier numbering: the register at §§3–5, 7 and 9, conformance at **Appendix D**, and traceability with the `Capability` / `Epic` / `PRD#` write-back at **Appendix A**. Read and write it in that numbering; never renumber an existing ORD.
-   - `Capability` / `Epic` write-back lives at **Appendix A Traceability**, alongside `Proposed AC`. A `Proposed AC` is the ORD author's input, not an assigned criterion — `/write-ac` owns `AC-NNN` and mints it. Reuse a proposed criterion where it holds; never treat it as already numbered. In a 4.x ORD the `Proposed AC` cell cites `SCN-NNN` rows rather than restating them — read the criterion from Appendix E.
+   - `Capability` / `Epic` write-back lives at **Appendix A Traceability**, alongside `Proposed AC`. A `Proposed AC` is the ORD author's input, not an assigned criterion — `/write-ac` owns `AC-NNN` and mints it. Reuse a proposed criterion where it holds; never treat it as already numbered. In a 4.x ORD the `Proposed AC` cell cites `SCN-NNN` rows rather than restating them — read the criterion from Appendix E, and carry its provenance tag `[ORD-NNN · vN.N · Status · owner · confirm by]` verbatim into the AC.
    - An ORD authored before the demand-side convergence carries the earlier columns (`Requirement Description`, `Verification`, `Delivery Agent`, `Timing`, inline `[KPP]` prefix). Read it as the same register — `Requirement Description` → `Business Tolerance`, inline `[KPP]` → the `KPP` column — and do not rewrite the source document.
 3. Read the PRD↔ORD cross-links if present — the PRD's traceability matrix and the `PRD#` column of the ORD's Appendix A Traceability. Reuse them rather than re-deriving. A standalone ORD leaves `PRD#` empty; that is expected, not a gap.
 4. Resolve the target Jira Capability — read `external_ids.jira` (type `capability`) from the linked idea/project file. If none, note it; the run still produces the AC document.
@@ -1036,7 +1036,7 @@ carries the same meanings for a model; change both together.
 | Threshold / Objective | A KPP's two labelled values: the minimum acceptable, and the desired |
 | Document tier | The weakest status carried by any KPP-bearing requirement — how far the document as a whole can be relied on |
 | `[AI]` | Marks a requirement governing learned or generated behaviour |
-| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. Never filled by guessing |
+| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. It names who resolves it and by when, or reads `Unowned — open`. Never filled by guessing |
 | View | A table that restates IDs and values held elsewhere and adds no commitment |
 | Sunny Day · Rainy Day · Edge Case | Scenario conditions: everything behaving · something failing · a valid boundary |
 | Favourable · Adverse | Sunny Day outcomes: the thing measured passes · the capability worked and the answer is unfavourable — not a failure |
@@ -1073,6 +1073,11 @@ measured* passes or fails, and it applies only on a Sunny Day: a determination t
 and returns bad news is not a capability failure. That is why a fourth `Scenario` value was not
 added — it would conflate the two axes.
 
+- **In an ORD, a row proposed as an acceptance criterion ends with its provenance tag** —
+  `[ORD-NNN · vN.N · Status · owner: … · confirm by …]`, without `confirm by` when `Committed` —
+  and a KPP's carries its threshold and objective. The tag deliberately repeats the requirement's
+  status and owner so they travel with the copied criterion. The `Ver` bullet above uses the same
+  form.
 - **`Outcome` is `Favourable` / `Adverse`, and `—` where the axis does not apply.** A Rainy Day has
   no outcome because nothing was determined.
 - **A determination, measurement or eligibility requirement carrying only a Favourable Sunny Day row

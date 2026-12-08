@@ -1021,7 +1021,7 @@ carries the same meanings for a model; change both together.
 | Threshold / Objective | A KPP's two labelled values: the minimum acceptable, and the desired |
 | Document tier | The weakest status carried by any KPP-bearing requirement — how far the document as a whole can be relied on |
 | `[AI]` | Marks a requirement governing learned or generated behaviour |
-| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. Never filled by guessing |
+| `[TBD — source: "…"]` | A declared gap: the value is not known, and the vague source wording is quoted. It names who resolves it and by when, or reads `Unowned — open`. Never filled by guessing |
 | View | A table that restates IDs and values held elsewhere and adds no commitment |
 | Sunny Day · Rainy Day · Edge Case | Scenario conditions: everything behaving · something failing · a valid boundary |
 | Favourable · Adverse | Sunny Day outcomes: the thing measured passes · the capability worked and the answer is unfavourable — not a failure |
@@ -1058,6 +1058,11 @@ measured* passes or fails, and it applies only on a Sunny Day: a determination t
 and returns bad news is not a capability failure. That is why a fourth `Scenario` value was not
 added — it would conflate the two axes.
 
+- **In an ORD, a row proposed as an acceptance criterion ends with its provenance tag** —
+  `[ORD-NNN · vN.N · Status · owner: … · confirm by …]`, without `confirm by` when `Committed` —
+  and a KPP's carries its threshold and objective. The tag deliberately repeats the requirement's
+  status and owner so they travel with the copied criterion. The `Ver` bullet above uses the same
+  form.
 - **`Outcome` is `Favourable` / `Adverse`, and `—` where the axis does not apply.** A Rainy Day has
   no outcome because nothing was determined.
 - **A determination, measurement or eligibility requirement carrying only a Favourable Sunny Day row

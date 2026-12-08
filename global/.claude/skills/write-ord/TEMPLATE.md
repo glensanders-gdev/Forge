@@ -306,13 +306,15 @@ here.
 | ORD# | OBJ | BR | BO | Orphan? | Business rules | Proposed AC | Capability | Epic | PRD# |
 |---|---|---|---|---|---|---|---|---|---|
 
-**Every row resolves to a BRD *objective*, not only to a business requirement** — a tolerance
-tracing only as far as a `BR-` has no funded outcome behind it. `Business rules` lists the
+**Every row resolves to a BRD *objective*, not only to a business requirement, or is flagged as
+orphan scope** — a tolerance tracing only as far as a `BR-` has no funded outcome behind it.
+`Orphan?` reads `No`, `Yes — no BRD` where no BRD exists, or `Yes — no BRD objective`. `Business rules` lists the
 `BRL-NNN` rows the requirement relies on; the rule's own `Affects` column is the reverse view and
 must agree.
 
 **`Proposed AC` cites, never restates.** It lists the `SCN-NNN` rows in Appendix E proposed as the
-requirement's acceptance criteria. `/write-ac` owns `AC-NNN` and mints it.
+requirement's acceptance criteria — at least one per requirement. `/write-ac` owns `AC-NNN` and
+mints it.
 
 ---
 
@@ -369,6 +371,12 @@ never an `AC-NNN`.
 `SCN-NNN` schema in `tables.md` (§ *Scenario*; its `Scenario` column names the condition). Every
 requirement carries at least a Sunny Day row; a determination, measurement or eligibility
 requirement carries both a Favourable and an Adverse Sunny Day row.
+
+**A row proposed as an acceptance criterion is written in final form, ready to copy, and ends with
+its provenance tag** — `[ORD-NNN · vN.N · Status · owner: <named role> · confirm by yyyy-mm-dd]`,
+with `confirm by` left out for a `Committed` row. A KPP's proposed row states its threshold and
+objective as two labelled values. The tag repeats the row's status and owner on purpose: it is how
+the provenance travels with the copied criterion, and the handoff gate checks for it (OH-12).
 
 ---
 
