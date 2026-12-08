@@ -1,7 +1,7 @@
 ---
 name: write-a-skill
 category: framework
-description: Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill.
+description: Create a new skill with the right structure, file locations, and registry updates. Use when user wants to create, write, or add a new skill, or mentions /write-a-skill. For a single paste-ready prompt for Microsoft 365 Copilot Chat, use /write-copilot-prompt.
 ---
 
 # Write a Skill
@@ -15,6 +15,10 @@ Create a new skill following the standard structure. Skills live in `~/.claude/s
 >
 > **Names** — [RESERVED-NAMES.md](RESERVED-NAMES.md) holds the names Claude Code already claims,
 > and step 2 below gates on it. A shadowed skill never loads and says nothing about why.
+>
+> **One file for a chat assistant?** This skill writes the folder an agent installs. To adapt a
+> skill into one paste-ready prompt for Microsoft 365 Copilot Chat, or write one from scratch, use
+> `/write-copilot-prompt`. A skill can have both: write the folder here first, then adapt it there.
 
 ## Process
 

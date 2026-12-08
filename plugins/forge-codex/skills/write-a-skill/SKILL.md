@@ -1,6 +1,6 @@
 ---
 name: "write-a-skill"
-description: "Create new Forge, standalone, repository, user, or company skills with proper structure, correct file locations, and updated manifest. Use when user wants to create, write, or add a new skill, or mentions $write-a-skill."
+description: "Create new Forge, standalone, repository, user, or company skills with proper structure, correct file locations, and updated manifest. Use when user wants to create, write, or add a new skill, or mentions $write-a-skill. For a single paste-ready prompt for Microsoft 365 Copilot Chat, use $write-copilot-prompt."
 metadata:
   category: framework
   origin: Adapted from Glen Sanders (Forge / https://github.com/glensanders-gdev/Forge)
@@ -9,6 +9,8 @@ metadata:
 # Write a Skill
 
 Create or update a skill without confusing Forge's canonical source, its generated Codex plugin, and normal Codex discovery locations.
+
+**One file for a chat assistant?** This skill writes the folder an agent installs. To adapt a skill into one paste-ready prompt for Microsoft 365 Copilot Chat, or write one from scratch, use `$write-copilot-prompt`. If `global/.claude/copilot/[name].md` exists for a skill you change, the change is not done until that prompt is updated through `$write-copilot-prompt`.
 
 **Confirm the destination — ask, do not guess.** It settles where the files land, which
 registries are updated, whether the text becomes public, and the `standalone:` value. Put it to

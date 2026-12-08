@@ -11,6 +11,26 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.38.0 — 2026-12-08
+
+**New skill: `/write-copilot-prompt`.** Forge now has one authoring skill per output shape.
+`/write-a-skill` writes the multi-file `SKILL.md` folder an agent installs, and
+`/write-copilot-prompt` writes one paste-ready prompt file for Microsoft 365 Copilot Chat.
+
+- **`/write-copilot-prompt` 1.0.0 (standalone):** adapts a skill into a Copilot Chat prompt,
+  updates a prompt after its skill changed, or starts a new one. In Forge, a new one goes through
+  `/write-a-skill` first, because the build rejects a prompt whose skill does not ship. It checks
+  that the skill converts and chooses between a hand-adapted prompt and a generated
+  `-standalone.md` bundle. `PROMPT-FORMAT.md` holds the skeleton, the capability translation
+  table and the size rules taken from the existing prompts. The draft is shown for an explicit
+  yes before the file is written and registered.
+- **`/write-a-skill` 1.9.0:** routes single-file work to `/write-copilot-prompt`. A new *After
+  Writing Files* step and checklist item say that a change to a skill with a prompt in
+  `global/.claude/copilot/` is not done until the prompt matches. The Codex-native override
+  carries the same routing, and its review hash is updated.
+- **`/commands` 1.0.4** lists the new skill. `copilot/README.md` lists both authoring skills as
+  not converted.
+
 ## v4.37.1 — 2026-12-08
 
 **The first `/check-rai` quarterly source review.** Run with `--review-sources` and applied on
