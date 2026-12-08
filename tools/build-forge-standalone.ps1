@@ -700,6 +700,40 @@ foreach ($file in (Get-ChildItem -LiteralPath $skillsOut -Recurse -File -Filter 
     }
 }
 
+# The rules and standards the distribution ships cite framework files too, and a rule loads into
+# every session, so a dead citation there misleads every project. rules/common/mock-data.md cited
+# a standard whose pack was not in $PackRoots, and the skill-only scan above passed it.
+foreach ($treeName in @('rules', 'standards')) {
+    $tree = Join-Path $OutRoot $treeName
+    if (-not (Test-Path -LiteralPath $tree)) { continue }
+    $treeResolved = (Resolve-Path -LiteralPath $tree).Path
+    foreach ($file in (Get-ChildItem -LiteralPath $treeResolved -Recurse -File -Filter "*.md")) {
+        $rel    = "$treeName/" + ($file.FullName.Substring($treeResolved.Length).TrimStart("\", "/") -replace "\\", "/")
+        $lineNo = 0
+        foreach ($line in ([IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8) -split "`n")) {
+            $lineNo++
+            foreach ($m in [regex]::Matches($line, '`(~?[A-Za-z0-9_./~-]+\.md)`')) {
+                $cited = $m.Groups[1].Value
+                $resolved = switch -Wildcard ($cited) {
+                    '~/.claude/skills/*'    { Join-Path $skillsOut ($cited -replace '^~/\.claude/skills/', '') }
+                    '~/.claude/rules/*'     { Join-Path $OutRoot ('rules/' + ($cited -replace '^~/\.claude/rules/', '')) }
+                    '~/.claude/standards/*' { Join-Path $OutRoot ('standards/' + ($cited -replace '^~/\.claude/standards/', '')) }
+                    'rules/*'               { Join-Path $OutRoot $cited }
+                    'standards/*'           { Join-Path $OutRoot $cited }
+                    default                 { $null }
+                }
+                # Anything else -- runtime state under ~/, a project's own docs/ -- is not the
+                # distribution's to provide, the same boundary the skill scan draws.
+                if ($resolved -and -not (Test-Path -LiteralPath $resolved)) {
+                    $danglingFiles.Add([pscustomobject]@{
+                        Skill = "($treeName)"; File = $rel; Line = $lineNo; Cited = $cited
+                    })
+                }
+            }
+        }
+    }
+}
+
 # ---------------------------------------------------------------- manifest + report
 
 $sourceManifest = Get-Content -LiteralPath (Join-Path $skillsRoot "manifest.json") -Raw | ConvertFrom-Json
@@ -769,8 +803,9 @@ if ($residual.Count -gt 0) {
 if ($danglingFiles.Count -gt 0) {
     $report.Add("## Dangling file references")
     $report.Add("")
-    $report.Add("A shipped skill cites a framework file that does not exist in this distribution.")
-    $report.Add("Bundle the pack into the skill, correct the path, or ship the file.")
+    $report.Add("A shipped skill, rule or standard cites a framework file that does not exist in this")
+    $report.Add("distribution. Bundle the pack into the skill, correct the path, or ship the file --")
+    $report.Add('a pack a rule or standard cites needs its own entry in `$PackRoots`.')
     $report.Add("")
     $report.Add("| Skill | File | Line | Cited |")
     $report.Add("|---|---|---|---|")
@@ -1050,7 +1085,7 @@ if ($escapees.Count -gt 0) {
 }
 
 if ($danglingFiles.Count -gt 0) {
-    Write-Host "Skills cite framework files absent from the distribution:"
+    Write-Host "Shipped skills, rules or standards cite framework files absent from the distribution:"
     foreach ($r in ($danglingFiles | Sort-Object Skill, File, Line)) {
         Write-Host "  $($r.File):$($r.Line): $($r.Cited)"
     }
