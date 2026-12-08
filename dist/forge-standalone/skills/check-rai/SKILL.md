@@ -41,7 +41,8 @@ grants nothing.** It is a readiness check that routes work to the instrument tha
    *Done when* each use case has a scope verdict and an **indicative** tier, with its reasons.
 6. **Run the checks.** Run every check for the spine, the profile and any overlay in
    [CHECKS.md](CHECKS.md). Mark each one Met, Partial, Gap or Not evidenced, citing the evidence and
-   its source ID. *Done when* no check is left unmarked.
+   its source ID. *Done when* the Check Results table in [FORMAT.md](FORMAT.md) has one row for every
+   check, and the Summary counts are taken from that table.
 7. **Write the report** to `docs/rai-report.md` in the format in [FORMAT.md](FORMAT.md). For a use case
    described in chat with no project, show the report in chat instead. *Done when* the report is saved
    or shown.

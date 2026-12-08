@@ -19,6 +19,12 @@ findings down to Resolved. Never delete a finding.
 ## Summary
 | Check set | Met | Partial | Gap | Not evidenced |
 |-----------|-----|---------|-----|---------------|
+[Count these from the Check Results table, never from memory. Each row must total the number of checks in its set.]
+
+## Check Results
+| Check | Status | Evidence | Finding |
+|-------|--------|----------|---------|
+[One row for every check in the spine, the profile and any overlay, in CHECKS.md order. Missing rows mean the run is incomplete. Met rows have no finding; every other row links to a finding.]
 
 ## Active Findings
 ### RAI-N: [Check ID]: [short title]: [Gap | Partial | Not evidenced]

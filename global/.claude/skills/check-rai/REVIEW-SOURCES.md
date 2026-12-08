@@ -15,7 +15,11 @@ findings that look authoritative but are wrong.
    error.
 2. **Compare.** For each fetched source, compare the version label, the "last updated" date, and
    every fact listed under **Facts the Checks Depend On** against the page. A moved URL counts as a
-   change. *Done when* every source is classed as Unchanged, Changed, Moved or Unverified.
+   change. Each site labels dates differently. digital.gov.au uses "LAST UPDATED", industry.gov.au
+   uses "Date updated", and ai.gov.au uses "Published". A page that shows no date keeps its row
+   *unverified*. Read version labels from the page body only. digital.gov.au's shared navigation
+   prints the AI policy version on every page, so a version found in navigation proves nothing.
+   *Done when* every source is classed as Unchanged, Changed, Moved or Unverified.
 3. **Look for new instruments.** Scan each owner's AI landing page for a new policy, standard, tool
    or addendum that the register doesn't list. *Done when* every owner's landing page has been checked.
 4. **Report.** Present a table with columns Source, Class, What changed, and Checks affected. Below
