@@ -11,7 +11,7 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
-## v4.35.1 — 2026-12-08
+## v4.36.1 — 2026-12-08
 
 **The first `/check-rai` quarterly source review.** Run with `--review-sources` and applied on
 `CONFIRM`. All 8 sources were fetched with the `curl` fallback.
@@ -24,6 +24,47 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
   - **S8:** the fact now says only what the official page supports: build on existing law, and establish an AI Safety Institute. The claim that mandatory guardrails were dropped came from secondary reporting, so it was cut.
   - **New sources:** S9, the National AI Centre's *Be clear about AI-generated content* (22 Apr 2026), now cited by checks P6 and I4. S10, *AI and Australian law*, for legal context.
   - **Review dates:** the review fell on the day of the initial research, so the dates stay as they were: next review 2027-03-08.
+
+---
+
+## v4.36.0 — 2026-12-08
+
+**Safe values for mock data, as an on-demand standard.** IDEA-009 (`/mock-data`) journey steps 1–2.
+Research with primary-source checks is in `docs/research/pii-safe-mock-data.md`.
+
+- **`standards/mock-data/safe-values.md` (new, on demand):** reserved values by type — RFC 2606
+  emails and domains, RFC 5737 / 3849 / 9637 IP ranges, ACMA Australian phone numbers (moved from
+  the rule), NANPA `555-01xx`, Stripe test cards — and synthetic patterns that fail validation for
+  types with no reservation (TFN, ABN, ACN, Medicare, licence, passport, BSB). Adds a selection
+  order (reserved → named sandbox → synthetic pattern → ask), faker overrides for Python Faker and
+  faker-js `en_AU`, and the finding that the ABR's own example ABN is the ATO's live ABN. UK Ofcom
+  ranges are marked unverified.
+- **`rules/common/mock-contact-data.md` → `rules/common/mock-data.md`:** shrunk from the full phone
+  table to a pointer, a four-line quick reference and the "never" rules, covering all identity
+  types rather than phones only. Lower per-session token load.
+- **`/check-pii` 2.1.2:** remediation examples point to the standard and add a line for incidental
+  identifiers (TFN, ABN, ACN, Medicare, card numbers).
+- **`skill-health/STANDARDS.md`:** registers the standard and the rule.
+
+---
+
+## v4.35.1 — 2026-12-08
+
+**The builds now check the citations inside the rules and standards they ship, not only inside
+skills.** `rules/common/mock-data.md` cited `~/.claude/standards/mock-data/safe-values.md` before
+the `mock-data` pack was shipped, and both builds passed it.
+
+- **Standalone build:** the dangling-reference scan also covers `dist/forge-standalone/rules/` and
+  `standards/`. A rule or standard that cites a `~/.claude/{rules,standards,skills}/`, `rules/` or
+  `standards/` path absent from the distribution fails the build and is listed in the build report.
+  A pack a rule cites needs its own `$PackRoots` entry.
+- **Codex build:** a rule or standard citing `~/.claude/rules/` or `~/.claude/standards/` adapted to
+  `~/.codex/forge/...`, which nothing creates. In `references/coding-guidance/` and
+  `references/standards/` those paths now point at the plugin's `references/coding-guidance/` and
+  `references/standards/`, and each one must resolve or the build fails. Bundled copies inside a
+  skill's `standards/` folder are unchanged.
+- No generated output changes on this release beyond the version stamp: nothing shipped today
+  carries such a citation.
 
 ---
 

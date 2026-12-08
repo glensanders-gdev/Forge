@@ -216,7 +216,7 @@ These files are generated, so edits made directly here are overwritten on the ne
 release. Open an issue describing what needs changing and it will be fixed upstream
 and republished.
 
-Release 4.35.1.
+Release 4.36.1.
 
 ## Credits
 

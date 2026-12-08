@@ -137,7 +137,8 @@ Present findings to the human one at a time. Do not present all findings at once
 Examples by type:
 - Incidental real email in test → "Replace with faker.email() or a clearly fake domain like user@example.com"
 - Incidental name in fixture → "Replace with a synthetic name (e.g. 'Test User')"
-- Incidental Australian phone number in fixture → "Replace with an ACMA-reserved fictional number (e.g. 0491 570 006, or (02) 5550 xxxx)" — full list in `rules/common/mock-contact-data.md`
+- Incidental Australian phone number in fixture → "Replace with an ACMA-reserved fictional number (e.g. 0491 570 006, or (02) 5550 xxxx)" — full list in `standards/safe-values.md`
+- Incidental identifier in fixture (TFN, ABN, ACN, Medicare, card number) → "Replace with an obviously synthetic value that fails validation (e.g. TFN 123 456 789), or a processor's published test card — never a check-digit-valid invented number" — patterns in `standards/safe-values.md`
 - Hardcoded value → "Move to environment variable — reference as process.env.TEST_EMAIL"
 - PII in logs → "Remove from log statement or replace with a non-identifying reference (e.g. user ID)"
 - Necessary PII not encrypted → "Add encryption at rest — [system-specific guidance from knowledge base]"

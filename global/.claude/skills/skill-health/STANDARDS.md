@@ -26,6 +26,8 @@ tracked.
 | `standards/requirements/ai.md` | On demand | `write-brd`, `write-prd`, `write-ord`, `write-ac`, `write-reqs`, `idea-ai` |
 | `standards/requirements/reporting.md` | On demand | `write-ord` |
 | `standards/requirements/llm-companion.md` | On demand | `write-brd`, `write-ord` |
+| `standards/mock-data/safe-values.md` | On demand | `check-pii` |
+| `rules/common/mock-data.md` | Always loaded | — |
 | `rules/common/ai-use.md` | Always loaded | `add-company`, `write-article`, `write-brd`, `write-ord` |
 | `rules/common/security.md` | Always loaded | `vibe-security`, `security-assessment`, `review-diff`, `tdd`, `build` |
 | `rules/common/coding-style.md` | Always loaded | `push-standards`, `fix-one-thing`, `review-diff`, `tdd`, `build` |
@@ -65,6 +67,7 @@ tracked.
 | `write-ord` | `standards/requirements/reporting.md` | Applies | — | |
 | `write-brd` | `standards/requirements/llm-companion.md` | Applies | — | |
 | `write-ord` | `standards/requirements/llm-companion.md` | Applies | — | |
+| `check-pii` | `standards/mock-data/safe-values.md` | Applies | 2026-12-08 | Cited in Forge-only remediation examples; the standalone build drops the citation |
 | `add-company` | `rules/common/ai-use.md` | Applies | — | |
 | `write-article` | `rules/common/ai-use.md` | Applies | — | |
 | `write-brd` | `rules/common/ai-use.md` | Applies | — | |

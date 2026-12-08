@@ -338,7 +338,10 @@ $SelfContainedSkills = [ordered]@{
     'roap'       = 'requirements'
     'idea-ai'    = 'requirements'
     'review-language' = 'requirements'
-    'grill-me'   = 'common'
+    # rules/common/mock-data.md cites the mock-data standard, so a skill carrying the common
+    # pack carries that standard too, or the citation inside its bundled copy is dead.
+    'grill-me'   = @('common', 'mock-data')
+    'check-pii'  = 'mock-data'
 }
 
 # Where each pack's adapted copy lands -- the same split as global/.claude/rules/ and
@@ -346,26 +349,29 @@ $SelfContainedSkills = [ordered]@{
 $PackRoots = @{
     'common'       = $codingGuidance
     'requirements' = $standardsReference
+    'mock-data'    = $standardsReference
 }
 
 $bundled = New-Object System.Collections.Generic.List[object]
 
 foreach ($entry in $SelfContainedSkills.GetEnumerator()) {
     $name = $entry.Key
-    $pack = $entry.Value
     $skillDir = Join-Path $destinationSkills $name
     if (-not (Test-Path -LiteralPath $skillDir)) { throw "Self-contained skill '$name' is not in the plugin." }
+
+    # A skill may carry more than one pack; all of them share its standards/ folder.
+    $bundleDir = Join-Path $skillDir "standards"
+    if (Test-Path -LiteralPath $bundleDir) { Remove-Item -LiteralPath $bundleDir -Recurse -Force }
+    Ensure-Directory $bundleDir
+    $bundleDir = (Resolve-Path -LiteralPath $bundleDir).Path
+
+  foreach ($pack in @($entry.Value)) {
 
     # Copy from the adapted pack, not from upstream: it has already been through
     # Convert-ForgeText, so its `$skill` invocations and Codex paths are correct.
     if (-not $PackRoots.ContainsKey($pack)) { throw "Pack '$pack' has no entry in `$PackRoots." }
     $srcPack = Join-Path $PackRoots[$pack] $pack
     if (-not (Test-Path -LiteralPath $srcPack)) { throw "Adapted rules pack '$pack' not found at $srcPack" }
-
-    $bundleDir = Join-Path $skillDir "standards"
-    if (Test-Path -LiteralPath $bundleDir) { Remove-Item -LiteralPath $bundleDir -Recurse -Force }
-    Ensure-Directory $bundleDir
-    $bundleDir = (Resolve-Path -LiteralPath $bundleDir).Path
 
     $packFiles = @(Get-ChildItem -LiteralPath $srcPack -File -Filter "*.md" | Sort-Object Name)
     if ($packFiles.Count -eq 0) { throw "Adapted rules pack '$pack' holds no markdown." }
@@ -396,7 +402,19 @@ foreach ($entry in $SelfContainedSkills.GetEnumerator()) {
             $rewritten++
         }
     }
+    # A bundled file can cite another bundled pack (rules/common/mock-data.md cites the mock-data
+    # standard). Inside standards/ the cited file is a sibling, so it is named bare.
+    foreach ($f in @(Get-ChildItem -LiteralPath $bundleDir -File -Filter "*.md")) {
+        $text   = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8)
+        $before = $text
+        $text = $text -replace "~/\.codex/forge/(?:rules|standards)/$([regex]::Escape($pack))/($alternation)\.md", '$1.md'
+        if ($text -ne $before) {
+            [IO.File]::WriteAllText($f.FullName, $text, [Text.UTF8Encoding]::new($false))
+            $rewritten++
+        }
+    }
     $bundled.Add([pscustomobject]@{ Skill = $name; Pack = $pack; Files = $packFiles.Count; Rewritten = $rewritten })
+  }
 }
 
 # ---------------------------------------------------------------- reference resolution
@@ -423,10 +441,45 @@ foreach ($file in (Get-ChildItem -LiteralPath $destinationSkills -Recurse -File 
         }
     }
 }
+
+# The packs cite each other too (a rule naming a standard), and the blind rewrite turns
+# `~/.claude/standards/...` into `~/.codex/forge/standards/...`, which nothing creates. In the
+# plugin the packs live at references/coding-guidance/ and references/standards/, so point the
+# citation there and prove it resolves. This runs after bundling: the bundled copies inside
+# skills/ were made from the unmapped text and are repointed by the bundling stage instead.
+$PackReferenceRoots = [ordered]@{
+    'rules'     = 'references/coding-guidance/'
+    'standards' = 'references/standards/'
+}
+$pluginResolved = (Resolve-Path -LiteralPath $PluginRoot).Path
+foreach ($tree in @($codingGuidance, $standardsReference)) {
+    if (-not (Test-Path -LiteralPath $tree)) { continue }
+    foreach ($file in (Get-ChildItem -LiteralPath $tree -Recurse -File -Filter "*.md")) {
+        $text   = [IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8)
+        $before = $text
+        foreach ($root in $PackReferenceRoots.GetEnumerator()) {
+            $text = $text.Replace("~/.codex/forge/$($root.Key)/", $root.Value)
+        }
+        if ($text -ne $before) {
+            [IO.File]::WriteAllText($file.FullName, $text, [Text.UTF8Encoding]::new($false))
+        }
+        $rel = $file.FullName.Substring($pluginResolved.Length).TrimStart("\", "/") -replace "\\", "/"
+        $i = 0
+        foreach ($line in ($text -split "`n")) {
+            $i++
+            foreach ($m in [regex]::Matches($line, '`(references/(?:coding-guidance|standards)/[A-Za-z0-9_./-]+\.md)`')) {
+                if (-not (Test-Path -LiteralPath (Join-Path $PluginRoot $m.Groups[1].Value))) {
+                    $badRefs.Add("  ${rel}:${i}: $($m.Groups[1].Value) does not resolve in the plugin")
+                }
+            }
+        }
+    }
+}
+
 if ($badRefs.Count -gt 0) {
     Write-Host "Unresolvable standards references in the plugin:"
     $badRefs | ForEach-Object { Write-Host $_ }
-    throw "$($badRefs.Count) unresolvable standards reference(s) in plugins/forge-codex/skills."
+    throw "$($badRefs.Count) unresolvable standards reference(s) in plugins/forge-codex/skills or references/."
 }
 
 foreach ($b in $bundled) {
