@@ -30,6 +30,11 @@ status: draft | pending-jira
 
 [Q1 answer — what is going wrong or what opportunity is being missed. In the requestor's words.]
 
+1. **What is happening?** [answer, or "Not known"]
+2. **When did the problem start?** [answer, or "Not known"]
+3. **Where is it happening?** [answer, or "Not known"]
+4. **What is the size of the problem?** [answer, or "Not known"]
+
 ## Objective
 
 [Q2 answer — what success looks like after delivery. In the requestor's words.]
@@ -122,7 +127,8 @@ The form has no field for Objective or Metrics; those stay in the brief only. A 
 - System Notes section: omit entirely if no systems were named
 - Write in the requestor's voice — do not rewrite into AI-formal language
 - Do not add commentary, recommendations, or solution hints to the brief or the form
-- Request Form: every mandatory field is filled; the four Problem Statement elements always appear, each answered or "Not known"
+- Problem Statement: the four elements always appear in both the brief and the form, each answered or "Not known", with the same wording in both
+- Request Form: every mandatory field is filled
 - Request Form: keep field names exactly as the intake form shows them, so each answer is easy to match to its field
 - Request Form: never invent a Requesting Organisation dropdown option — record what the requestor gave
 - Request Form content must match the brief — an edit to one answer updates both

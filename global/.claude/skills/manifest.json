@@ -1,5 +1,5 @@
 {
-  "forge_version": "4.40.0",
+  "forge_version": "4.40.1",
   "skills": {
     "setup-brain": "3.0.1",
     "scan-first": "1.0.0",
@@ -104,7 +104,7 @@
     "test-coverage": "1.0.2",
     "seo": "1.0.0",
     "caveman": "1.0.0",
-    "front-gate": "1.2.0",
+    "front-gate": "1.2.1",
     "init-forge": "2.1.0",
     "update-forge": "3.1.0",
     "install-forge": "3.1.0",

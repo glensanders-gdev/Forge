@@ -11,6 +11,15 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.40.1 — 2026-12-11
+
+**`$front-gate` 1.2.1: the brief's Problem Statement carries the four elements too.** A dry run of
+1.2.0 showed the when, where and size answers reached only the Request Form, and the "Not known in
+both the brief and the form" failure mode had nowhere to land in the brief. The brief now uses the
+same four-item list as the form, worded the same. Copilot prompt updated to match.
+
+---
+
 ## v4.40.0 — 2026-12-11
 
 **`$front-gate` 1.2.0: fills in the receiving team's intake form as well as the Request Brief.**

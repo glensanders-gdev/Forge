@@ -92,6 +92,11 @@ status: draft | pending-jira
 
 [Q1, in my words]
 
+1. **What is happening?** [answer, or "Not known"]
+2. **When did the problem start?** [answer, or "Not known"]
+3. **Where is it happening?** [answer, or "Not known"]
+4. **What is the size of the problem?** [answer, or "Not known"]
+
 ## Objective
 
 [Q2, in my words]
@@ -166,6 +171,7 @@ Format rules:
 - Put any constraint I flagged as serious in a ⚠️ warning line at the very top of the brief.
 - Add no commentary, recommendations or solution hints.
 - Every section except Metrics is required. A brief missing one is incomplete.
+- The four problem elements appear in both the brief and the form, each answered or "Not known", worded the same in both.
 - The Request Form uses only my answers: no new content, field names exactly as shown. Every mandatory field is filled, and all four problem elements appear, each answered or "Not known".
 - If I edit an answer, update it in both the brief and the form.
 
