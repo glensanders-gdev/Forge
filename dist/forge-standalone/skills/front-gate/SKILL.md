@@ -1,12 +1,14 @@
 ---
 name: front-gate
 category: ideation
-description: Structured intake for non-technical users submitting an idea or request for team consideration. Interprets the idea in plain language, checks it against whatever documented constraints are available (system knowledge, organisational context, contractual gate-check articles), then grills the requestor one question at a time to produce a complete Request Brief. Output covers problem statement, objective, metrics (optional), team ask, risk of inaction, negative impacts, and brief summary. Use when a stakeholder or non-technical user wants to formally submit an idea or request, or runs /front-gate.
+description: Structured intake for non-technical users submitting an idea or request for team consideration. Interprets the idea in plain language, checks it against whatever documented constraints are available (system knowledge, organisational context, contractual gate-check articles), then grills the requestor one question at a time to produce a complete Request Brief and a filled-in Request Form ready to paste into the receiving team's intake form. Output covers problem statement (what, when, where and size), objective, metrics (optional), team ask, risk of inaction, negative impacts, brief summary, and requesting business unit (optional). Use when a stakeholder or non-technical user wants to formally submit an idea or request, or runs /front-gate.
 ---
 
 # Front Gate
 
 Structured intake for non-technical idea submissions. Translates a raw idea into a complete Request Brief that a technical team can act on — without requiring the requestor to know how to write a PRD or understand the delivery pipeline.
+
+It also fills in the **Request Form**: the receiving team's intake form, field by field, so the requestor can paste each answer straight into it. The form is built from the same answers as the brief — no extra writing for the requestor.
 
 ---
 
@@ -44,9 +46,20 @@ Ask one question at a time. For each question:
 - Wait for a full response before moving to the next question
 
 ### Q1 — Problem Statement
-> "What problem or pain are you trying to solve? What's going wrong, or what opportunity are you missing out on?"
+> "What problem or pain are you trying to solve? Describe it from your customer's point of view — what's going wrong, or what opportunity are you missing out on?"
 >
 > *Example: "Our team spends 3 hours a week manually copying data between two systems. It's error-prone and delays reporting."*
+
+The Request Form needs the problem statement to answer four things. After the first answer, check which are still missing and ask for each one as its own follow-up, with an example:
+
+| Element | Follow-up question | Example |
+|---------|--------------------|---------|
+| What is happening? | "What exactly happens when this goes wrong?" | *"Orders are copied by hand and about 1 in 50 has a typo."* |
+| When did it start? | "When did you first notice this — roughly when did it start?" | *"Since the March system change."* |
+| Where is it happening? | "Where does this happen — which team, site, system or customer group?" | *"In the Melbourne order team, between the ordering and billing systems."* |
+| What is the size of the problem? | "How big is it? For example, how many orders or tickets, how many customers, or how long things have been waiting." | *"About 400 orders a week, affecting roughly 120 customers; the oldest has waited 3 weeks."* |
+
+If the requestor genuinely does not know an element, record "Not known" for it and move on — never estimate it. The size may reuse a baseline figure the requestor gives at Q3.
 
 ### Q2 — Objective
 > "If this request is approved and delivered, what does success look like? What changes for the better?"
@@ -76,18 +89,28 @@ If the requestor skips or says they don't have numbers, note "Not provided" and 
 > *Example: "The integration would need a short downtime to set up. Teams relying on the current manual process would need retraining."*
 
 ### Q7 — Brief Summary
-> "In one or two sentences — how would you describe this request to a senior leader who has 30 seconds to read it?"
+> "In a single sentence or a short title — how would you describe this request to a senior leader who has 30 seconds to read it?"
 >
 > *Example: "We are requesting an automated data integration between System A and System B to eliminate a 3-hour weekly manual task and improve reporting accuracy."*
+
+If the answer runs past one sentence, offer a one-sentence version in the requestor's words and ask them to confirm it.
+
+### Q8 — Requesting Organisation *(optional)*
+> "Which business unit is lodging this request? Skip this if you're not sure."
+>
+> *Example: "Customer Operations."*
+
+If the requestor skips, note "Not provided" and move on. The form field is a dropdown whose options this skill does not know: record the answer as given and tell the requestor to choose the matching option — never invent or guess an option name.
 
 ---
 
 ## Phase 3 [AFK] — Draft Brief
 
-Compile all answers into the format defined in `FORMATS.md` in this skill directory.
+Compile all answers into the formats defined in `FORMATS.md` in this skill directory: the Request Brief, then the Request Form.
 
 - Write the brief in the requestor's voice — plain language, not the AI's voice
 - Place any unresolved system constraints or contractual flags in a prominent warning block at the top
+- Build the Request Form only from the answers already given — it adds no new content and never paraphrases an answer beyond trimming it to fit the field
 
 ---
 
@@ -96,14 +119,16 @@ Compile all answers into the format defined in `FORMATS.md` in this skill direct
 Present the full draft to the requestor:
 
 ```
-Here is your Request Brief. Please review it and let me know if anything needs to change.
+Here is your Request Brief, followed by the Request Form ready to paste into the team's intake form. Please review both and let me know if anything needs to change.
 
 [brief content]
+
+[request form content]
 
 Does this accurately represent your request? (yes / edit / cancel)
 ```
 
-If "edit": ask which section to revise, apply the change, re-present the full brief.
+If "edit": ask which section or form field to revise, apply the change to both the brief and the form wherever that answer appears, then re-present both in full.
 If "cancel": discard without writing to disk — use this when the brief itself is wrong. For a change of mind after approval, use Discard in Phase 5.
 
 ---
@@ -124,7 +149,7 @@ Enter 1, 2, or 3.
 
 ### Option 1 — Submit to Jira
 
-Save the brief to `docs/requests/YYYY-MM-DD-[slug].md` with `status: pending-jira` in frontmatter.
+Save the brief, with the Request Form after it, to `docs/requests/YYYY-MM-DD-[slug].md` with `status: pending-jira` in frontmatter.
 Create `docs/requests/` if it does not exist.
 
 Confirm:
@@ -136,7 +161,7 @@ The receiving team or company integration will raise the Jira ticket.
 
 ### Option 2 — Save as Draft
 
-Save the brief to `docs/requests/YYYY-MM-DD-[slug].md` with `status: draft` in frontmatter.
+Save the brief, with the Request Form after it, to `docs/requests/YYYY-MM-DD-[slug].md` with `status: draft` in frontmatter.
 Create `docs/requests/` if it does not exist.
 
 Confirm:
@@ -161,8 +186,10 @@ Exit without writing to disk. Confirm: "Brief discarded."
 |-----------|-----------|
 | Requestor cannot articulate the problem | Ask: "Can you describe a recent situation where this caused difficulty?" — concrete examples unlock the statement |
 | System mentioned with no documented constraints | Note it in the brief: "Constraints for [system] not verified — the receiving team will need to check them directly." |
-| Requestor wants to skip a required section | Explain the section is needed for the brief to be actionable. Offer a minimal answer if they're stuck. Metrics (Q3) is the only section that may be omitted. |
+| Requestor wants to skip a required section | Explain the section is needed for the brief to be actionable. Offer a minimal answer if they're stuck. Metrics (Q3) and Requesting Organisation (Q8) are the only questions that may be skipped. |
 | `docs/requests/` cannot be created | Output the brief inline and ask the user to save it manually |
+| Requestor cannot answer one of the four problem-statement elements | Record "Not known" for that element in both the brief and the form — do not estimate. The form field is still complete because the element is answered honestly |
+| Requestor names a business unit that may not match a dropdown option | Record it as given and tell the requestor to pick the closest matching option when lodging — never rename it to a guessed option |
 | Requestor provides metrics for only one of baseline or goal | Record what was provided, note the other as "not provided" — do not estimate or infer |
 | Requestor does not enter 1, 2, or 3 at Phase 5 | Re-present the options once with no additional explanation |
 
@@ -176,5 +203,8 @@ Exit without writing to disk. Confirm: "Brief discarded."
 - "cancel" in Phase 4 and "Discard" in Phase 5 are distinct exits: cancel means the brief is wrong; Discard means the requestor changed their mind after approving
 - Never invent or infer constraints — only record what the requestor states
 - All sections except Metrics are required — a brief missing a required section is incomplete
+- Every mandatory Request Form field (Brief Summary, Problem Statement, What do you need from this team?, Risk & Cost of doing nothing, Negative Impacts) must be filled; Requesting Organisation is the only optional field
+- The Problem Statement field must address all four elements — what, when, where and size — each answered or marked "Not known"
+- Never invent a Requesting Organisation dropdown option — record the business unit the requestor gives
 - Write the brief in the requestor's voice — do not rewrite their answers in AI-formal language
 - Metrics may be left as "Not provided" — never press the requestor for numbers they don't have

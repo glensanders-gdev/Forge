@@ -11,6 +11,33 @@ Version history for the Forge framework. Update when bumping `forge_version` in 
 
 ---
 
+## v4.40.1 — 2026-12-11
+
+**`$front-gate` 1.2.1: the brief's Problem Statement carries the four elements too.** A dry run of
+1.2.0 showed the when, where and size answers reached only the Request Form, and the "Not known in
+both the brief and the form" failure mode had nowhere to land in the brief. The brief now uses the
+same four-item list as the form, worded the same. Copilot prompt updated to match.
+
+---
+
+## v4.40.0 — 2026-12-11
+
+**`$front-gate` 1.2.0: fills in the receiving team's intake form as well as the Request Brief.**
+
+- **New Request Form output** (`FORMATS.md`): the intake form's fields in order (Requesting
+  Organisation, Brief Summary, Problem Statement, What do you need from this team?, Risk & Cost of
+  doing nothing, Negative Impacts), each marked mandatory or optional, ready to paste. Built from the
+  same answers as the brief; presented with it at review and saved in the same file.
+- **Q1 probes the four problem-statement elements** the form requires: what is happening, when it
+  started, where it happens and the size of the problem. Each missing one is a follow-up; an unknown
+  is recorded "Not known", never estimated.
+- **Q7 asks for a single sentence or title**, matching the form's Brief Summary field.
+- **New optional Q8 — Requesting Organisation.** The form field is a dropdown whose options the skill
+  does not know, so the business unit is recorded as given and never mapped to a guessed option.
+- Copilot prompt `copilot/front-gate.md` updated to match.
+
+---
+
 ## v4.39.0 — 2026-12-08
 
 **`$write-brd-v2` 2.0.0: what the approver acts on up front, supporting registers in appendices,
